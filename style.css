@@ -102,3 +102,20 @@ footer{
   .site-header{gap:8px;padding:8px 4vw}
   .header-book{min-width:112px;min-height:39px;padding:0 10px;font-size:8px;letter-spacing:.06em}
 }
+
+/* Header quick links */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.header-cash{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:94px;min-height:42px;padding:0 13px;
+  border:1px solid var(--gold);border-radius:2px;
+  background:linear-gradient(135deg,#f7f0df,#e9dfc8);
+  color:var(--green);font:600 10px/1 Montserrat,Arial,sans-serif;
+  letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.header-cash:hover{background:var(--gold);color:#102b1e;transform:translateY(-1px)}
+@media(max-width:700px){
+  .header-actions{gap:5px}
+  .header-cash{min-width:66px;min-height:39px;padding:0 7px;font-size:8px;letter-spacing:.03em}
+}
