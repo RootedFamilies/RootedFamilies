@@ -806,3 +806,54 @@ footer{background:linear-gradient(115deg,#010d08,#061e13 58%,#103b29);border-top
   .price-card,.price-card.featured{background:linear-gradient(145deg,#123d2a,#082719)}
   .gallery-section{background:#061d13}
 }
+
+
+/* Approved RootedFamilies editorial direction: forest green, champagne, ivory */
+:root{--rf-forest:#183b32;--rf-champagne:#c9ad78;--rf-ivory:#fbf9f3}
+body{background:var(--rf-forest);color:var(--rf-ivory)}
+.site-header{background:rgba(15,43,35,.98);border-bottom:1px solid rgba(201,173,120,.48)}
+.brand,.brand strong,nav a{color:var(--rf-ivory)}
+.brand small,.eyebrow{color:var(--rf-champagne)}
+.header-book{background:var(--rf-champagne);color:#183b32;border:1px solid #e1c997}
+.hero{min-height:690px;background:linear-gradient(115deg,#183b32 0%,#102d25 58%,#244b3e 100%);color:var(--rf-ivory)}
+.hero h1{color:var(--rf-ivory)}
+.hero h1 em{background:linear-gradient(100deg,#c9ad78,#f0dfb7,#c9ad78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro,.hero-note{color:#e1e5dc}
+.hero-photo{position:relative;overflow:hidden;height:500px;min-height:500px;padding:0;background:#102d25;border:1px solid var(--rf-champagne);outline:8px solid rgba(201,173,120,.12);box-shadow:0 28px 70px rgba(0,0,0,.34)}
+.hero-photo:before{z-index:3;inset:14px;border:1px solid rgba(251,249,243,.65)}
+.hero-carousel .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease}
+.hero-carousel .hero-slide.is-active{opacity:1;visibility:visible}
+.hero-carousel .hero-slide img{width:100%;height:100%;object-fit:cover}
+.hero-photo-caption{position:absolute;z-index:4;left:15px;right:15px;bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:rgba(13,43,34,.88);border:1px solid rgba(201,173,120,.6);color:var(--rf-ivory)}
+.hero-photo-caption>span{font:italic 20px "Cormorant Garamond",serif}
+.carousel-controls{display:flex;align-items:center;gap:10px}
+.carousel-count{font:600 9px Montserrat,sans-serif;letter-spacing:.12em;color:#f2dfb4}
+.carousel-arrow{width:31px;height:31px;border:1px solid rgba(201,173,120,.75);border-radius:50%;background:transparent;color:#fff4d8;font-size:23px;line-height:1;cursor:pointer}
+.carousel-arrow:hover{background:var(--rf-champagne);color:#183b32}
+.intro-strip{background:#102d25;border-top:1px solid rgba(201,173,120,.3);border-bottom:1px solid rgba(201,173,120,.3)}
+.services-section,.gallery-section{background:#183b32}
+.section-heading h2{color:var(--rf-ivory)}
+.section-heading>p{color:#d5ddd5}
+.services-grid{gap:16px;border:0}
+.service-card{background:linear-gradient(145deg,#244b3e,#102d25);border:1px solid rgba(201,173,120,.48);box-shadow:0 16px 35px rgba(0,0,0,.18)}
+.service-card h3{color:#f6ead0}
+.service-card p{color:#d4ddd5}
+.service-card>span{background:transparent;color:var(--rf-champagne);border:1px solid rgba(201,173,120,.65);border-radius:50%;display:grid;place-items:center}
+.pricing-section{background:linear-gradient(130deg,#102d25,#1b4035 55%,#102d25)}
+.price-card,.price-card.featured{background:linear-gradient(145deg,#244b3e,#102d25);border:1px solid rgba(201,173,120,.55);color:var(--rf-ivory)}
+.price-card.featured{border:2px solid var(--rf-champagne)}
+.price,.price-card>p:last-child{color:#fbf4e4}
+.price-label,.policy{color:var(--rf-champagne)}
+.price span{color:#d4ddd5}
+.gallery-card{border:1px solid var(--rf-champagne);outline:5px solid rgba(201,173,120,.1)}
+.booking-section{background:linear-gradient(120deg,#0d2921,#183b32 55%,#244b3e)}
+.booking-form{background:var(--rf-ivory);border:1px solid var(--rf-champagne)}
+footer{background:#0b241c;border-top:3px solid var(--rf-champagne)}
+@media(max-width:700px){
+ .hero{padding-top:42px;padding-bottom:48px}
+ .hero-photo,.hero-photo.hero-carousel{height:300px;min-height:300px}
+ .hero-photo-caption{left:9px;right:9px;bottom:9px;padding:9px}
+ .hero-photo-caption>span{font-size:16px}
+ .carousel-arrow{width:27px;height:27px;font-size:20px}
+ .carousel-controls{gap:6px}
+}
