@@ -988,3 +988,32 @@ footer{background:#020302;border-top:3px solid #c9ad78}
  .pricing-section{background:#030403}
  .booking-section{background:#030403}
 }
+
+
+/* Lighter forest-green transition while keeping black as the anchor */
+:root{
+  --rf-forest:#2f7058;
+  --rf-green-light:#3b8065;
+  --rf-green-mid:#245b46;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 88% 22%,rgba(59,128,101,.62),transparent 40%),
+    linear-gradient(110deg,#030403 0%,#080a08 54%,#245b46 100%);
+}
+.intro-strip{
+  background:linear-gradient(100deg,#020302 0%,#101a14 48%,#2f7058 100%);
+}
+.pricing-section{
+  background:linear-gradient(115deg,#030403 0%,#101a14 52%,#2f7058 100%);
+}
+.booking-section{
+  background:
+    radial-gradient(ellipse at 8% 15%,rgba(201,173,120,.12),transparent 30%),
+    linear-gradient(115deg,#020302 0%,#101a14 52%,#2f7058 100%);
+}
+@media(max-width:700px){
+  .hero{background:linear-gradient(145deg,#030403 0%,#101a14 55%,#2f7058 100%)}
+  .pricing-section{background:linear-gradient(145deg,#030403 0%,#183b32 100%)}
+  .booking-section{background:linear-gradient(145deg,#030403 0%,#245b46 100%)}
+}
