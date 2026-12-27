@@ -1223,3 +1223,12 @@ html,body{
     text-wrap:balance;
   }
 }
+
+
+/* Simplify the photography session cards: remove the awkward numbered badges */
+.services-grid .service-card>span{display:none !important}
+.services-grid .service-card h3{margin-top:0 !important}
+.services-grid .service-card{padding-top:34px}
+@media(max-width:700px){
+  .services-grid .service-card{padding-top:24px}
+}
