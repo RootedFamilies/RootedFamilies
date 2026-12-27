@@ -1017,3 +1017,76 @@ footer{background:#020302;border-top:3px solid #c9ad78}
   .pricing-section{background:linear-gradient(145deg,#030403 0%,#183b32 100%)}
   .booking-section{background:linear-gradient(145deg,#030403 0%,#245b46 100%)}
 }
+
+
+/* Green-dominant luxury palette, gradually transitioning into black */
+:root{
+  --rf-green-dominant:#2f7058;
+  --rf-green-rich:#245b46;
+  --rf-green-deep:#153d2e;
+  --rf-black:#030403;
+  --rf-champagne:#c9ad78;
+  --rf-ivory:#fbf9f3;
+}
+html,body{
+  background:#030403;
+  color:var(--rf-ivory);
+}
+.site-header{
+  background:linear-gradient(105deg,#245b46 0%,#2f7058 72%,#183b32 100%);
+  border-bottom:1px solid rgba(201,173,120,.65);
+}
+.brand,.brand strong,nav a{color:#fffaf0}
+.brand small,nav a:hover{color:#f0d9a6}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(201,173,120,.16),transparent 30%),
+    linear-gradient(115deg,#2f7058 0%,#245b46 56%,#153d2e 100%);
+}
+.hero h1{color:#fffaf0}
+.hero-intro,.hero-note{color:#e5eee7}
+.intro-strip{
+  background:linear-gradient(105deg,#245b46 0%,#183b32 62%,#10251d 100%);
+}
+.services-section,.gallery-section{
+  background:linear-gradient(180deg,#183b32 0%,#10251d 48%,#080b09 100%);
+}
+.section-heading h2{color:#fffaf0}
+.section-heading>p{color:#d6e1d8}
+.service-card{
+  background:linear-gradient(145deg,#2b654f 0%,#183b32 72%,#10251d 100%);
+  border:1px solid rgba(201,173,120,.58);
+}
+.service-card h3{color:#fff1d2}
+.service-card p{color:#e0e9e1}
+.pricing-section{
+  background:linear-gradient(135deg,#245b46 0%,#183b32 42%,#0b110d 100%);
+}
+.price-card,.price-card.featured{
+  background:linear-gradient(145deg,#24523f 0%,#153629 68%,#090c0a 100%);
+  border:1px solid rgba(201,173,120,.62);
+}
+.price,.price-card>p:last-child{color:#fff8e9}
+.price span{color:#d5e0d7}
+.price-label,.policy{color:#f0d9a6}
+.booking-section{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(201,173,120,.13),transparent 30%),
+    linear-gradient(120deg,#183b32 0%,#10251d 42%,#030403 100%);
+}
+.booking-copy h2{color:#fffaf0}
+.booking-copy>p,.booking-note{color:#dce6dd}
+footer{
+  background:linear-gradient(110deg,#10251d 0%,#080b09 48%,#020302 100%);
+  border-top:3px solid #c9ad78;
+}
+@media(max-width:1000px){
+  nav{background:#245b46}
+  nav a{color:#fffaf0}
+}
+@media(max-width:700px){
+  .hero{background:linear-gradient(145deg,#2f7058 0%,#245b46 58%,#153d2e 100%)}
+  .services-section,.gallery-section{background:linear-gradient(180deg,#183b32 0%,#10251d 55%,#080b09 100%)}
+  .pricing-section{background:linear-gradient(145deg,#245b46 0%,#10251d 58%,#030403 100%)}
+  .booking-section{background:linear-gradient(145deg,#183b32 0%,#10251d 48%,#030403 100%)}
+}
