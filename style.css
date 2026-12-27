@@ -1090,3 +1090,71 @@ footer{
   .pricing-section{background:linear-gradient(145deg,#245b46 0%,#10251d 58%,#030403 100%)}
   .booking-section{background:linear-gradient(145deg,#183b32 0%,#10251d 48%,#030403 100%)}
 }
+
+
+/* One continuous green-to-black canvas: no section-by-section color blocks */
+html,body{
+  background:#030403;
+  background-image:linear-gradient(180deg,#347b60 0%,#2b6b52 22%,#20543f 45%,#153b2d 66%,#0b1b13 84%,#030403 100%);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  color:var(--rf-ivory);
+}
+.site-header,
+.hero,
+.intro-strip,
+.services-section,
+.gallery-section,
+.pricing-section,
+.booking-section,
+footer{
+  background:transparent !important;
+  background-image:none !important;
+}
+.site-header{
+  background:rgba(31,83,62,.76) !important;
+  border-bottom:1px solid rgba(201,173,120,.58);
+  backdrop-filter:blur(12px);
+}
+.hero{
+  background:radial-gradient(ellipse at 78% 18%,rgba(201,173,120,.12),transparent 32%) !important;
+}
+.intro-strip{
+  border-top:1px solid rgba(201,173,120,.32);
+  border-bottom:1px solid rgba(201,173,120,.32);
+}
+.services-section,.gallery-section,.pricing-section,.booking-section,footer{
+  border-color:rgba(201,173,120,.28);
+}
+.service-card{
+  background:rgba(9,28,20,.42) !important;
+  border:1px solid rgba(201,173,120,.55);
+  backdrop-filter:blur(8px);
+}
+.price-card,.price-card.featured{
+  background:rgba(7,20,14,.52) !important;
+  border:1px solid rgba(201,173,120,.58);
+  backdrop-filter:blur(8px);
+}
+.booking-form{
+  background:linear-gradient(145deg,#fbf9f3,#eee7d8);
+}
+footer{
+  border-top:1px solid rgba(201,173,120,.55);
+}
+@media(max-width:1000px){
+  nav{background:rgba(15,48,34,.96) !important}
+}
+@media(max-width:700px){
+  html,body{
+    background-image:linear-gradient(180deg,#347b60 0%,#2b6b52 22%,#20543f 45%,#153b2d 66%,#0b1b13 84%,#030403 100%);
+    background-attachment:fixed;
+  }
+  .hero,.intro-strip,.services-section,.gallery-section,.pricing-section,.booking-section,footer{
+    background:transparent !important;
+    background-image:none !important;
+  }
+  .service-card{background:rgba(9,28,20,.48) !important}
+  .price-card,.price-card.featured{background:rgba(7,20,14,.58) !important}
+}
