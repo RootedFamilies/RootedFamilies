@@ -2,247 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050305">
-  <meta name="description" content="Rooted Families Photo Studios — Capturing Legacies. Creating Timeless Memories.">
-  <title>Rooted Families Photo Studios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d27">
+  <meta name="description" content="Rooted Families Photo Studios — capturing legacies and creating timeless memories. Request your photography appointment online.">
+  <title>Rooted Families Photo Studios | Book a Session</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
-<div class="frame" aria-hidden="true">
-  <span class="corner tl">❧</span>
-  <span class="corner tr">❧</span>
-  <span class="corner bl">❧</span>
-  <span class="corner br">❧</span>
-</div>
-
 <header class="site-header">
-  <a href="#home" class="brand">
+  <a href="#home" class="brand" aria-label="Rooted Families home">
     <img src="./logo.png" alt="Rooted Families Photo Studios logo">
+    <span><strong>ROOTED FAMILIES</strong><small>PHOTO STUDIOS</small></span>
   </a>
-
-  <button id="menuButton" class="menu-button" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-
-  <nav id="navigation">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#booking">Book Now</a>
-    <a href="#contact">Contact</a>
+  <button id="menuButton" class="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="navigation" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Sessions</a><a href="#gallery">Gallery</a><a href="#booking">Book an Appointment</a><a href="#contact">Contact</a>
   </nav>
-
-  <div class="social-links">
-    <a href="https://instagram.com/rootedfamilies_jrrl" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-    <a href="https://wa.me/15515522552" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
-  </div>
+  <a class="header-book" href="#booking">Book a Shoot</a>
 </header>
-
 <main>
   <section class="hero" id="home">
-    <div class="hero-copy reveal">
-      <img class="hero-logo" src="logo.png" alt="Rooted Families">
-      <h1><span>ROOTED</span><span>FAMILIES</span></h1>
-      <p class="studio-name">PHOTO STUDIOS</p>
-      <div class="ornament">— ✦ —</div>
-      <p class="tagline">Capturing Legacies.<br>Creating Timeless Memories.</p>
-      <a href="#booking" class="gold-button">Book Your Session Today</a>
+    <div class="hero-copy">
+      <p class="eyebrow">ROOTED FAMILIES PHOTO STUDIOS</p>
+      <h1>Capturing Legacies.<br><em>Creating Timeless Memories.</em></h1>
+      <p class="hero-intro">Portraits, family moments, milestones and special events — photographed with care and creativity.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#booking">Request an Appointment</a><a class="button button-outline" href="#gallery">View Our Photos</a></div>
+      <p class="hero-note">Flexible scheduling · Studio and on-location sessions</p>
     </div>
-
-    <div class="hero-image reveal">
-      <img src="gallery-01.jpg" alt="Rooted Families outdoor portrait session">
-      <div class="image-shade"></div>
-    </div>
+    <div class="hero-photo"><img src="./nativity.jpg" alt="Colorful nativity display photographed at night"><span>Moments worth remembering</span></div>
   </section>
 
-  <section class="contact-strip reveal" id="about">
-    <div class="small-logo">
-      <img src="logo.png" alt="Rooted Families logo">
-    </div>
-
-    <div class="contact-title">
-      <span class="eyebrow">ROOTED FAMILIES</span>
-      <h2>Jonathan Reyes</h2>
-    </div>
-
-    <div class="contact-info">
-      <a href="https://instagram.com/rootedfamilies_jrrl" target="_blank" rel="noopener">
-        <small>Instagram</small>
-        <strong>@rootedfamilies_jrrl</strong>
-      </a>
-      <a href="https://wa.me/15515522552" target="_blank" rel="noopener">
-        <small>WhatsApp</small>
-        <strong>551-552-2552</strong>
-      </a>
-      <a href="mailto:rootedfamiliesjrrl@gmail.com">
-        <small>Email</small>
-        <strong>rootedfamiliesjrrl@gmail.com</strong>
-      </a>
-    </div>
-  </section>
-
-  <section class="section about-section">
-    <div class="section-heading reveal">
-      <span class="eyebrow">ABOUT ROOTED FAMILIES</span>
-      <h2>Photography With Legacy In Mind</h2>
-      <div class="ornament">— ✦ —</div>
-    </div>
-    <p class="about-text reveal">
-      Rooted Families is more than photography — it is about preserving your legacy,
-      celebrating the people you love, and telling your story through timeless images.
-    </p>
+  <section class="intro-strip" id="about">
+    <div><span class="eyebrow">THE ROOTED EXPERIENCE</span><h2>Every story deserves to be remembered.</h2></div>
+    <p>Rooted Families Photo Studios is here to preserve the people, milestones and moments that matter. Choose your session, request a date and time, and we'll follow up to confirm the appointment.</p>
   </section>
 
   <section class="section services-section" id="services">
-    <div class="section-heading reveal">
-      <span class="eyebrow">OUR SERVICES</span>
-      <h2>Every Moment Deserves Its Own Story</h2>
-    </div>
-
+    <div class="section-heading"><span class="eyebrow">PHOTOGRAPHY SESSIONS</span><h2>Choose the moment you want to capture.</h2></div>
     <div class="services-grid">
-      <article class="service reveal"><div class="service-icon">◈</div><h3>Portraits</h3><p>Individual, family & maternity.</p></article>
-      <article class="service reveal"><div class="service-icon">♛</div><h3>Couples</h3><p>Engagements, anniversaries & more.</p></article>
-      <article class="service reveal"><div class="service-icon">◇</div><h3>Graduation</h3><p>Celebrate your milestone.</p></article>
-      <article class="service reveal"><div class="service-icon">✦</div><h3>Events</h3><p>Birthdays, parties & special occasions.</p></article>
-      <article class="service reveal"><div class="service-icon">▥</div><h3>Commercial</h3><p>Branding, headshots & business.</p></article>
-      <article class="service reveal"><div class="service-icon">✎</div><h3>Editing</h3><p>Professional retouching & enhancement.</p></article>
-    </div>
-
-    <div class="benefits reveal">
-      <span>▣ Flexible Scheduling</span>
-      <span>⌖ Studio & On-Location</span>
-      <span>▧ High Quality Results</span>
-      <span>♢ Client Satisfaction</span>
+      <article class="service-card"><span>01</span><h3>Portraits</h3><p>Individual, family and maternity portraits.</p></article>
+      <article class="service-card"><span>02</span><h3>Couples</h3><p>Engagements, anniversaries and meaningful moments.</p></article>
+      <article class="service-card"><span>03</span><h3>Graduation</h3><p>Celebrate achievements and new beginnings.</p></article>
+      <article class="service-card"><span>04</span><h3>Events</h3><p>Birthdays, celebrations and special occasions.</p></article>
+      <article class="service-card"><span>05</span><h3>Commercial</h3><p>Professional headshots, products and branding.</p></article>
+      <article class="service-card"><span>06</span><h3>Photo Editing</h3><p>Retouching and enhancement for your images.</p></article>
     </div>
   </section>
 
-  <section class="section pricing-section">
-    <div class="section-heading reveal">
-      <span class="eyebrow">PRICING</span>
-      <h2>Simple, Premium, Clear</h2>
-    </div>
-
+  <section class="pricing-section section" id="pricing">
+    <div class="section-heading"><span class="eyebrow">SESSION PRICING</span><h2>Clear pricing. Simple booking.</h2></div>
     <div class="pricing-grid">
-      <article class="price-card reveal">
-        <span class="price-crown">♛</span>
-        <p class="price-label">PHOTO SESSION</p>
-        <div class="price"><sup>$</sup>100<span>/ hour</span></div>
-        <p>Professional photography session time with Rooted Families.</p>
-      </article>
-
-      <article class="price-card reveal">
-        <span class="price-crown">♛</span>
-        <p class="price-label">SECURITY DEPOSIT</p>
-        <div class="price"><sup>$</sup>30<span>/ session</span></div>
-        <p>Required to reserve your session date.</p>
-      </article>
+      <article class="price-card"><p class="price-label">PHOTOGRAPHY SESSION</p><p class="price"><sup>$</sup>100 <span>/ hour</span></p><p>Photography session time with Rooted Families Photo Studios.</p></article>
+      <article class="price-card featured"><p class="price-label">RESERVATION DEPOSIT</p><p class="price"><sup>$</sup>50 <span>/ session</span></p><p>A $50 security deposit is required to reserve your session date.</p></article>
     </div>
+    <p class="policy">All fees and security deposits are final and non-refundable.</p>
   </section>
 
   <section class="section gallery-section" id="gallery">
-    <div class="section-heading reveal">
-      <span class="eyebrow">OUR GALLERY</span>
-      <h2>Real Moments. Real Stories.</h2>
-    </div>
-
+    <div class="section-heading"><span class="eyebrow">A LOOK AT OUR MOMENTS</span><h2>Photo Gallery</h2><p>A few moments and images shared with Rooted Families.</p></div>
     <div class="gallery-grid">
-      <figure class="gallery-card reveal">
-        <img src="./gallery-01.jpg" alt="Outdoor from Rooted Families">
-        <figcaption><small>ROOTED FAMILIES</small><strong>Outdoor Portrait</strong></figcaption>
-      </figure>
-
-      <figure class="gallery-card reveal">
-        <img src="./gallery-02.jpg" alt="Behind Photos Rooted Families">
-        <figcaption><small>ROOTED FAMILIES</small><strong>Behind Photos</strong></figcaption>
-      </figure>
-
-      <figure class="gallery-card reveal">
-        <img src="./gallery-03.jpg" alt="Rooted Families Great Falls">
-        <figcaption><small>ROOTED FAMILIES</small><strong>Great Falls</strong></figcaption>
-      </figure>
-
-      <figure class="gallery-card reveal">
-        <img src="./gallery-04.jpg" alt="Rooted Families Great Falls">
-        <figcaption><small>ROOTED FAMILIES</small><strong>Great Falls</strong></figcaption>
-      </figure>
-
-      <figure class="gallery-card reveal">
-        <img src="./gallery-05.jpg" alt="Rooted Families Great Falls">
-        <figcaption><small>ROOTED FAMILIES</small><strong>Great Falls</strong></figcaption>
-      </figure>
+      <figure class="gallery-card"><img src="./gallery-01.jpg" alt="Outdoor portrait from an earlier Rooted Families photo session" loading="lazy"><figcaption><small>ROOTED FAMILIES COLLECTION</small><strong>Outdoor Portrait</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./gallery-02.jpg" alt="Behind-the-scenes photography moment from Rooted Families" loading="lazy"><figcaption><small>ROOTED FAMILIES COLLECTION</small><strong>Behind the Photos</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./gallery-03.jpg" alt="Great Falls photography from Rooted Families" loading="lazy"><figcaption><small>ROOTED FAMILIES COLLECTION</small><strong>Great Falls</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./gallery-04.jpg" alt="Great Falls photography from Rooted Families" loading="lazy"><figcaption><small>ROOTED FAMILIES COLLECTION</small><strong>Great Falls</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./gallery-05.jpg" alt="Great Falls photography from Rooted Families" loading="lazy"><figcaption><small>ROOTED FAMILIES COLLECTION</small><strong>Great Falls</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./nativity.jpg" alt="Illuminated nativity scene display, photographed by Rooted Families"><figcaption><small>SEASONAL MOMENTS</small><strong>Christmas Display</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./meal.jpg" alt="Takeout meal with chopsticks"><figcaption><small>EVERYDAY MOMENTS</small><strong>Life's Little Moments</strong></figcaption></figure>
+      <figure class="gallery-card"><img src="./portrait.jpg" alt="Portrait photograph in a tiled interior"><figcaption><small>PORTRAIT MOMENTS</small><strong>Personal Portrait</strong></figcaption></figure>
     </div>
   </section>
 
-  <section class="section booking-section" id="booking">
-    <div class="booking-copy reveal">
-      <span class="eyebrow">BOOK YOUR SESSION</span>
-      <h2>Let's Create Something <em>Timeless</em></h2>
-      <p>Complete the form and your device will open an email draft addressed to Rooted Families with your session details filled in.</p>
-
-      <div class="booking-note">
-        <strong>$100/hour</strong> photography sessions<br>
-        <strong>$30 security deposit</strong> required per session<br>
-        All fees and security deposits are final. No refunds.
-      </div>
-      <a href="https://cash.app/$RootedFamiliesJRRL" target="_blank" class="gold-button">Pay $30 Security Deposit</a>
-
-      <a href="https://wa.me/15515522552" target="_blank" rel="noopener" class="whatsapp-button">Contact Us On WhatsApp</a>
+  <section class="booking-section section" id="booking">
+    <div class="booking-copy">
+      <span class="eyebrow">BOOK YOUR PHOTO SHOOT</span>
+      <h2>Let's plan your <em>session.</em></h2>
+      <p>Fill out the appointment request form with your preferred date, time and session details. Your email app will open with your request ready to send. Your appointment is not confirmed until Rooted Families contacts you.</p>
+      <div class="booking-note"><strong>$100 per hour</strong> photography session<br><strong>$50 security deposit</strong> required to reserve your date<br>All fees and deposits are final and non-refundable.</div>
+      <a class="button button-primary cash-button" href="https://cash.app/$RootedFamiliesJRR" target="_blank" rel="noopener">Pay $50 Security Deposit on Cash App</a>
+      <a class="button button-outline whatsapp-button" href="https://wa.me/18628004313" target="_blank" rel="noopener">WhatsApp Business: 862-800-4313</a>
     </div>
-
-    <form id="bookingForm" class="booking-form reveal">
-      <label>Full Name<input id="name" type="text" required></label>
-      <div class="form-row">
-        <label>Email<input id="email" type="email" required></label>
-        <label>Phone<input id="phone" type="tel"></label>
-      </div>
-      <div class="form-row">
-        <label>Preferred Date<input id="date" type="date" required></label>
-        <label>Session Length
-          <select id="hours">
-            <option>1 Hour</option><option>2 Hours</option><option>3 Hours</option><option>4 Hours</option><option>Custom</option>
-          </select>
-        </label>
-      </div>
-      <label>Session Type
-        <select id="type">
-          <option>Portrait</option><option>Family</option><option>Couples</option>
-          <option>Graduation</option><option>Event</option><option>Commercial</option><option>Other</option>
-        </select>
-      </label>
-      <label>Tell Us About Your Session<textarea id="message" rows="6"></textarea></label>
-      <button type="submit" class="gold-button wide">Send Booking Request</button>
+    <form id="bookingForm" class="booking-form">
+      <h3>Appointment Request</h3>
+      <p class="form-intro">Tell us what you're planning. We'll contact you to confirm availability.</p>
+      <label>Full Name<input id="name" name="name" type="text" autocomplete="name" required></label>
+      <div class="form-row"><label>Email Address<input id="email" name="email" type="email" autocomplete="email" required></label><label>Phone Number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label></div>
+      <div class="form-row"><label>Preferred Date<input id="date" name="date" type="date" required></label><label>Preferred Time<input id="time" name="time" type="time" required></label></div>
+      <div class="form-row"><label>Session Type<select id="type" name="type" required><option value="">Choose a session</option><option>Individual Portrait</option><option>Family Portrait</option><option>Maternity</option><option>Couples</option><option>Graduation</option><option>Birthday / Event</option><option>Commercial / Branding</option><option>Other</option></select></label><label>Session Length<select id="hours" name="hours"><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>Custom / To discuss</option></select></label></div>
+      <label>Location Preference<select id="location" name="location"><option>Studio / Indoor</option><option>Outdoor / On-location</option><option>Event venue</option><option>To discuss</option></select></label>
+      <label>Tell Us About Your Photo Shoot<textarea id="message" name="message" rows="4" placeholder="Number of people, preferred location, special requests, or anything else we should know."></textarea></label>
+      <button type="submit" class="button button-primary submit-button">Send Appointment Request</button>
+      <p class="privacy-note">Submitting this form opens an email draft; it does not automatically reserve or confirm a time.</p>
     </form>
   </section>
 </main>
-
 <footer id="contact">
-  <div class="footer-main">
-    <img src="./logo.png" alt="Rooted Families logo">
-    <div>
-      <h3>Stay Connected</h3>
-      <p>Capturing Legacies. Creating Timeless Memories.</p>
-    </div>
-  </div>
-
-  <div class="footer-links">
-    <a href="https://instagram.com/rootedfamilies_jrrl" target="_blank" rel="noopener">@rootedfamilies_jrrl</a>
-    <a href="https://wa.me/15515522552" target="_blank" rel="noopener">WhatsApp: 551-552-2552</a>
-    <a href="mailto:rootedfamiliesjrrl@gmail.com">rootedfamiliesjrrl@gmail.com</a>
-  </div>
-
-  <div class="footer-bottom">
-    <span>© <span id="year"></span> Rooted Families Photo Studios. All Rights Reserved.</span>
-    <span>NO REFUNDS. ALL FEES & DEPOSITS ARE FINAL.</span>
-  </div>
+  <div class="footer-main"><img src="./logo.png" alt="Rooted Families logo"><div><h3>Rooted Families Photo Studios</h3><p>Capturing Legacies. Creating Timeless Memories.</p></div></div>
+  <div class="footer-links"><a href="tel:+18628004313">Call: 862-800-4313</a><a href="https://wa.me/18628004313" target="_blank" rel="noopener">WhatsApp Business</a><a href="mailto:rootedfamilies@icloud.com">rootedfamilies@icloud.com</a><a href="https://instagram.com/rootedfamilies_jrrl" target="_blank" rel="noopener">@rootedfamilies_jrrl</a></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Rooted Families Photo Studios. All Rights Reserved.</span><span>All fees and security deposits are final and non-refundable.</span></div>
 </footer>
-
-<a href="#booking" class="mobile-book">Book Now</a>
+<a href="#booking" class="mobile-book">Book a Photo Shoot</a>
 <script src="./script.js"></script>
 </body>
 </html>
