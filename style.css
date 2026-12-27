@@ -27,3 +27,30 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 @media(max-width:1000px){.site-header{grid-template-columns:auto auto auto;gap:10px}.menu-button{display:block;justify-self:center;width:40px;height:40px;border:1px solid var(--gold);background:transparent}.menu-button span{display:block;width:20px;height:2px;margin:5px auto;background:var(--gold2)}nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;padding:10px 6vw 18px;background:#03140b;border-bottom:1px solid var(--gold)}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #d9b66f33}.hero{grid-template-columns:1fr 1fr;padding:65px 5vw}.hero-photo,.hero-slide img{min-height:350px;height:350px}}
 @media(max-width:700px){.site-header{padding:7px 4vw;gap:7px}.brand img{width:43px;height:43px}.brand strong{font-size:11px}.brand small{font-size:7px}.header-book{padding:10px 11px;font-size:9px}.hero{grid-template-columns:1fr;padding:45px 6vw 35px;gap:27px}.hero-copy{text-align:center}.hero h1{font-size:43px}.hero-tagline{font-size:30px}.hero-copy>p:not(.eyebrow):not(.hero-tagline){font-size:16px}.hero-photo,.hero-slide img{min-height:300px;height:300px}.hero-photo-caption{font-size:16px}.intro-strip{grid-template-columns:1fr;gap:13px;padding:32px 7vw}.intro-strip h2{font-size:31px}.intro-strip p{font-size:15px}.section{padding:58px 6vw}.section-heading h2{font-size:34px}.services-grid{grid-template-columns:1fr 1fr;gap:10px}.service-card{min-height:180px;padding:18px 12px}.service-card h3{font-size:20px}.service-card p{font-size:13px}.pricing-grid,.booking-section{grid-template-columns:1fr}.price-card{padding:25px 18px}.booking-copy{position:static}.booking-form{padding:23px 17px}.form-row{grid-template-columns:1fr;gap:0}.footer-main{flex-direction:column;text-align:center}.footer-bottom{flex-direction:column;text-align:center}.mobile-book{position:fixed;z-index:900;right:13px;bottom:13px;display:inline-flex;padding:12px 17px;border:1px solid var(--gold2);border-radius:28px;background:linear-gradient(135deg,#f1d18a,#a97827);color:#1b1609;font:600 10px Cinzel,serif;box-shadow:0 5px 20px #0009}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mobile-only preferred date and time field sizing */
+@media (max-width:700px) {
+  .booking-form input[type="date"],
+  .booking-form input[type="time"] {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    display:block;
+    box-sizing:border-box;
+    height:44px;
+    padding:10px 8px;
+    font-size:13px;
+    line-height:1.2;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .booking-form .form-row {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+  }
+  .booking-form .form-row label {
+    min-width:0;
+    width:100%;
+  }
+}
