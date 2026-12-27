@@ -1158,3 +1158,23 @@ footer{
   .service-card{background:rgba(9,28,20,.48) !important}
   .price-card,.price-card.featured{background:rgba(7,20,14,.58) !important}
 }
+
+
+/* Keep the sessions headline together as one unbroken line */
+.services-section .section-heading h2{
+  white-space:nowrap;
+  font-size:clamp(18px,3.55vw,48px);
+  letter-spacing:-.035em;
+  line-height:1.12;
+}
+@media(max-width:700px){
+  .services-section .section-heading{
+    max-width:100%;
+    margin-bottom:30px;
+  }
+  .services-section .section-heading h2{
+    white-space:nowrap;
+    font-size:clamp(15px,4.15vw,25px);
+    letter-spacing:-.045em;
+  }
+}
