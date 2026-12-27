@@ -1,64 +1,40 @@
-const menuButton=document.getElementById('menuButton');
-const navigation=document.getElementById('navigation');
+const menuButton = document.getElementById('menuButton');
+const navigation = document.getElementById('navigation');
 
-menuButton.addEventListener('click',()=>{
-  const open=navigation.classList.toggle('open');
-  menuButton.classList.toggle('active',open);
-  menuButton.setAttribute('aria-expanded',String(open));
-  document.body.classList.toggle('menu-open',open);
+menuButton.addEventListener('click', () => {
+  const open = navigation.classList.toggle('open');
+  menuButton.classList.toggle('active', open);
+  menuButton.setAttribute('aria-expanded', String(open));
 });
 
-document.querySelectorAll('#navigation a').forEach(link=>{
-  link.addEventListener('click',()=>{
+document.querySelectorAll('#navigation a').forEach(link => {
+  link.addEventListener('click', () => {
     navigation.classList.remove('open');
     menuButton.classList.remove('active');
-    menuButton.setAttribute('aria-expanded','false');
-    document.body.classList.remove('menu-open');
+    menuButton.setAttribute('aria-expanded', 'false');
   });
 });
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:.1});
+const dateInput = document.getElementById('date');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+dateInput.min = localToday;
+document.getElementById('year').textContent = new Date().getFullYear();
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-document.getElementById('bookingForm').addEventListener('submit',event=>{
+document.getElementById('bookingForm').addEventListener('submit', event => {
   event.preventDefault();
+  const value = id => document.getElementById(id).value.trim();
+  const name = value('name');
+  const email = value('email');
+  const phone = value('phone');
+  const date = value('date');
+  const time = value('time');
+  const type = value('type');
+  const hours = value('hours');
+  const location = value('location');
+  const message = value('message') || 'Not provided';
 
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  const date=document.getElementById('date').value;
-  const hours=document.getElementById('hours').value;
-  const type=document.getElementById('type').value;
-  const message=document.getElementById('message').value.trim();
-
-  const subject=encodeURIComponent('Rooted Families Booking Request - '+name);
-  const body=encodeURIComponent(`Hello Rooted Families,
-
-I would like to request a photography session.
-
-Name: ${name}
-Email: ${email}
-Phone: ${phone || 'Not provided'}
-Preferred Date: ${date}
-Session Length: ${hours}
-Session Type: ${type}
-
-Session Details:
-${message || 'Not provided'}
-
-I understand that a $30 security deposit is required and that all fees and security deposits are final and non-refundable.
-
-Thank you.`);
-
-  window.location.href='mailto:rootedfamiliesjrrl@gmail.com?subject='+subject+'&body='+body;
+  const subject = encodeURIComponent(`Photo Shoot Appointment Request - ${name}`);
+  const body = encodeURIComponent(`Hello Rooted Families Photo Studios,\n\nI would like to request a photo shoot appointment.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPreferred date: ${date}\nPreferred time: ${time}\nSession type: ${type}\nSession length: ${hours}\nLocation preference: ${location}\n\nSession details:\n${message}\n\nI understand that the $50 security deposit is required to reserve a session and that all fees and deposits are final and non-refundable. I understand this is an appointment request and that my time is not confirmed until Rooted Families replies.\n\nThank you.`);
+  window.location.href = `mailto:rootedfamilies@icloud.com?subject=${subject}&body=${body}`;
 });
-
-document.getElementById('year').textContent=new Date().getFullYear();

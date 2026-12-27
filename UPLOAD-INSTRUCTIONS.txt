@@ -1,4 +1,21 @@
-UPLOAD EVERY FILE IN THIS FOLDER DIRECTLY TO THE ROOT OF YOUR GITHUB REPOSITORY.
-Do not upload the ZIP itself. Do not put these files inside another folder.
-When GitHub asks, replace/overwrite the existing index.html, styles.css, and script.js.
-Then commit changes and wait 1-3 minutes.
+ROOTED FAMILIES PHOTO BOOKING WEBSITE UPDATE
+
+This package restores the photo-shoot appointment layout, keeps the green, gold and cream colors, and includes an eight-image gallery.
+
+IMPORTANT: The five earlier gallery images (gallery-01.jpg through gallery-05.jpg) are already in the existing RootedFamilies GitHub repository. Keep those five files in the repository when uploading this update; this package references them by their existing filenames. This package includes the three newly supplied photos as nativity.jpg, meal.jpg and portrait.jpg. Their visible timestamp strips have been cropped out.
+
+UPLOAD:
+1. Open the RootedFamilies GitHub repository.
+2. Replace index.html, style.css and script.js with the files in this package.
+3. Upload nativity.jpg, meal.jpg and portrait.jpg to the repository root.
+4. Do NOT delete gallery-01.jpg, gallery-02.jpg, gallery-03.jpg, gallery-04.jpg or gallery-05.jpg.
+5. Commit the changes and check the live website.
+
+The booking form creates an email request to rootedfamilies@icloud.com. It does not automatically confirm appointments or reserve calendar slots.
+
+Current details shown:
+- Photography: $100 per hour
+- Security deposit: $50
+- Phone / WhatsApp Business: 862-800-4313
+- Email: rootedfamilies@icloud.com
+- Cash App: $RootedFamiliesJRR
