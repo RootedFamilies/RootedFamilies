@@ -1178,3 +1178,48 @@ footer{
     letter-spacing:-.045em;
   }
 }
+
+
+/* Bring the continuous fade to black into the middle of the page */
+html,body{
+  background-image:linear-gradient(
+    180deg,
+    #347b60 0%,
+    #2b6b52 14%,
+    #20543f 29%,
+    #153b2d 43%,
+    #0b1b13 53%,
+    #030403 64%,
+    #030403 100%
+  );
+}
+
+/* Restore a natural, balanced heading for the sessions section */
+.services-section .section-heading{
+  max-width:920px;
+  padding-inline:12px;
+}
+.services-section .section-heading h2{
+  white-space:normal;
+  max-width:900px;
+  margin-inline:auto;
+  font-size:clamp(34px,4.2vw,58px);
+  line-height:1.04;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .services-section .section-heading{
+    max-width:100%;
+    padding-inline:0;
+    margin-bottom:32px;
+  }
+  .services-section .section-heading h2{
+    white-space:normal;
+    max-width:520px;
+    font-size:clamp(32px,8vw,42px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+  }
+}
