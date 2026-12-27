@@ -19,3 +19,86 @@ footer{padding:38px 6vw 25px;background:#092719;color:#e8e2d1;border-top:3px sol
   .header-book{padding:9px 10px;font-size:8px}
   .booking-form #date,.booking-form #time{max-width:220px;width:100%}
 }
+
+/* Luxury polish: clearer header booking button and richer forest-and-champagne finish */
+.site-header{
+  padding-top:12px;
+  padding-bottom:12px;
+  background:rgba(255,250,240,.985);
+  box-shadow:0 6px 24px rgba(4,28,20,.12);
+}
+.header-book{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:132px;
+  min-height:42px;
+  padding:0 18px;
+  border:1px solid #d5b56c;
+  border-radius:2px;
+  background:linear-gradient(135deg,#0b3828 0%,#164a35 55%,#082d20 100%);
+  color:#fff4d8;
+  font:600 10px/1 Montserrat,Arial,sans-serif;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  text-align:center;
+  white-space:nowrap;
+  box-shadow:0 4px 12px rgba(4,28,20,.2),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:background .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.header-book:hover{
+  background:linear-gradient(135deg,#b88937,#e0c477);
+  color:#102b1e;
+  box-shadow:0 6px 16px rgba(4,28,20,.22);
+  transform:translateY(-1px);
+}
+.hero{
+  background:radial-gradient(ellipse at 82% 18%,rgba(201,164,91,.2),transparent 34%),linear-gradient(120deg,#fbf6e9 0%,#e8e4d2 52%,#dce7d9 100%);
+}
+.hero-photo{
+  border:8px solid #fffdf6;
+  outline:1px solid rgba(201,164,91,.8);
+  box-shadow:0 22px 55px rgba(4,28,20,.24),0 0 0 8px rgba(201,164,91,.08);
+}
+.intro-strip{
+  background:linear-gradient(115deg,#041c14 0%,#0b3828 58%,#164a35 100%);
+}
+.service-card{
+  position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.service-card:hover{
+  transform:translateY(-4px);
+  background:#fffdf7;
+  box-shadow:0 12px 28px rgba(8,45,32,.1);
+}
+.price-card{
+  border-radius:3px;
+  box-shadow:0 14px 34px rgba(8,45,32,.1);
+}
+.price-card.featured{
+  background:linear-gradient(155deg,#fffdf7 0%,#f4eedc 100%);
+  box-shadow:0 16px 38px rgba(8,45,32,.14);
+}
+.gallery-card{
+  box-shadow:0 10px 28px rgba(8,45,32,.12);
+}
+.booking-section{
+  background:radial-gradient(ellipse at 12% 10%,rgba(201,164,91,.16),transparent 30%),linear-gradient(135deg,#041c14 0%,#082d20 55%,#164a35 100%);
+}
+.booking-form{
+  border-radius:3px;
+  box-shadow:0 24px 65px rgba(0,0,0,.28),0 0 0 5px rgba(201,164,91,.08);
+}
+.booking-form input,.booking-form select,.booking-form textarea{
+  border-radius:2px;
+  background:#fffefa;
+}
+footer{
+  background:linear-gradient(120deg,#041c14 0%,#092719 65%,#123b2b 100%);
+}
+@media(max-width:700px){
+  .site-header{gap:8px;padding:8px 4vw}
+  .header-book{min-width:112px;min-height:39px;padding:0 10px;font-size:8px;letter-spacing:.06em}
+}
