@@ -1547,3 +1547,79 @@ footer{background:linear-gradient(110deg,#020704,#0d2b1b 60%,#123d28);border-top
  .booking-section{background:linear-gradient(145deg,#123e2a,#020704)}
 }
 @media(max-width:390px){.services-grid{grid-template-columns:1fr}.service-card{min-height:180px}}
+
+
+/* Typography and hero layout matched to the supplied Rooted Families flyer */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700&display=swap');
+.hero.hero-luxury.hero-with-gallery{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ gap:0;min-height:0;padding:64px 6vw 58px;text-align:center;
+ background:radial-gradient(ellipse at 50% 15%,rgba(255,210,112,.23),transparent 36%),linear-gradient(180deg,#123d27 0%,#06180d 100%);
+}
+.hero-with-gallery:before{inset:16px;border:1px solid rgba(231,195,115,.4)}
+.hero-with-gallery .hero-copy{max-width:1100px;width:100%}
+.hero-with-gallery .eyebrow{font:600 clamp(12px,1.2vw,17px) Cinzel,serif;letter-spacing:.3em;color:#f3d99b}
+.hero-with-gallery h1{
+ margin:12px 0 0;font:500 clamp(40px,7.2vw,88px)/.98 "Cinzel Decorative",Cinzel,serif;
+ letter-spacing:.025em;color:#f8e9c5;text-shadow:0 4px 18px #000b;
+}
+.hero-with-gallery h1 em{
+ font-style:normal;font-family:Cinzel,serif;font-size:.58em;letter-spacing:.38em;
+ background:linear-gradient(90deg,#c99c4c,#fff0c3,#d5ad62);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-with-gallery .hero-rule{max-width:720px;margin:14px auto 8px}
+.hero-with-gallery .hero-tagline{
+ font:600 clamp(13px,1.8vw,20px)/1.7 Cinzel,serif;
+ letter-spacing:.34em;color:#f4dca5;text-shadow:0 2px 12px #0008;
+}
+.hero-with-gallery .hero-photo{
+ width:min(100%,1060px);height:clamp(250px,42vw,490px);min-height:0;
+ margin:28px auto 0;position:relative;overflow:hidden;
+ border:1px solid #d7b66f;outline:5px solid rgba(216,183,112,.12);
+ background:#020704;box-shadow:0 22px 60px #0009,0 0 35px #d4ad5a22;
+}
+.hero-with-gallery .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.hero-with-gallery .hero-slide.is-active{opacity:1}
+.hero-with-gallery .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-with-gallery .hero-photo:after{content:"";position:absolute;inset:9px;border:1px solid #f1d99c88;pointer-events:none}
+.hero-with-gallery .hero-photo-caption{
+ position:absolute;z-index:3;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;
+ padding:13px 20px;background:linear-gradient(90deg,#020704ed,#123d27e8);
+ border-top:1px solid #d7b66f88;color:#f7e7c1;
+ font:500 12px Cinzel,serif;letter-spacing:.13em;
+}
+.hero-with-gallery .carousel-controls{display:flex;align-items:center;gap:13px}
+.hero-with-gallery .carousel-arrow{width:30px;height:30px;border:1px solid #d7b66f;background:#06180d;color:#f4dca5;font-size:23px;cursor:pointer}
+.hero-hire-title{margin:25px auto 0;color:#f4dfae;text-shadow:0 4px 15px #0009}
+.hero-hire-title h2{font:500 clamp(39px,7vw,82px)/.95 "Cinzel Decorative",Cinzel,serif;letter-spacing:.02em}
+.hero-hire-title p{margin-top:4px;font:600 clamp(16px,2.5vw,27px) Cinzel,serif;letter-spacing:.58em}
+.hero-with-gallery .hero-ornament{margin-top:22px;color:#e6c47d;font:600 10px Cinzel,serif;letter-spacing:.3em}
+.services-section .section-heading h2,
+.pricing-section .section-heading h2,
+.booking-copy h2,.intro-strip h2,
+.booking-form h3,.service-card h3,.price{
+ font-family:"Cinzel",serif!important;
+}
+.services-section .section-heading h2{font-size:clamp(31px,5.1vw,58px);letter-spacing:.045em;text-transform:uppercase}
+.services-section .section-heading>p{font:500 12px/1.9 Cinzel,serif;letter-spacing:.09em;color:#f0dfba}
+.service-card h3{font-size:clamp(17px,2vw,24px);letter-spacing:.04em;text-transform:uppercase}
+.service-card p{font-family:Montserrat,sans-serif}
+.pricing-section .section-heading h2{font-size:clamp(36px,6vw,66px);letter-spacing:.08em}
+.price{font-family:"Cinzel",serif!important}
+.price span{font-family:Cinzel,serif!important;text-transform:uppercase;letter-spacing:.12em}
+.booking-copy h2{font-size:clamp(32px,4.6vw,58px)}
+.booking-form h3{font-size:27px}
+footer .footer-main h3{font-family:Cinzel,serif;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:700px){
+ .hero.hero-luxury.hero-with-gallery{padding:48px 5vw 42px}
+ .hero-with-gallery:before{inset:8px}
+ .hero-with-gallery h1{font-size:clamp(34px,9.3vw,55px)}
+ .hero-with-gallery h1 em{font-size:.58em;letter-spacing:.24em}
+ .hero-with-gallery .hero-tagline{font-size:11px;letter-spacing:.22em}
+ .hero-with-gallery .hero-photo{height:clamp(240px,66vw,360px);margin-top:20px}
+ .hero-with-gallery .hero-photo-caption{padding:9px 11px;font-size:9px}
+ .hero-hire-title h2{font-size:clamp(34px,9vw,52px)}
+ .hero-hire-title p{font-size:15px;letter-spacing:.45em}
+ .services-section .section-heading h2{font-size:clamp(28px,8vw,40px)}
+}
