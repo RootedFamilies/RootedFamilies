@@ -1623,3 +1623,6 @@ footer .footer-main h3{font-family:Cinzel,serif;letter-spacing:.05em;text-transf
  .hero-hire-title p{font-size:15px;letter-spacing:.45em}
  .services-section .section-heading h2{font-size:clamp(28px,8vw,40px)}
 }
+
+/* Six service categories: balanced three-column desktop grid */
+@media(min-width:1001px){.services-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1050px;gap:18px}}
