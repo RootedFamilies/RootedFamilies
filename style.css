@@ -1258,3 +1258,221 @@ html,body{
   .services-grid .service-card>span{font-size:14px !important;margin-bottom:13px !important}
   .services-grid .service-card{padding-top:23px}
 }
+
+
+/* 2026 emerald-and-champagne luxury refresh — matched to the approved flyer */
+:root{
+  --rf-emerald:#236247;
+  --rf-emerald-light:#347b60;
+  --rf-emerald-deep:#0d3022;
+  --rf-night:#030805;
+  --rf-panel:#050b07;
+  --rf-gold:#d4b574;
+  --rf-gold-bright:#f0d89e;
+  --rf-ivory:#f8f2e4;
+}
+html,body{background:#030805;color:var(--rf-ivory)}
+body{
+  background:
+    radial-gradient(ellipse at 12% 9%,rgba(232,194,111,.16),transparent 23%),
+    radial-gradient(ellipse at 88% 30%,rgba(75,145,105,.22),transparent 34%),
+    linear-gradient(180deg,#347b60 0%,#245b43 23%,#153c2b 48%,#07150d 76%,#030805 100%);
+  background-attachment:fixed;
+}
+.site-header{
+  background:linear-gradient(105deg,rgba(5,35,23,.97),rgba(22,75,51,.96) 58%,rgba(4,15,9,.98));
+  border-bottom:1px solid rgba(212,181,116,.72);
+  box-shadow:0 8px 28px rgba(0,0,0,.34);
+}
+.brand,.brand strong,nav a{color:#fff8e9}
+.brand small,.eyebrow{color:var(--rf-gold-bright)}
+.brand img{border-color:var(--rf-gold-bright);box-shadow:0 0 0 4px rgba(212,181,116,.14),0 6px 18px rgba(0,0,0,.38)}
+.header-book,.mobile-book{
+  background:linear-gradient(135deg,#d2ad68,#f1dca8 52%,#c39a50);
+  color:#101c13;border:1px solid #f4dfad;
+  box-shadow:0 5px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.48);
+}
+.header-book:hover,.mobile-book:hover{background:#fff0c7;color:#102719}
+.menu-button{border-color:rgba(240,217,155,.55)!important}
+.menu-button span{background:#f5e7c5!important}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(226,190,113,.18),transparent 30%),
+    linear-gradient(118deg,#286c50 0%,#194a35 55%,#071a10 100%);
+  color:var(--rf-ivory);
+}
+.hero:before{border-color:rgba(240,217,155,.42)}
+.hero h1{color:#fff8e9;text-shadow:0 2px 20px rgba(0,0,0,.2)}
+.hero h1 em{
+  background:linear-gradient(100deg,#d4b574,#fff0c9,#c69b50);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-intro,.hero-note{color:#e3e9df}
+.hero-photo{
+  border:1px solid var(--rf-gold);
+  outline:7px solid rgba(212,181,116,.12);
+  box-shadow:0 28px 70px rgba(0,0,0,.42),0 0 38px rgba(212,181,116,.12);
+}
+.hero-photo:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,240,201,.58);pointer-events:none}
+.hero-photo-caption,.hero-photo span{
+  background:linear-gradient(110deg,rgba(2,12,7,.94),rgba(17,66,43,.92));
+  border:1px solid rgba(212,181,116,.68);color:#fff0c9;
+}
+.button-primary{
+  background:linear-gradient(135deg,#c49a4e,#f0d99b 52%,#c59b50);
+  border:1px solid #f0d99b;color:#102719;
+}
+.button-outline{border-color:var(--rf-gold);color:#fff0cf;background:rgba(3,20,12,.2)}
+.intro-strip{
+  background:linear-gradient(105deg,#123e2b 0%,#0b2418 54%,#030805 100%);
+  border-top:1px solid rgba(212,181,116,.5);
+  border-bottom:1px solid rgba(212,181,116,.35);
+}
+.intro-strip h2{color:#fff6df}
+.intro-strip p{color:#dce6dc}
+
+/* Service cards: replace the awkward light boxes with the dark, framed layout */
+.services-section{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(226,190,113,.11),transparent 34%),
+    linear-gradient(145deg,#286c50 0%,#1b4c36 42%,#0b2418 100%);
+}
+.services-section .section-heading h2{color:#fff8e9}
+.services-section .section-heading>p{color:#dbe5db}
+.services-section .section-heading .eyebrow{color:#f0d89e}
+.services-grid{
+  gap:0;
+  border:1px solid rgba(212,181,116,.48);
+  background:#030805;
+  box-shadow:0 22px 55px rgba(0,0,0,.34),0 0 0 7px rgba(212,181,116,.055);
+}
+.service-card{
+  position:relative;
+  isolation:isolate;
+  min-height:235px;
+  padding:34px 28px 30px;
+  overflow:hidden;
+  border:1px solid rgba(212,181,116,.48);
+  border-radius:0;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(212,181,116,.075),transparent 42%),
+    linear-gradient(145deg,#080f0a 0%,#030604 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.service-card:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:22px;bottom:22px;
+  width:72px;height:72px;
+  border-right:1px solid rgba(212,181,116,.36);
+  border-bottom:1px solid rgba(212,181,116,.36);
+  pointer-events:none;
+}
+.service-card>span{
+  display:block!important;
+  width:auto!important;height:auto!important;
+  padding:0!important;margin:0 0 24px!important;
+  border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+  color:#e4c98f!important;
+  font:600 17px/1 Cinzel,serif!important;
+  letter-spacing:.18em!important;
+}
+.service-card h3{
+  margin:0!important;
+  color:#fff2d5;
+  font:600 30px/1.05 "Cormorant Garamond",serif;
+}
+.service-card p{
+  max-width:290px;
+  margin-top:13px;
+  color:#d1d9d0;
+  font:400 14px/1.85 Montserrat,sans-serif;
+}
+.service-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(240,216,158,.9);
+  background:linear-gradient(145deg,#102419,#050906 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.22);
+}
+
+/* Carry the same emerald, black and gold finish through the remaining sections */
+.pricing-section{
+  background:linear-gradient(135deg,#0d3022 0%,#08180f 55%,#030805 100%);
+  border-top:1px solid rgba(212,181,116,.25);
+}
+.pricing-section .section-heading h2,.gallery-section .section-heading h2{color:#fff7e7}
+.pricing-section .section-heading>p,.gallery-section .section-heading>p{color:#d5dfd5}
+.price-card,.price-card.featured{
+  background:linear-gradient(145deg,#10271a,#050906);
+  color:#fff5df;border:1px solid rgba(212,181,116,.62);
+  box-shadow:0 20px 48px rgba(0,0,0,.34);
+}
+.price-card.featured{border:2px solid var(--rf-gold)}
+.price-label,.policy{color:#e8cb8c}
+.price,.price-card>p:last-child{color:#fff6e4}
+.price span{color:#d2ddd2}
+.gallery-section{
+  background:linear-gradient(180deg,#07190f 0%,#030805 100%);
+}
+.gallery-card{
+  border:1px solid var(--rf-gold);
+  outline:5px solid rgba(212,181,116,.075);
+  box-shadow:0 22px 48px rgba(0,0,0,.42);
+}
+.booking-section{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(212,181,116,.12),transparent 30%),
+    linear-gradient(120deg,#123e2b 0%,#07190f 52%,#030805 100%);
+  border-top:1px solid rgba(212,181,116,.32);
+}
+.booking-copy h2{color:#fff7e7}
+.booking-copy>p,.booking-note{color:#dce5dc}
+.booking-form{
+  background:linear-gradient(145deg,#fffaf0,#eee4cd);
+  border:1px solid #d4b574;
+  box-shadow:0 28px 70px rgba(0,0,0,.42),0 0 0 6px rgba(212,181,116,.08);
+}
+footer{
+  background:linear-gradient(110deg,#030805 0%,#07190f 56%,#123e2b 100%);
+  border-top:2px solid var(--rf-gold);
+}
+.footer-main h3,.footer-bottom span:last-child{color:#efd69d}
+.footer-main p,.footer-bottom{color:#d0d9cf}
+.footer-links a{color:#fff0d0}
+@media(max-width:1000px){
+  nav{background:linear-gradient(110deg,#0a2418,#123e2b)!important;border-color:rgba(212,181,116,.48)}
+  nav a{color:#fff3d9;border-color:rgba(212,181,116,.22)}
+}
+@media(max-width:700px){
+  .hero{background:linear-gradient(145deg,#2c7455 0%,#194a35 55%,#07190f 100%)}
+  .services-section{padding:64px 6vw 70px}
+  .services-section .section-heading{margin-bottom:32px}
+  .services-section .section-heading h2{
+    max-width:340px;
+    font-size:clamp(32px,8.2vw,42px);
+    line-height:1.02;
+    text-wrap:balance;
+  }
+  .services-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0;
+    border:1px solid rgba(212,181,116,.55);
+  }
+  .service-card{
+    min-width:0;
+    min-height:205px;
+    padding:25px 17px 24px;
+  }
+  .service-card>span{font-size:14px!important;margin-bottom:19px!important}
+  .service-card h3{font-size:25px;overflow-wrap:anywhere}
+  .service-card p{font-size:12px;line-height:1.75;margin-top:10px}
+  .service-card:after{right:13px;bottom:13px;width:48px;height:48px}
+  .pricing-section{background:linear-gradient(145deg,#0d3022,#030805)}
+  .gallery-section{background:linear-gradient(180deg,#07190f,#030805)}
+  .booking-section{background:linear-gradient(145deg,#123e2b 0%,#07190f 52%,#030805 100%)}
+  .mobile-book{background:linear-gradient(135deg,#d2ad68,#f1dca8 52%,#c39a50);color:#101c13}
+}
