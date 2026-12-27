@@ -103,19 +103,29 @@ footer{
   .header-book{min-width:112px;min-height:39px;padding:0 10px;font-size:8px;letter-spacing:.06em}
 }
 
-/* Header quick links */
-.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px}
-.header-cash{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:94px;min-height:42px;padding:0 13px;
-  border:1px solid var(--gold);border-radius:2px;
-  background:linear-gradient(135deg,#f7f0df,#e9dfc8);
-  color:var(--green);font:600 10px/1 Montserrat,Arial,sans-serif;
-  letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
-  transition:background .2s ease,color .2s ease,transform .2s ease;
+
+/* Final compact header booking button */
+.header-actions{display:flex;align-items:center;justify-content:flex-end}
+.header-book{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:0;
+  min-height:36px;
+  padding:0 12px;
+  border:1px solid #d5b56c;
+  border-radius:3px;
+  background:linear-gradient(135deg,#0b3828,#164a35);
+  color:#fff4d8;
+  font:600 9px/1 Montserrat,Arial,sans-serif;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  box-shadow:0 2px 8px rgba(4,28,20,.16);
 }
-.header-cash:hover{background:var(--gold);color:#102b1e;transform:translateY(-1px)}
+.header-book:hover{background:linear-gradient(135deg,#b88937,#e0c477);color:#102b1e}
 @media(max-width:700px){
-  .header-actions{gap:5px}
-  .header-cash{min-width:66px;min-height:39px;padding:0 7px;font-size:8px;letter-spacing:.03em}
+  .header-actions{min-width:0}
+  .header-book{min-height:34px;padding:0 9px;font-size:8px;letter-spacing:.025em}
 }
