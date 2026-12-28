@@ -9,6 +9,15 @@ if (menuButton && navigation) {
     menuButton.setAttribute('aria-expanded', String(open));
   });
 
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('open')) {
+      navigation.classList.remove('open');
+      menuButton.classList.remove('active');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.focus();
+    }
+  });
+
   document.querySelectorAll('#navigation a').forEach(link => {
     link.addEventListener('click', () => {
       navigation.classList.remove('open');
@@ -144,10 +153,23 @@ if (bookingForm) {
     }
   };
 
+  const stop = () => window.clearInterval(timer);
   const restart = () => {
-    window.clearInterval(timer);
+    stop();
+    if (document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
     timer = window.setInterval(() => show(current + 1), 5000);
   };
+
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', restart);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) restart();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else restart();
+  });
 
   carousel.querySelector('.carousel-prev')?.addEventListener(
     'click',
