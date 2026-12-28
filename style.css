@@ -162,3 +162,11 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 @media(max-width:700px){
   .hero-carousel .hero-slide{height:300px;}
 }
+
+
+/* Align the carousel's dark caption strip with the outer bottom edge of its frame. */
+.hero-photo-caption{
+  right:0;
+  bottom:0;
+  left:0;
+}
