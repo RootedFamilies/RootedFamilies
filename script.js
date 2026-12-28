@@ -212,6 +212,16 @@ if (bookingForm) {
 
   updateToggle();
 
+  // Respect changes to the visitor's reduced-motion preference while the page is open.
+  reducedMotion.addEventListener?.('change', event => {
+    if (event.matches) {
+      isPaused = true;
+      manualPlay = false;
+      stop();
+      updateToggle();
+    }
+  });
+
   carousel.addEventListener('mouseenter', stop);
   carousel.addEventListener('mouseleave', restart);
   carousel.addEventListener('focusin', stop);
