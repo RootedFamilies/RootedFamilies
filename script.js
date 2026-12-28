@@ -61,6 +61,18 @@ const supabaseClient = window.supabase?.createClient
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
   : null;
 
+// Keep public booking submissions separate from any administrator login session.
+const publicBookingClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: 'rooted-families-public-booking'
+      }
+    })
+  : null;
+
 // Booking form submission
 const bookingForm = document.getElementById('bookingForm');
 
@@ -68,7 +80,7 @@ if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
     event.preventDefault();
 
-    if (!supabaseClient) {
+    if (!publicBookingClient) {
       alert('The booking service is temporarily unavailable. Please contact rootedfamilies@icloud.com to request your session.');
       return;
     }
@@ -115,7 +127,7 @@ if (bookingForm) {
     }
 
     try {
-      const { error } = await supabaseClient
+      const { error } = await publicBookingClient
         .from('Bookings')
         .insert([booking]);
 
