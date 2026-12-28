@@ -89,3 +89,8 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 .booking-status{min-height:1.5em;margin-top:14px;color:var(--gold2);font:500 14px/1.5 'Cormorant Garamond',serif}
 .booking-form[aria-busy="true"] .submit-button{opacity:.75;cursor:wait}
 .submit-button:disabled{opacity:.75;cursor:wait;transform:none;box-shadow:none}
+
+/* Give visitors an explicit, keyboard-accessible slideshow pause control. */
+.carousel-toggle{min-height:36px;padding:0 10px;border:1px solid var(--gold);border-radius:18px;background:#08190f;color:var(--gold2);font:500 10px Montserrat,Arial,sans-serif;cursor:pointer}
+.carousel-toggle:hover{background:#173b26}
+.carousel-toggle:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
