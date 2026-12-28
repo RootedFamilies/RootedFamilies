@@ -70,6 +70,27 @@ const publicBookingClient = window.supabase?.createClient
   : null;
 
 // Booking form submission
+const bookingHours = document.getElementById('hours');
+const bookingEstimate = document.getElementById('bookingEstimate');
+
+if (bookingHours && bookingEstimate) {
+  const updateBookingEstimate = () => {
+    const selectedHours = bookingHours.value;
+    const hoursMatch = selectedHours.match(/^(\\d+) hour/);
+
+    if (!hoursMatch) {
+      bookingEstimate.textContent = 'Custom session pricing will be discussed with you before your appointment is confirmed. A $50 deposit is required to secure your session.';
+      return;
+    }
+
+    const total = Number(hoursMatch[1]) * 100;
+    bookingEstimate.textContent = `Session price estimate: ${total} for ${hoursMatch[1]} ${Number(hoursMatch[1]) === 1 ? 'hour' : 'hours'}. A $50 deposit is required to secure your session; final booking details will be confirmed by Rooted Families.`;
+  };
+
+  bookingHours.addEventListener('change', updateBookingEstimate);
+  updateBookingEstimate();
+}
+
 const bookingForm = document.getElementById('bookingForm');
 
 if (bookingForm) {
