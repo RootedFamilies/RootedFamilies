@@ -57,10 +57,9 @@ if (year) year.textContent = new Date().getFullYear();
 const SUPABASE_URL = 'https://fmuypxuoejddafphygwl.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NX_Mna1_gFmouvhuRGkHqw_fmcYKR5H';
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
 
 // Booking form submission
 const bookingForm = document.getElementById('bookingForm');
@@ -68,6 +67,11 @@ const bookingForm = document.getElementById('bookingForm');
 if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
     event.preventDefault();
+
+    if (!supabaseClient) {
+      alert('The booking service is temporarily unavailable. Please contact rootedfamilies@icloud.com to request your session.');
+      return;
+    }
 
     const value = id =>
       document.getElementById(id)?.value.trim() || '';
