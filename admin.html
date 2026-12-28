@@ -276,7 +276,16 @@
                 placeholder="Enter payment details or notes...">${safe(booking.payment_notes)}</textarea>
             </div>
 
+            <div class="field">
+              <label>Deposit Payment Deadline</label>
+              <input class="deadlineInput" type="text"
+                placeholder="Example: January 5, 2027">
+              <small>Enter the agreed deadline before sending the deposit request.</small>
+            </div>
+
             <button class="savePaymentButton">Save Payment Information</button>
+            <button class="requestDepositButton">Email Deposit Request</button>
+            <button class="confirmDepositButton">Email Deposit Confirmation</button>
           </div>
 
           <button class="saveStatusButton">Save Booking Status</button>
@@ -412,6 +421,64 @@
           message.textContent = 'Payment information saved successfully.';
           await loadBookings();
         });
+
+        async function sendPaymentEmail(action) {
+          const deadline = card.querySelector('.deadlineInput').value.trim();
+          if (action === 'request_deposit') {
+            if (!deadline) {
+              message.textContent = 'Enter the agreed payment deadline before sending the deposit request.';
+              card.querySelector('.deadlineInput').focus();
+              return;
+            }
+            if (!card.querySelector('.requiredInput').checked ||
+                Number(depositInput.value) <= 0) {
+              message.textContent = 'Save a required deposit amount before sending the request.';
+              return;
+            }
+          }
+
+          if (action === 'confirm_deposit') {
+            if (!card.querySelector('.verifiedInput').checked ||
+                Number(receivedInput.value) < Number(depositInput.value) ||
+                Number(depositInput.value) <= 0) {
+              message.textContent = 'Record the full deposit received and mark it verified before sending confirmation.';
+              return;
+            }
+          }
+
+          message.textContent = action === 'request_deposit'
+            ? 'Sending deposit request email...'
+            : 'Sending deposit confirmation email...';
+
+          const { data: emailData, error: emailError } =
+            await supabaseClient.functions.invoke('Notify_Booking_Status', {
+              body: {
+                booking_id: booking.id,
+                action,
+                deadline
+              }
+            });
+
+          if (emailError || !emailData?.success) {
+            let details = '';
+            if (emailError?.context && typeof emailError.context.clone === 'function') {
+              try { details = await emailError.context.clone().text(); } catch (_) {}
+            }
+            message.textContent = 'Payment email could not be sent: ' +
+              (emailError?.message || emailData?.error || 'Unknown notification error.') +
+              (details ? ' ' + details : '');
+            return;
+          }
+
+          message.textContent = action === 'request_deposit'
+            ? 'Deposit request email accepted by the email service.'
+            : 'Deposit confirmation email accepted by the email service.';
+        }
+
+        card.querySelector('.requestDepositButton').addEventListener('click', () =>
+          sendPaymentEmail('request_deposit'));
+        card.querySelector('.confirmDepositButton').addEventListener('click', () =>
+          sendPaymentEmail('confirm_deposit'));
 
         bookingsContainer.appendChild(card);
       });
