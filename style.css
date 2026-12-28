@@ -94,3 +94,9 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 .carousel-toggle{min-height:36px;padding:0 10px;border:1px solid var(--gold);border-radius:18px;background:#08190f;color:var(--gold2);font:500 10px Montserrat,Arial,sans-serif;cursor:pointer}
 .carousel-toggle:hover{background:#173b26}
 .carousel-toggle:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* Extra-small phones: keep service cards readable instead of squeezing two columns. */
+@media (max-width:380px) {
+  .services-grid { grid-template-columns:minmax(0,1fr); }
+  .service-card { min-height:0; }
+}
