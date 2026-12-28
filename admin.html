@@ -603,6 +603,12 @@
 
     document.getElementById('loginForm').addEventListener('submit', async event => {
       event.preventDefault();
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Signing In...';
+      }
       loginMessage.textContent = 'Signing in...';
 
       const email = document.getElementById('email').value;
@@ -624,6 +630,11 @@
         await loadBookings();
       } catch (loginError) {
         loginMessage.textContent = 'Sign-in could not be completed. Check your connection and try again.';
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Sign In';
+        }
       }
     });
 
