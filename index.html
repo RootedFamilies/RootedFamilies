@@ -93,13 +93,13 @@
     <form id="bookingForm" class="booking-form">
       <h3>Appointment Request</h3>
       <p class="form-intro">Tell us what you're planning. We'll contact you to confirm availability.</p>
-      <label>Full Name<input id="name" name="name" type="text" autocomplete="name" required></label>
-      <div class="form-row"><label>Email Address<input id="email" name="email" type="email" autocomplete="email" required></label><label>Phone Number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label></div>
+      <label>Full Name<input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required></label>
+      <div class="form-row"><label>Email Address<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Phone Number<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="30" required></label></div>
       <div class="form-row"><label>Preferred Date<input id="date" name="date" type="date" required></label><label>Preferred Time<input id="time" name="time" type="time" required></label></div>
       <div class="form-row"><label>Session Type<select id="type" name="type" required><option value="">Choose a session</option><option>Individual Portrait</option><option>Family Portrait</option><option>Maternity</option><option>Couples</option><option>Graduation</option><option>Birthday / Event</option><option>Commercial / Branding</option><option>Other</option></select></label><label>Session Length<select id="hours" name="hours"><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>Custom / To discuss</option></select></label></div>
       <p id="bookingEstimate" class="booking-estimate" role="status" aria-live="polite">Session price estimate: $100 for 1 hour. A $50 deposit is required to secure your session; final booking details will be confirmed by Rooted Families.</p>
       <label>Location Preference<select id="location" name="location"><option>Studio / Indoor</option><option>Outdoor / On-location</option><option>Event venue</option><option>To discuss</option></select></label>
-      <label>Tell me more about your event<textarea id="message" name="message" rows="4" placeholder="Number of people, preferred location, special requests, or anything else we should know."></textarea></label>
+      <label>Tell me more about your event<textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Number of people, preferred location, special requests, or anything else we should know."></textarea></label>
       <button type="submit" class="button button-primary submit-button">Send Appointment Request</button>
       <p id="bookingStatus" class="booking-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="privacy-note">Submitting this form sends an appointment request for review; it does not automatically reserve or confirm a time.</p>
