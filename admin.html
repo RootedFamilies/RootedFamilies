@@ -355,7 +355,8 @@
           saveStatusButton.disabled = true;
           try {
           const newStatus = statusSelect.value;
-          const statusChanged = newStatus !== booking.status;
+          const currentStatus = String(booking.status || 'Pending').toLowerCase();
+          const statusChanged = newStatus.toLowerCase() !== currentStatus;
 
           const { data: updatedBooking, error } = await supabaseClient
             .from('Bookings')
