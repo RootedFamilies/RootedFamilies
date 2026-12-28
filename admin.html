@@ -306,9 +306,12 @@
         receivedInput.addEventListener('input', updateBalance);
 
         card.querySelector('.saveStatusButton').addEventListener('click', async () => {
+          const newStatus = statusSelect.value;
+          const statusChanged = newStatus !== booking.status;
+
           const { error } = await supabaseClient
             .from('Bookings')
-            .update({ status: statusSelect.value })
+            .update({ status: newStatus })
             .eq('id', booking.id);
 
           if (error) {
@@ -316,7 +319,30 @@
             return;
           }
 
-          message.textContent = 'Booking status updated.';
+          if (statusChanged && ['Approved', 'Declined'].includes(newStatus)) {
+            message.textContent = 'Status saved. Sending customer notification...';
+
+            const { data: emailData, error: emailError } =
+              await supabaseClient.functions.invoke('Notify_Booking_Status', {
+                body: {
+                  booking_id: booking.id,
+                  status: newStatus
+                }
+              });
+
+            if (emailError || !emailData?.success) {
+              message.textContent =
+                'Booking status was saved, but the customer email could not be sent. ' +
+                (emailError?.message || emailData?.error || 'Please check the function logs.');
+              await loadBookings();
+              return;
+            }
+
+            message.textContent = 'Booking status updated and customer notification email sent.';
+          } else {
+            message.textContent = 'Booking status updated. No notification was needed.';
+          }
+
           await loadBookings();
         });
 
