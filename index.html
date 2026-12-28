@@ -16,7 +16,6 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="logo-bg-remove" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.5 -2.5 -0.5 0 4.6"/></filter></svg>
-<div class="announcement-banner" role="note" aria-label="Appointment request notice"><span class="announcement-label">PLEASE NOTE</span><span>Appointment requests are sent directly to Rooted Families for review. We will contact you to confirm your appointment.</span></div>
 <header class="site-header">
   <a href="#home" class="brand" aria-label="Rooted Families home">
     <img src="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1" alt="Rooted Families Photo Studios logo" width="1312" height="1199">
@@ -105,6 +104,15 @@
       <p id="bookingStatus" class="booking-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="privacy-note">Submitting this form sends an appointment request for review; it does not automatically reserve or confirm a time.</p>
     </form>
+    <dialog id="bookingSuccessDialog" class="booking-success-dialog" aria-labelledby="bookingSuccessTitle">
+      <div class="booking-success-content">
+        <span class="eyebrow">REQUEST RECEIVED</span>
+        <h3 id="bookingSuccessTitle">Thank you for reaching out!</h3>
+        <p>Your booking request has been sent to Rooted Families. You’ll receive an email from us soon with a follow-up about your appointment.</p>
+        <p class="booking-success-note">Your appointment is not confirmed until we contact you.</p>
+        <button type="button" class="button button-primary" id="bookingSuccessClose">Close</button>
+      </div>
+    </dialog>
   </section>
 </main>
 <footer id="contact">
