@@ -161,6 +161,7 @@ if (bookingForm) {
       }
 
       bookingForm.reset();
+      bookingHours?.dispatchEvent(new Event('change'));
 
     } catch (error) {
       console.error('Booking submission error:', error);
