@@ -104,3 +104,9 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 
 /* Clear, responsive session price estimate in the appointment form. */
 .booking-estimate{margin:0 0 17px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(217,182,111,.08);color:var(--gold2);font:500 13px/1.55 'Cormorant Garamond',serif}
+
+
+/* Top-of-page announcement clarifying where appointment requests are sent. */
+.announcement-banner{position:relative;z-index:1001;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 12px;padding:10px 5vw;background:linear-gradient(100deg,#e8c77f,#c69a4c);color:#1b1609;text-align:center;font:500 12px/1.45 Montserrat,Arial,sans-serif;border-bottom:1px solid #f7e1a4;}
+.announcement-label{font:700 10px Cinzel,serif;letter-spacing:.13em;white-space:nowrap;}
+@media(max-width:700px){.announcement-banner{padding:9px 5vw;font-size:11px;gap:4px 8px;}}
