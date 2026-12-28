@@ -331,10 +331,23 @@
               });
 
             if (emailError || !emailData?.success) {
-              message.textContent =
+              let emailErrorDetails = '';
+
+              if (emailError?.context && typeof emailError.context.clone === 'function') {
+                try {
+                  emailErrorDetails = await emailError.context.clone().text();
+                } catch (detailsError) {
+                  emailErrorDetails = 'The server response details could not be read.';
+                }
+              }
+
+              const visibleError =
                 'Booking status was saved, but the customer email could not be sent. ' +
-                (emailError?.message || emailData?.error || 'Please check the function logs.');
+                (emailError?.message || emailData?.error || 'Unknown notification error.') +
+                (emailErrorDetails ? ' Server details: ' + emailErrorDetails : '');
+
               await loadBookings();
+              message.textContent = visibleError;
               return;
             }
 
