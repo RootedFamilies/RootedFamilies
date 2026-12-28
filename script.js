@@ -163,7 +163,7 @@ if (bookingForm) {
       if (bookingSuccessDialog?.showModal) {
         bookingSuccessDialog.showModal();
       } else if (statusMessage) {
-        statusMessage.textContent = 'Your booking request has been sent to Rooted Families. You’ll receive an email from us soon with a follow-up about your appointment. Your appointment is not confirmed until we contact you.';
+        statusMessage.textContent = 'Your booking request has been sent to Rooted Families. We’ll review your request and follow up with you by email soon. Your appointment is not confirmed until we contact you.';
       }
 
       bookingForm.reset();
