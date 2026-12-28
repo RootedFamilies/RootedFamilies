@@ -8,6 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       padding: 24px;
@@ -15,28 +16,39 @@
       background: #f5f1e9;
       color: #29382d;
     }
+
     .container {
       max-width: 1050px;
       margin: 35px auto;
     }
+
     .panel {
       background: white;
       padding: 28px;
       border-radius: 16px;
       box-shadow: 0 5px 24px #00000010;
     }
-    h1, h2 { color: #36533e; }
-    input, button, select {
+
+    h1, h2, h3 { color: #36533e; }
+
+    input, button, select, textarea {
       font: inherit;
       padding: 12px;
       border-radius: 8px;
     }
-    input {
-      display: block;
+
+    input, select, textarea {
       width: 100%;
-      margin: 10px 0 16px;
+      margin: 8px 0 14px;
       border: 1px solid #ccc;
+      background: white;
     }
+
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
     button {
       border: 0;
       cursor: pointer;
@@ -44,28 +56,72 @@
       color: white;
       margin: 4px;
     }
+
     button:hover { opacity: .88; }
+
     .secondary { background: #777; }
-    .danger { background: #9b4949; }
+
     .booking {
       border: 1px solid #e3e3dc;
       border-radius: 12px;
-      padding: 18px;
-      margin: 14px 0;
+      padding: 20px;
+      margin: 18px 0;
       overflow-wrap: anywhere;
     }
+
     .booking p { margin: 7px 0; }
-    .muted { color: #777; }
+
+    .payment-section {
+      background: #f7f6f0;
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .payment-section h3 { margin-top: 0; }
+
+    .field {
+      margin: 12px 0;
+    }
+
+    .field label {
+      display: block;
+      font-weight: bold;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .check-row input {
+      width: auto;
+      margin: 0;
+    }
+
+    .balance {
+      font-size: 19px;
+      font-weight: bold;
+      color: #36533e;
+      margin: 14px 0;
+    }
+
     #dashboard { display: none; }
-    #message { margin: 12px 0; }
+
+    #message, #loginMessage { margin: 12px 0; }
+
     @media (max-width: 600px) {
       body { padding: 12px; }
       .panel { padding: 18px; }
     }
   </style>
 </head>
+
 <body>
   <main class="container">
+
     <section class="panel" id="login">
       <h1>Rooted Families</h1>
       <h2>Administrator Login</h2>
@@ -80,17 +136,21 @@
 
         <button type="submit">Sign In</button>
       </form>
+
       <p id="loginMessage" role="status"></p>
     </section>
 
     <section class="panel" id="dashboard">
       <h1>Booking Dashboard</h1>
       <p>Welcome to your private administrator area.</p>
+
       <button id="refreshButton">Refresh Bookings</button>
       <button class="secondary" id="logoutButton">Sign Out</button>
+
       <p id="message" role="status"></p>
       <div id="bookings"></div>
     </section>
+
   </main>
 
   <script>
@@ -123,6 +183,10 @@
       })[character]);
     }
 
+    function money(value) {
+      return '$' + Number(value || 0).toFixed(2);
+    }
+
     async function loadBookings() {
       message.textContent = 'Loading bookings...';
       bookingsContainer.replaceChildren();
@@ -145,42 +209,166 @@
         const card = document.createElement('article');
         card.className = 'booking';
 
+        const total = Number(booking.total_amount || 0);
+        const deposit = Number(booking.deposit_amount || 0);
+        const received = Number(booking.deposit_received || 0);
+        const balance = Math.max(0, total - received);
+
         card.innerHTML = `
           <h3>${safe(booking.name || 'Booking request')}</h3>
+
           <p><strong>Email:</strong> ${safe(booking.email)}</p>
           <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
           <p><strong>Category:</strong> ${safe(booking.category)}</p>
           <p><strong>Date:</strong> ${safe(booking.date)}</p>
           <p><strong>Time:</strong> ${safe(booking.time)}</p>
           <p><strong>Message:</strong> ${safe(booking.message)}</p>
-          <p><strong>Status:</strong> ${safe(booking.status || 'Pending')}</p>
-          <label>Update booking status:
+
+          <div class="field">
+            <label>Booking Status</label>
             <select class="statusSelect">
               <option value="Pending">Pending</option>
               <option value="Approved">Approved</option>
               <option value="Declined">Declined</option>
             </select>
-          </label>
-          <button class="saveButton">Save Status</button>
+          </div>
+
+          <div class="payment-section">
+            <h3>Deposit & Payment Management</h3>
+
+            <div class="field">
+              <label>Total Booking Price ($)</label>
+              <input class="totalInput" type="number" min="0" step="0.01"
+                value="${total}">
+            </div>
+
+            <div class="check-row">
+              <input class="requiredInput" type="checkbox"
+                ${booking.deposit_required ? 'checked' : ''}>
+              <label>Deposit Required</label>
+            </div>
+
+            <div class="field">
+              <label>Required Deposit ($)</label>
+              <input class="depositInput" type="number" min="0" step="0.01"
+                value="${deposit}">
+            </div>
+
+            <div class="field">
+              <label>Deposit Received ($)</label>
+              <input class="receivedInput" type="number" min="0" step="0.01"
+                value="${received}">
+            </div>
+
+            <div class="check-row">
+              <input class="verifiedInput" type="checkbox"
+                ${booking.deposit_verified ? 'checked' : ''}>
+              <label>Deposit Payment Verified</label>
+            </div>
+
+            <div class="balance">
+              Remaining Balance: <span class="balanceValue">${money(balance)}</span>
+            </div>
+
+            <div class="field">
+              <label>Payment Notes</label>
+              <textarea class="notesInput"
+                placeholder="Enter payment details or notes...">${safe(booking.payment_notes)}</textarea>
+            </div>
+
+            <button class="savePaymentButton">Save Payment Information</button>
+          </div>
+
+          <button class="saveStatusButton">Save Booking Status</button>
         `;
 
-        const select = card.querySelector('.statusSelect');
-        select.value = ['Pending', 'Approved', 'Declined'].includes(booking.status)
+        const statusSelect = card.querySelector('.statusSelect');
+
+        statusSelect.value = ['Pending', 'Approved', 'Declined'].includes(booking.status)
           ? booking.status
           : 'Pending';
 
-        card.querySelector('.saveButton').addEventListener('click', async () => {
+        const totalInput = card.querySelector('.totalInput');
+        const depositInput = card.querySelector('.depositInput');
+        const receivedInput = card.querySelector('.receivedInput');
+        const balanceValue = card.querySelector('.balanceValue');
+
+        function updateBalance() {
+          const currentTotal = Number(totalInput.value) || 0;
+          const currentReceived = Number(receivedInput.value) || 0;
+
+          balanceValue.textContent = money(
+            Math.max(0, currentTotal - currentReceived)
+          );
+        }
+
+        totalInput.addEventListener('input', updateBalance);
+        receivedInput.addEventListener('input', updateBalance);
+
+        card.querySelector('.saveStatusButton').addEventListener('click', async () => {
           const { error } = await supabaseClient
             .from('Bookings')
-            .update({ status: select.value })
+            .update({ status: statusSelect.value })
             .eq('id', booking.id);
 
           if (error) {
-            message.textContent = 'Could not update booking: ' + error.message;
+            message.textContent = 'Could not update status: ' + error.message;
             return;
           }
 
           message.textContent = 'Booking status updated.';
+          await loadBookings();
+        });
+
+        card.querySelector('.savePaymentButton').addEventListener('click', async () => {
+          const totalAmount = Number(totalInput.value);
+          const depositAmount = Number(depositInput.value);
+          const depositReceived = Number(receivedInput.value);
+
+          if (
+            !Number.isFinite(totalAmount) ||
+            !Number.isFinite(depositAmount) ||
+            !Number.isFinite(depositReceived) ||
+            totalAmount < 0 ||
+            depositAmount < 0 ||
+            depositReceived < 0
+          ) {
+            message.textContent = 'Please enter valid payment amounts.';
+            return;
+          }
+
+          if (depositAmount > totalAmount) {
+            message.textContent = 'The required deposit cannot exceed the total booking price.';
+            return;
+          }
+
+          if (depositReceived > totalAmount) {
+            message.textContent = 'The amount received cannot exceed the total booking price.';
+            return;
+          }
+
+          const paymentData = {
+            total_amount: totalAmount,
+            deposit_required: card.querySelector('.requiredInput').checked,
+            deposit_amount: depositAmount,
+            deposit_received: depositReceived,
+            deposit_verified: card.querySelector('.verifiedInput').checked,
+            payment_notes: card.querySelector('.notesInput').value
+          };
+
+          message.textContent = 'Saving payment information...';
+
+          const { error } = await supabaseClient
+            .from('Bookings')
+            .update(paymentData)
+            .eq('id', booking.id);
+
+          if (error) {
+            message.textContent = 'Could not save payment information: ' + error.message;
+            return;
+          }
+
+          message.textContent = 'Payment information saved successfully.';
           await loadBookings();
         });
 
