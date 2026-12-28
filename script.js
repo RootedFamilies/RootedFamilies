@@ -84,7 +84,7 @@ if (bookingHours && bookingEstimate) {
     }
 
     const total = Number(hoursMatch[1]) * 100;
-    bookingEstimate.textContent = `Session price estimate: ${total} for ${hoursMatch[1]} ${Number(hoursMatch[1]) === 1 ? 'hour' : 'hours'}. A $50 deposit is required to secure your session; final booking details will be confirmed by Rooted Families.`;
+    bookingEstimate.textContent = `Session price estimate: $${total} for ${hoursMatch[1]} ${Number(hoursMatch[1]) === 1 ? 'hour' : 'hours'}. A $50 deposit is required to secure your session; final booking details will be confirmed by Rooted Families.`;
   };
 
   bookingHours.addEventListener('change', updateBookingEstimate);
