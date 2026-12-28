@@ -76,7 +76,7 @@ const bookingEstimate = document.getElementById('bookingEstimate');
 if (bookingHours && bookingEstimate) {
   const updateBookingEstimate = () => {
     const selectedHours = bookingHours.value;
-    const hoursMatch = selectedHours.match(/^(\\d+) hour/);
+    const hoursMatch = selectedHours.match(/^(\d+) hour/);
 
     if (!hoursMatch) {
       bookingEstimate.textContent = 'Custom session pricing will be discussed with you before your appointment is confirmed. A $50 deposit is required to secure your session.';
