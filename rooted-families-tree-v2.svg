@@ -1,17 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<circle cx="256" cy="256" r="250" fill="#FBF9F3"/>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M256 344 C253 290 260 235 256 168 M256 253 C218 226 180 194 139 155 M256 250 C294 222 333 190 374 151 M256 208 C236 177 221 144 215 108 M256 207 C278 174 295 143 301 108" stroke="#183B32" stroke-width="13"/>
-<path d="M256 340 C227 366 197 386 164 400 M256 340 C285 366 315 386 348 400 M256 340 C244 376 233 401 220 421 M256 340 C268 376 279 401 292 421" stroke="#C9AD78" stroke-width="8"/>
-<path d="M139 155 Q112 132 98 103 M139 155 Q166 133 178 102 M374 151 Q401 129 414 101 M374 151 Q346 131 334 101 M215 108 Q197 83 196 58 M301 108 Q319 83 320 58" stroke="#183B32" stroke-width="9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+<title id="title">Rooted Families family tree</title><desc id="desc">An elegant organic family tree with forest green foliage, a flowing trunk, and detailed champagne gold roots.</desc>
+<defs>
+ <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6f5128"/><stop offset=".35" stop-color="#c9ad78"/><stop offset=".62" stop-color="#244b3b"/><stop offset="1" stop-color="#183b32"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315b43"/><stop offset=".55" stop-color="#183b32"/><stop offset="1" stop-color="#102a23"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ead8ad"/><stop offset=".5" stop-color="#c9ad78"/><stop offset="1" stop-color="#987444"/></linearGradient>
+ <g id="leaf"><path d="M0 0 C-22 -19 -19 -43 0 -58 C19 -43 22 -19 0 0Z" fill="url(#leaf)" stroke="#c9ad78" stroke-width="1.8"/><path d="M0 -2 Q0 -28 0 -53" fill="none" stroke="#d6c08f" stroke-width="1.2"/></g>
+</defs>
+<path d="M450 650 C385 600 310 615 245 658 M450 650 C515 600 590 615 655 658 M450 650 C350 640 310 690 260 706 M450 650 C550 640 590 690 640 706" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+<g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round">
+<path d="M450 630 C420 675 395 692 365 720 M450 630 C480 675 505 692 535 720 M450 640 C430 690 430 710 425 738 M450 640 C470 690 470 710 475 738"/>
+<path d="M450 620 C375 620 340 645 300 672 M450 620 C525 620 560 645 600 672"/>
 </g>
-<g fill="#183B32">
-<ellipse cx="97" cy="99" rx="18" ry="34" transform="rotate(-36 97 99)"/><ellipse cx="179" cy="101" rx="18" ry="34" transform="rotate(34 179 101)"/>
-<ellipse cx="414" cy="97" rx="18" ry="34" transform="rotate(36 414 97)"/><ellipse cx="333" cy="100" rx="18" ry="34" transform="rotate(-34 333 100)"/>
-<ellipse cx="196" cy="57" rx="17" ry="32" transform="rotate(-10 196 57)"/><ellipse cx="320" cy="57" rx="17" ry="32" transform="rotate(10 320 57)"/>
-<ellipse cx="139" cy="155" rx="18" ry="34" transform="rotate(-55 139 155)"/><ellipse cx="374" cy="151" rx="18" ry="34" transform="rotate(55 374 151)"/>
-<ellipse cx="256" cy="90" rx="19" ry="37"/>
+<path d="M450 625 C420 565 430 505 444 450 C452 415 448 370 450 325 C420 350 390 367 350 375 C305 385 280 410 240 420 C295 420 335 400 370 390 C405 380 430 355 450 325 C475 355 500 380 535 390 C570 400 610 420 660 420 C620 410 595 385 550 375 C510 367 480 350 450 325 C445 275 450 230 450 185" fill="none" stroke="url(#trunk)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="url(#trunk)" stroke-width="15" stroke-linecap="round">
+<path d="M450 365 C405 320 370 280 325 250 C285 225 250 215 210 200"/>
+<path d="M450 345 C495 300 530 265 580 235 C625 210 665 200 710 185"/>
+<path d="M450 300 C405 255 390 210 385 165"/>
+<path d="M450 300 C495 255 510 210 515 165"/>
+<path d="M365 275 C330 245 300 230 270 225"/>
+<path d="M535 265 C570 235 605 220 640 215"/>
+<path d="M325 250 C300 215 290 180 295 145"/>
+<path d="M580 235 C605 200 615 165 605 130"/>
 </g>
-<g fill="#C9AD78"><ellipse cx="121" cy="127" rx="9" ry="20" transform="rotate(-35 121 127)"/><ellipse cx="391" cy="125" rx="9" ry="20" transform="rotate(35 391 125)"/><ellipse cx="230" cy="134" rx="8" ry="19" transform="rotate(-20 230 134)"/><ellipse cx="282" cy="134" rx="8" ry="19" transform="rotate(20 282 134)"/></g>
-<path d="M256 342 C213 353 174 375 133 407 M256 342 C299 353 338 375 379 407 M256 342 C237 380 208 410 178 434 M256 342 C275 380 304 410 334 434" fill="none" stroke="#183B32" stroke-width="7" stroke-linecap="round"/>
+<g>
+<use href="#leaf" transform="translate(210 200) rotate(-58) scale(1.05)"/><use href="#leaf" transform="translate(250 220) rotate(-42)"/><use href="#leaf" transform="translate(285 185) rotate(-20) scale(.9)"/>
+<use href="#leaf" transform="translate(295 145) rotate(-15) scale(1.05)"/><use href="#leaf" transform="translate(340 185) rotate(-28)"/><use href="#leaf" transform="translate(385 165) rotate(-8) scale(1.1)"/>
+<use href="#leaf" transform="translate(430 125) rotate(-12)"/><use href="#leaf" transform="translate(450 175) scale(1.15)"/><use href="#leaf" transform="translate(475 125) rotate(12)"/>
+<use href="#leaf" transform="translate(515 165) rotate(8) scale(1.1)"/><use href="#leaf" transform="translate(560 185) rotate(28)"/><use href="#leaf" transform="translate(605 130) rotate(15) scale(1.05)"/>
+<use href="#leaf" transform="translate(640 215) rotate(42)"/><use href="#leaf" transform="translate(680 195) rotate(58) scale(1.05)"/><use href="#leaf" transform="translate(710 185) rotate(65)"/>
+<use href="#leaf" transform="translate(235 275) rotate(-70)"/><use href="#leaf" transform="translate(285 285) rotate(-55)"/><use href="#leaf" transform="translate(330 255) rotate(-42)"/>
+<use href="#leaf" transform="translate(375 235) rotate(-25)"/><use href="#leaf" transform="translate(420 220) rotate(-12)"/><use href="#leaf" transform="translate(480 220) rotate(12)"/>
+<use href="#leaf" transform="translate(525 235) rotate(25)"/><use href="#leaf" transform="translate(570 255) rotate(42)"/><use href="#leaf" transform="translate(615 285) rotate(55)"/><use href="#leaf" transform="translate(665 275) rotate(70)"/>
+<use href="#leaf" transform="translate(300 335) rotate(-65) scale(.85)"/><use href="#leaf" transform="translate(350 315) rotate(-45) scale(.9)"/><use href="#leaf" transform="translate(400 295) rotate(-25) scale(.85)"/><use href="#leaf" transform="translate(500 295) rotate(25) scale(.85)"/><use href="#leaf" transform="translate(550 315) rotate(45) scale(.9)"/><use href="#leaf" transform="translate(600 335) rotate(65) scale(.85)"/>
+</g>
+<path d="M450 110 C430 75 430 55 450 35 C470 55 470 75 450 110Z" fill="url(#gold)"/>
 </svg>
