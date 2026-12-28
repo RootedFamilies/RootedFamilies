@@ -278,9 +278,9 @@
 
             <div class="field">
               <label>Deposit Payment Deadline</label>
-              <input class="deadlineInput" type="text"
-                placeholder="Example: January 5, 2027">
-              <small>Enter the agreed deadline before sending the deposit request.</small>
+              <input class="deadlineInput" type="date"
+                value="${safe(booking.deposit_deadline || '')}">
+              <small>Choose the agreed deadline. For January 27, 2027, select 01/27/2027.</small>
             </div>
 
             <button class="savePaymentButton">Save Payment Information</button>
@@ -403,29 +403,37 @@
             deposit_amount: depositAmount,
             deposit_received: depositReceived,
             deposit_verified: card.querySelector('.verifiedInput').checked,
-            payment_notes: card.querySelector('.notesInput').value
+            payment_notes: card.querySelector('.notesInput').value,
+            deposit_deadline: card.querySelector('.deadlineInput').value || null
           };
 
           message.textContent = 'Saving payment information...';
 
-          const { error } = await supabaseClient
+          const { data: savedBooking, error } = await supabaseClient
             .from('Bookings')
             .update(paymentData)
-            .eq('id', booking.id);
+            .eq('id', booking.id)
+            .select('id')
+            .maybeSingle();
 
-          if (error) {
-            message.textContent = 'Could not save payment information: ' + error.message;
+          if (error || !savedBooking) {
+            message.textContent = 'Could not save payment information: ' +
+              (error?.message || 'No booking row was updated. Refresh the dashboard and try again.');
             return;
           }
 
-          message.textContent = 'Payment information saved successfully.';
-          await loadBookings();
+          message.textContent = 'Payment information saved successfully. Your entries will stay on this booking.';
         });
 
         async function sendPaymentEmail(action) {
-          const deadline = card.querySelector('.deadlineInput').value.trim();
+          const deadlineValue = card.querySelector('.deadlineInput').value;
+          const deadline = deadlineValue
+            ? new Date(deadlineValue + 'T00:00:00').toLocaleDateString('en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+              })
+            : '';
           if (action === 'request_deposit') {
-            if (!deadline) {
+            if (!deadlineValue) {
               message.textContent = 'Enter the agreed payment deadline before sending the deposit request.';
               card.querySelector('.deadlineInput').focus();
               return;
@@ -452,7 +460,8 @@
             deposit_amount: Number(depositInput.value),
             deposit_received: Number(receivedInput.value),
             deposit_verified: card.querySelector('.verifiedInput').checked,
-            payment_notes: card.querySelector('.notesInput').value
+            payment_notes: card.querySelector('.notesInput').value,
+            deposit_deadline: deadlineValue || null
           };
 
           if (Object.values(paymentUpdate).slice(0, 4).some(value =>
@@ -466,12 +475,15 @@
             return;
           }
 
-          const { error: saveError } = await supabaseClient
+          const { data: savedBooking, error: saveError } = await supabaseClient
             .from('Bookings')
             .update(paymentUpdate)
-            .eq('id', booking.id);
-          if (saveError) {
-            message.textContent = 'Payment details could not be saved; no email was sent. ' + saveError.message;
+            .eq('id', booking.id)
+            .select('id')
+            .maybeSingle();
+          if (saveError || !savedBooking) {
+            message.textContent = 'Payment details could not be saved; no email was sent. ' +
+              (saveError?.message || 'No booking row was updated.');
             return;
           }
 
