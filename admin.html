@@ -191,10 +191,17 @@
       message.textContent = 'Loading bookings...';
       bookingsContainer.replaceChildren();
 
-      const { data, error } = await supabaseClient
-        .from('Bookings')
-        .select('*')
-        .order('created_at', { ascending: false });
+      let result;
+      try {
+        result = await supabaseClient
+          .from('Bookings')
+          .select('*')
+          .order('created_at', { ascending: false });
+      } catch (loadError) {
+        message.textContent = 'Could not load bookings. Check your connection and try again.';
+        return;
+      }
+      const { data, error } = result;
 
       if (error) {
         message.textContent = 'Could not load bookings: ' + error.message;
@@ -290,6 +297,24 @@
 
           <button class="saveStatusButton">Save Booking Status</button>
         `;
+
+        card.querySelectorAll('.field').forEach((field, index) => {
+          const control = field.querySelector('input, select, textarea');
+          const label = field.querySelector('label');
+          if (control && label) {
+            control.id = 'booking-' + String(booking.id).replace(/[^a-zA-Z0-9_-]/g, '') + '-' + index;
+            label.htmlFor = control.id;
+          }
+        });
+
+        card.querySelectorAll('.check-row').forEach((row, index) => {
+          const control = row.querySelector('input[type="checkbox"]');
+          const label = row.querySelector('label');
+          if (control && label) {
+            control.id = 'booking-check-' + String(booking.id).replace(/[^a-zA-Z0-9_-]/g, '') + '-' + index;
+            label.htmlFor = control.id;
+          }
+        });
 
         const statusSelect = card.querySelector('.statusSelect');
 
@@ -520,10 +545,30 @@
             : 'Deposit confirmation email accepted by the email service.';
         }
 
-        card.querySelector('.requestDepositButton').addEventListener('click', () =>
-          sendPaymentEmail('request_deposit'));
-        card.querySelector('.confirmDepositButton').addEventListener('click', () =>
-          sendPaymentEmail('confirm_deposit'));
+        const requestDepositButton = card.querySelector('.requestDepositButton');
+        const confirmDepositButton = card.querySelector('.confirmDepositButton');
+
+        requestDepositButton.addEventListener('click', async () => {
+          requestDepositButton.disabled = true;
+          try {
+            await sendPaymentEmail('request_deposit');
+          } catch (error) {
+            message.textContent = 'Could not complete the deposit request: ' + (error?.message || 'Unexpected error.');
+          } finally {
+            requestDepositButton.disabled = false;
+          }
+        });
+
+        confirmDepositButton.addEventListener('click', async () => {
+          confirmDepositButton.disabled = true;
+          try {
+            await sendPaymentEmail('confirm_deposit');
+          } catch (error) {
+            message.textContent = 'Could not complete the deposit confirmation: ' + (error?.message || 'Unexpected error.');
+          } finally {
+            confirmDepositButton.disabled = false;
+          }
+        });
 
         bookingsContainer.appendChild(card);
       });
@@ -551,7 +596,15 @@
       await loadBookings();
     });
 
-    document.getElementById('refreshButton').addEventListener('click', loadBookings);
+    const refreshButton = document.getElementById('refreshButton');
+    refreshButton.addEventListener('click', async () => {
+      refreshButton.disabled = true;
+      try {
+        await loadBookings();
+      } finally {
+        refreshButton.disabled = false;
+      }
+    });
 
     document.getElementById('logoutButton').addEventListener('click', async () => {
       await supabaseClient.auth.signOut();
