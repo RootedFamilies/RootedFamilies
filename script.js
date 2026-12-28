@@ -41,13 +41,24 @@ if (menuButton && navigation) {
 
 const dateInput = document.getElementById('date');
 
-if (dateInput) {
+function refreshBookingDateMinimum() {
+  if (!dateInput) return;
+
   const today = new Date();
   const localToday = new Date(
     today.getTime() - today.getTimezoneOffset() * 60000
   ).toISOString().slice(0, 10);
 
   dateInput.min = localToday;
+}
+
+if (dateInput) {
+  refreshBookingDateMinimum();
+  dateInput.addEventListener('focus', refreshBookingDateMinimum);
+  window.addEventListener('focus', refreshBookingDateMinimum);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshBookingDateMinimum();
+  });
 }
 
 const year = document.getElementById('year');
@@ -100,6 +111,10 @@ bookingSuccessClose?.addEventListener('click', () => bookingSuccessDialog?.close
 if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
     event.preventDefault();
+
+    // Refresh the local date limit in case the page stayed open across midnight.
+    refreshBookingDateMinimum();
+    if (!bookingForm.reportValidity()) return;
 
     const statusMessage = document.getElementById('bookingStatus');
 
