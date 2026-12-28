@@ -71,6 +71,12 @@
 
     .booking p { margin: 7px 0; }
 
+    .booking-status-display { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0 !important; }
+    .status-badge { display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.03em; }
+    .status-pending { background:#fff2cc; color:#75520a; }
+    .status-approved { background:#dff3e4; color:#1d6332; }
+    .status-declined { background:#fbe3e1; color:#9a2922; }
+
     .payment-section {
       background: #f7f6f0;
       padding: 18px;
@@ -231,6 +237,7 @@
           <p><strong>Time:</strong> ${safe(booking.time)}</p>
           <p><strong>Message:</strong> ${safe(booking.message)}</p>
 
+          <p class="booking-status-display"><strong>Current Status:</strong> <span class="status-badge"></span></p>
           <div class="field">
             <label>Booking Status</label>
             <select class="statusSelect">
@@ -317,10 +324,14 @@
         });
 
         const statusSelect = card.querySelector('.statusSelect');
+        const statusBadge = card.querySelector('.status-badge');
+        const normalizedStatus = ['pending', 'approved', 'declined'].includes(
+          String(booking.status || 'pending').toLowerCase()
+        ) ? String(booking.status || 'pending').toLowerCase() : 'pending';
+        statusBadge.textContent = normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1);
+        statusBadge.classList.add('status-' + normalizedStatus);
 
-        statusSelect.value = ['Pending', 'Approved', 'Declined'].includes(booking.status)
-          ? booking.status
-          : 'Pending';
+        statusSelect.value = normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1);
 
         const totalInput = card.querySelector('.totalInput');
         const depositInput = card.querySelector('.depositInput');
