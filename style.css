@@ -84,3 +84,8 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
   .booking-section { grid-template-columns:minmax(0,1fr); gap:32px; }
   .booking-copy { position:static; }
 }
+
+/* Accessible inline status for booking form submissions. */
+.booking-status{min-height:1.5em;margin-top:14px;color:var(--gold2);font:500 14px/1.5 'Cormorant Garamond',serif}
+.booking-form[aria-busy="true"] .submit-button{opacity:.75;cursor:wait}
+.submit-button:disabled{opacity:.75;cursor:wait;transform:none;box-shadow:none}
