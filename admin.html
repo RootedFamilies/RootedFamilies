@@ -339,7 +339,10 @@
         totalInput.addEventListener('input', updateBalance);
         receivedInput.addEventListener('input', updateBalance);
 
-        card.querySelector('.saveStatusButton').addEventListener('click', async () => {
+        const saveStatusButton = card.querySelector('.saveStatusButton');
+        saveStatusButton.addEventListener('click', async () => {
+          saveStatusButton.disabled = true;
+          try {
           const newStatus = statusSelect.value;
           const statusChanged = newStatus !== booking.status;
 
@@ -397,9 +400,17 @@
             message.textContent = 'Booking status updated. No notification was needed.';
             return;
           }
+          } catch (statusError) {
+            message.textContent = 'Could not complete the status update: ' + (statusError?.message || 'Unexpected error.');
+          } finally {
+            saveStatusButton.disabled = false;
+          }
         });
 
-        card.querySelector('.savePaymentButton').addEventListener('click', async () => {
+        const savePaymentButton = card.querySelector('.savePaymentButton');
+        savePaymentButton.addEventListener('click', async () => {
+          savePaymentButton.disabled = true;
+          try {
           const totalAmount = Number(totalInput.value);
           const depositAmount = Number(depositInput.value);
           const depositReceived = Number(receivedInput.value);
@@ -452,6 +463,11 @@
           }
 
           message.textContent = 'Payment information saved successfully. Your entries will stay on this booking.';
+          } catch (paymentError) {
+            message.textContent = 'Could not save payment information: ' + (paymentError?.message || 'Unexpected error.');
+          } finally {
+            savePaymentButton.disabled = false;
+          }
         });
 
         async function sendPaymentEmail(action) {
@@ -610,11 +626,20 @@
       }
     });
 
-    document.getElementById('logoutButton').addEventListener('click', async () => {
-      await supabaseClient.auth.signOut();
-      showDashboard(false);
-      bookingsContainer.replaceChildren();
-      loginMessage.textContent = 'You have signed out.';
+    document.getElementById('logoutButton').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        showDashboard(false);
+        bookingsContainer.replaceChildren();
+        loginMessage.textContent = 'You have signed out.';
+      } catch (logoutError) {
+        message.textContent = 'Sign-out could not be completed. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
     });
 
     async function checkSession() {
