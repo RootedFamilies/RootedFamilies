@@ -6,7 +6,7 @@ body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,199,88,.14),transparent 30%),radial-gradient(ellipse at 12% 70%,rgba(22,94,48,.22),transparent 40%),radial-gradient(ellipse at 90% 80%,rgba(20,84,43,.2),transparent 42%)}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select,textarea{font:inherit}
 .site-header{position:sticky;top:0;z-index:1000;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:10px 3.5vw;background:rgba(2,12,7,.9);border-bottom:1px solid var(--gold);box-shadow:0 5px 25px #0008;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;color:var(--gold2)}.brand img{width:78px;height:78px;object-fit:contain;border:1px solid var(--gold);border-radius:50%;background:transparent;padding:2px;filter:drop-shadow(0 2px 5px #0008)}
+.brand{display:flex;align-items:center;color:var(--gold2)}.brand img{width:78px;height:78px;object-fit:contain;border:1px solid var(--gold);border-radius:50%;background:transparent;padding:2px;filter:url(#logo-bg-remove) drop-shadow(0 2px 5px #0008)}
 nav{display:flex;justify-content:center;gap:clamp(10px,1.7vw,24px)}nav a{font:500 12px 'Cormorant Garamond',serif;color:#fff4d8;white-space:nowrap}nav a:hover{color:var(--gold2)}
 .header-book{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid var(--gold2);border-radius:30px;background:transparent;color:var(--gold2);font:500 12px Cinzel,serif;white-space:nowrap;box-shadow:0 0 16px #e4bd6c20}
 .menu-button{display:none}
