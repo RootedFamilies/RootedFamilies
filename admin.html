@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f1e9">\n  <meta name="description" content="Private Rooted Families booking administration.">\n  <title>Rooted Families | Admin Dashboard</title>
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="Private Rooted Families booking administration.">
+  <title>Rooted Families | Admin Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * { box-sizing: border-box; }\n    html { scroll-behavior: smooth; }\n    body { overflow-x: hidden; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
 
     body {
       margin: 0;
@@ -18,6 +22,7 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1050px;
       margin: 35px auto;
     }
@@ -42,6 +47,7 @@
       margin: 8px 0 14px;
       border: 1px solid #ccc;
       background: white;
+      min-height: 44px;
     }
 
     textarea {
@@ -55,6 +61,7 @@
       background: #496b50;
       color: white;
       margin: 4px;
+      min-height: 44px;
     }
 
     button:hover { opacity: .88; }
@@ -118,9 +125,16 @@
 
     #message, #loginMessage { margin: 12px 0; }
 
+    button:disabled { opacity: .6; cursor: wait; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #b18437; outline-offset: 2px; }
+
     @media (max-width: 600px) {
       body { padding: 12px; }
+      .container { margin: 12px auto; }
       .panel { padding: 18px; }
+      .booking { padding: 14px; }
+      .payment-section { padding: 13px; }
+      .booking button, #refreshButton, #logoutButton { width: 100%; margin: 6px 0; }
     }
   </style>
 </head>
