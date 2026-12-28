@@ -57,10 +57,6 @@ if (year) year.textContent = new Date().getFullYear();
 const SUPABASE_URL = 'https://fmuypxuoejddafphygwl.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NX_Mna1_gFmouvhuRGkHqw_fmcYKR5H';
 
-const supabaseClient = window.supabase?.createClient
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-  : null;
-
 // Keep public booking submissions separate from any administrator login session.
 const publicBookingClient = window.supabase?.createClient
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
