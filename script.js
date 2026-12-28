@@ -92,6 +92,10 @@ if (bookingHours && bookingEstimate) {
 }
 
 const bookingForm = document.getElementById('bookingForm');
+const bookingSuccessDialog = document.getElementById('bookingSuccessDialog');
+const bookingSuccessClose = document.getElementById('bookingSuccessClose');
+
+bookingSuccessClose?.addEventListener('click', () => bookingSuccessDialog?.close());
 
 if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
@@ -156,8 +160,10 @@ if (bookingForm) {
 
       if (error) throw error;
 
-      if (statusMessage) {
-        statusMessage.textContent = 'Your booking request has been submitted! Rooted Families will contact you to confirm your appointment. Your time is not confirmed until you receive a reply.';
+      if (bookingSuccessDialog?.showModal) {
+        bookingSuccessDialog.showModal();
+      } else if (statusMessage) {
+        statusMessage.textContent = 'Your booking request has been sent to Rooted Families. You’ll receive an email from us soon with a follow-up about your appointment. Your appointment is not confirmed until we contact you.';
       }
 
       bookingForm.reset();
