@@ -1,7 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<circle cx="256" cy="256" r="244" fill="#183B32"/>
-<path d="M256 380 C250 316 260 253 256 190 M256 287 C211 256 174 221 133 183 M256 287 C301 256 338 221 379 183 M256 239 C228 202 214 165 211 127 M256 239 C284 202 298 165 301 127" fill="none" stroke="#C9AD78" stroke-width="17" stroke-linecap="round"/>
-<g fill="#C9AD78"><ellipse cx="256" cy="112" rx="37" ry="61"/><ellipse cx="166" cy="157" rx="36" ry="58" transform="rotate(-45 166 157)"/><ellipse cx="346" cy="157" rx="36" ry="58" transform="rotate(45 346 157)"/><ellipse cx="112" cy="222" rx="33" ry="55" transform="rotate(-62 112 222)"/><ellipse cx="400" cy="222" rx="33" ry="55" transform="rotate(62 400 222)"/><ellipse cx="211" cy="104" rx="28" ry="48" transform="rotate(-18 211 104)"/><ellipse cx="301" cy="104" rx="28" ry="48" transform="rotate(18 301 104)"/></g>
-<path d="M256 284 C226 310 193 330 151 351 M256 284 C286 310 319 330 361 351 M256 284 C239 325 222 355 198 382 M256 284 C273 325 290 355 314 382" fill="none" stroke="#C9AD78" stroke-width="12" stroke-linecap="round"/>
-<path d="M256 257 C239 236 207 251 216 274 C224 292 256 309 256 309 C256 309 288 292 296 274 C305 251 273 236 256 257Z" fill="#C9AD78"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Rooted Families</title><desc id="desc">A flourishing family tree with a strong trunk, natural branches and roots, framed in gold.</desc>
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="72%"><stop stop-color="#285447"/><stop offset="1" stop-color="#102c24"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dda0"/><stop offset=".48" stop-color="#c9ad78"/><stop offset="1" stop-color="#8e6a35"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#593c25"/><stop offset=".48" stop-color="#a87943"/><stop offset="1" stop-color="#4a3323"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#668b56"/><stop offset=".55" stop-color="#315c3d"/><stop offset="1" stop-color="#1c422f"/></linearGradient>
+ <clipPath id="disc"><circle cx="256" cy="256" r="244"/></clipPath>
+</defs>
+<circle cx="256" cy="256" r="249" fill="url(#gold)"/><circle cx="256" cy="256" r="241" fill="url(#bg)" stroke="#f3dfaa" stroke-width="2"/>
+<g clip-path="url(#disc)">
+<!-- broad, connected canopy masses -->
+<path d="M91 210C78 179 99 150 132 143C131 111 164 91 194 105C208 76 245 70 265 94C290 68 331 82 338 111C374 98 405 125 396 157C429 169 438 205 413 227C394 252 355 254 327 244C302 265 270 261 250 247C226 267 193 261 177 243C143 257 108 242 91 210Z" fill="url(#leaf)" stroke="#789568" stroke-width="2"/>
+<path d="M116 183C135 145 164 138 191 151C211 116 250 116 269 145C294 119 330 128 339 158C374 145 401 172 389 199C369 223 337 222 316 208C293 232 263 229 245 211C219 232 188 219 180 202C151 219 125 207 116 183Z" fill="#416b46" opacity=".92"/>
+<!-- connected substantial limbs and trunk -->
+<path d="M250 355C244 322 249 287 251 255C224 234 194 213 160 190M254 272C286 245 316 219 354 188M249 240C225 211 215 184 211 157M260 238C284 207 294 179 298 151M245 298C218 276 190 260 160 251M266 294C294 271 326 257 358 247" fill="none" stroke="#6c4a2e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 355C244 322 249 287 251 255C224 234 194 213 160 190M254 272C286 245 316 219 354 188M249 240C225 211 215 184 211 157M260 238C284 207 294 179 298 151M245 298C218 276 190 260 160 251M266 294C294 271 326 257 358 247" fill="none" stroke="url(#wood)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251 355C256 318 258 281 256 247" fill="none" stroke="#c18a50" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<!-- roots spread naturally, ending above the wordmark -->
+<path d="M254 344C230 358 206 365 173 369C149 372 131 380 116 389M253 346C232 366 223 379 212 392M258 346C279 361 306 367 338 369C365 372 383 380 398 389M258 347C280 370 289 382 300 393M253 350C245 369 241 382 239 395M260 350C267 370 272 383 274 395" fill="none" stroke="#8a6038" stroke-width="8" stroke-linecap="round"/>
+<path d="M254 344C230 358 206 365 173 369C149 372 131 380 116 389M253 346C232 366 223 379 212 392M258 346C279 361 306 367 338 369C365 372 383 380 398 389M258 347C280 370 289 382 300 393M253 350C245 369 241 382 239 395M260 350C267 370 272 383 274 395" fill="none" stroke="#c99a5b" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+<!-- foliage texture: organic leaf sprays rather than isolated oval dots -->
+<g fill="#77945c" opacity=".85"><path d="M122 179q-15-20-5-34 17 7 14 28 13-24 28-19 0 18-23 29 28-11 35 3-9 16-35 10 22 5 20 21-17 8-34-11-7 17-22 13-4-17 22-40Z"/><path d="M181 127q-4-23 11-31 13 13 3 31 20-17 31-7-4 18-29 21 27 0 29 16-14 12-35-1 17 15 7 27-18 1-25-24-14 11-26 2 3-17 34-34Z"/><path d="M256 111q5-23 22-24 8 17-7 31 25-10 32 4-9 16-33 10 24 8 20 24-17 7-32-12 10 20-4 28-17-5-14-30-17 5-24-9 10-14 42-22Z"/><path d="M333 129q14-19 30-12 1 19-18 28 26-3 30 13-13 13-34 1 20 15 10 29-18 2-27-22-11 15-25 9 0-18 34-46Z"/><path d="M386 183q19-14 32-3-5 18-27 20 25 4 25 20-17 9-34-8 15 19 2 30-17-5-16-29-16 8-26-4 9-16 44-26Z"/></g>
+<g fill="none" stroke="#9caf79" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M119 183l25-14m42-40 23 19m47-39 3 31m78 7-22 21m74 31-26 9"/></g>
+<!-- wordmark below all roots -->
+<path d="M92 411H420" stroke="url(#gold)" stroke-width="1.5" opacity=".8"/>
+<text x="256" y="450" text-anchor="middle" fill="url(#gold)" stroke="#382817" stroke-width="1" paint-order="stroke" font-family="Georgia,serif" font-size="43" letter-spacing="3">ROOTED</text>
+<text x="256" y="481" text-anchor="middle" fill="#e2c78d" font-family="Georgia,serif" font-size="21" letter-spacing="7">FAMILIES</text>
+</g>
+<circle cx="256" cy="256" r="241" fill="none" stroke="url(#gold)" stroke-width="3"/>
 </svg>
