@@ -170,8 +170,18 @@ if (bookingForm) {
   );
 
   const counter = carousel.querySelector('.carousel-count');
+  const toggleButton = carousel.querySelector('.carousel-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let timer;
+  let isPaused = reducedMotion.matches;
+
+  const updateToggle = () => {
+    if (!toggleButton) return;
+    toggleButton.textContent = isPaused ? 'Play' : 'Pause';
+    toggleButton.setAttribute('aria-label', isPaused ? 'Play slideshow' : 'Pause slideshow');
+    toggleButton.setAttribute('aria-pressed', String(isPaused));
+  };
 
   const show = index => {
     current = (index + slides.length) % slides.length;
@@ -191,9 +201,18 @@ if (bookingForm) {
   const stop = () => window.clearInterval(timer);
   const restart = () => {
     stop();
-    if (document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    if (isPaused || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
     timer = window.setInterval(() => show(current + 1), 5000);
   };
+
+  toggleButton?.addEventListener('click', () => {
+    isPaused = !isPaused;
+    updateToggle();
+    if (isPaused) stop();
+    else restart();
+  });
+
+  updateToggle();
 
   carousel.addEventListener('mouseenter', stop);
   carousel.addEventListener('mouseleave', restart);
@@ -222,7 +241,7 @@ if (bookingForm) {
     }
   );
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!reducedMotion.matches) {
     restart();
   }
 })();
