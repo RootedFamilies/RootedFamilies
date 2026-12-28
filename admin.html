@@ -351,12 +351,14 @@
               return;
             }
 
-            message.textContent = 'Booking status updated and customer notification email sent.';
+            await loadBookings();
+            message.textContent = 'SUCCESS: Booking status updated and the customer notification email was accepted by the email service.';
+            return;
           } else {
+            await loadBookings();
             message.textContent = 'Booking status updated. No notification was needed.';
+            return;
           }
-
-          await loadBookings();
         });
 
         card.querySelector('.savePaymentButton').addEventListener('click', async () => {
