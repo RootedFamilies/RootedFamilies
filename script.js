@@ -227,7 +227,10 @@ if (bookingForm) {
     current = (index + slides.length) % slides.length;
 
     slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === current);
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
     });
 
     if (counter) {
