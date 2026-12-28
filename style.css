@@ -116,3 +116,49 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 .booking-success-content .booking-success-note{margin-top:12px;color:#d7c8a8;font-size:13px}
 .booking-success-content button{min-width:130px;margin-top:18px}
 @media(max-width:480px){.booking-success-content{padding:26px 20px}}
+
+
+/* Keep the booking confirmation precisely centered and contained on every viewport. */
+.booking-success-dialog{
+  position:fixed;
+  inset:0;
+  margin:auto;
+  transform:none;
+  width:min(92vw,480px);
+  max-width:calc(100vw - 28px);
+  max-height:calc(100vh - 28px);
+  max-height:calc(100dvh - 28px);
+  overflow:auto;
+}
+.booking-success-content{width:100%;}
+
+/* Keep every carousel photo clipped to the frame instead of spilling outside it. */
+.hero-photo.hero-carousel{
+  min-width:0;
+  width:100%;
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero-carousel .hero-slide{
+  width:100%;
+  min-width:0;
+  height:420px;
+  overflow:hidden;
+}
+.hero-carousel .hero-slide img{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:1000px){
+  .hero-carousel .hero-slide{height:350px;}
+}
+@media(max-width:700px){
+  .hero-carousel .hero-slide{height:300px;}
+}
