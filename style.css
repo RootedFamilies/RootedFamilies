@@ -62,3 +62,7 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 :focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 .booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{outline:3px solid #805b1f;outline-offset:2px}
 @media(max-width:700px){html{scroll-padding-top:72px}.site-header{min-height:62px}}
+
+
+/* Keep the mobile booking shortcut out of the way of the booking form. */
+@media(max-width:700px){body{padding-bottom:76px}.mobile-book{transition:opacity .2s ease,transform .2s ease}.mobile-book.is-hidden{opacity:0;transform:translateY(18px);pointer-events:none}}
