@@ -175,6 +175,7 @@ if (bookingForm) {
   let current = 0;
   let timer;
   let isPaused = reducedMotion.matches;
+  let manualPlay = false;
 
   const updateToggle = () => {
     if (!toggleButton) return;
@@ -201,12 +202,13 @@ if (bookingForm) {
   const stop = () => window.clearInterval(timer);
   const restart = () => {
     stop();
-    if (isPaused || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    if (isPaused || document.hidden || (!manualPlay && (carousel.matches(':hover') || carousel.contains(document.activeElement)))) return;
     timer = window.setInterval(() => show(current + 1), 5000);
   };
 
   toggleButton?.addEventListener('click', () => {
     isPaused = !isPaused;
+    manualPlay = !isPaused;
     updateToggle();
     if (isPaused) stop();
     else restart();
