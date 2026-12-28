@@ -446,6 +446,35 @@
             }
           }
 
+          const paymentUpdate = {
+            total_amount: Number(totalInput.value),
+            deposit_required: card.querySelector('.requiredInput').checked,
+            deposit_amount: Number(depositInput.value),
+            deposit_received: Number(receivedInput.value),
+            deposit_verified: card.querySelector('.verifiedInput').checked,
+            payment_notes: card.querySelector('.notesInput').value
+          };
+
+          if (Object.values(paymentUpdate).slice(0, 4).some(value =>
+            typeof value === 'number' && (!Number.isFinite(value) || value < 0))) {
+            message.textContent = 'Correct the payment amounts before sending an email.';
+            return;
+          }
+          if (paymentUpdate.deposit_amount > paymentUpdate.total_amount ||
+              paymentUpdate.deposit_received > paymentUpdate.total_amount) {
+            message.textContent = 'Deposit and received amounts cannot exceed the total booking price.';
+            return;
+          }
+
+          const { error: saveError } = await supabaseClient
+            .from('Bookings')
+            .update(paymentUpdate)
+            .eq('id', booking.id);
+          if (saveError) {
+            message.textContent = 'Payment details could not be saved; no email was sent. ' + saveError.message;
+            return;
+          }
+
           message.textContent = action === 'request_deposit'
             ? 'Sending deposit request email...'
             : 'Sending deposit confirmation email...';
