@@ -7,6 +7,7 @@ if (menuButton && navigation) {
     const open = navigation.classList.toggle('open');
     menuButton.classList.toggle('active', open);
     menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
   });
 
   document.addEventListener('keydown', event => {
@@ -14,6 +15,7 @@ if (menuButton && navigation) {
       navigation.classList.remove('open');
       menuButton.classList.remove('active');
       menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
       menuButton.focus();
     }
   });
@@ -23,7 +25,17 @@ if (menuButton && navigation) {
       navigation.classList.remove('open');
       menuButton.classList.remove('active');
       menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
     });
+  });
+
+  document.addEventListener('click', event => {
+    if (!navigation.classList.contains('open')) return;
+    if (navigation.contains(event.target) || menuButton.contains(event.target)) return;
+    navigation.classList.remove('open');
+    menuButton.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation menu');
   });
 }
 
@@ -190,4 +202,21 @@ if (bookingForm) {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     restart();
   }
+})();
+
+
+// Hide the floating mobile booking shortcut while the booking form is on screen.
+(() => {
+  const booking = document.getElementById('booking');
+  const shortcut = document.querySelector('.mobile-book');
+  if (!booking || !shortcut || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.some(entry => entry.isIntersecting);
+    shortcut.classList.toggle('is-hidden', visible);
+    shortcut.setAttribute('aria-hidden', String(visible));
+    shortcut.tabIndex = visible ? -1 : 0;
+  }, { threshold: 0.12 });
+
+  observer.observe(booking);
 })();
