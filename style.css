@@ -100,3 +100,7 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
   .services-grid { grid-template-columns:minmax(0,1fr); }
   .service-card { min-height:0; }
 }
+
+
+/* Clear, responsive session price estimate in the appointment form. */
+.booking-estimate{margin:0 0 17px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(217,182,111,.08);color:var(--gold2);font:500 13px/1.55 'Cormorant Garamond',serif}
