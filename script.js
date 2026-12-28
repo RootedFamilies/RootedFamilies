@@ -34,7 +34,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Supabase connection
 const SUPABASE_URL = 'https://fmuypxuoejddafphygwl.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'YOUR_ACTUAL_PUBLISHABLE_KEY';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NX_Mna1_gFmouvhuRGkHqw_fmcYKR5H';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
