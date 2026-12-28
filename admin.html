@@ -318,13 +318,17 @@
           const newStatus = statusSelect.value;
           const statusChanged = newStatus !== booking.status;
 
-          const { error } = await supabaseClient
+          const { data: updatedBooking, error } = await supabaseClient
             .from('Bookings')
             .update({ status: newStatus })
-            .eq('id', booking.id);
+            .eq('id', booking.id)
+            .select('id')
+            .maybeSingle();
 
-          if (error) {
-            message.textContent = 'Could not update status: ' + error.message;
+          if (error || !updatedBooking) {
+            message.textContent = error
+              ? 'Could not update status: ' + error.message
+              : 'Could not confirm the booking status was saved. Refresh the dashboard and try again.';
             return;
           }
 
