@@ -66,3 +66,14 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 
 /* Keep the mobile booking shortcut out of the way of the booking form. */
 @media(max-width:700px){body{padding-bottom:76px}.mobile-book{transition:opacity .2s ease,transform .2s ease}.mobile-book.is-hidden{opacity:0;transform:translateY(18px);pointer-events:none}}
+
+
+/* Mobile touch-target refinements */
+@media(max-width:1000px){
+  .menu-button{width:44px;height:44px;min-width:44px;min-height:44px}
+  nav a{min-height:44px;display:flex;align-items:center}
+}
+@media(max-width:700px){
+  .carousel-arrow{width:36px;height:36px;min-width:36px;min-height:36px}
+  .mobile-book{min-height:44px;padding:13px 18px}
+}
