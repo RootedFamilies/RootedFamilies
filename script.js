@@ -80,8 +80,12 @@ if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
     event.preventDefault();
 
+    const statusMessage = document.getElementById('bookingStatus');
+
     if (!publicBookingClient) {
-      alert('The booking service is temporarily unavailable. Please contact rootedfamilies@icloud.com to request your session.');
+      if (statusMessage) {
+        statusMessage.textContent = 'The booking service is temporarily unavailable. Please contact rootedfamilies@icloud.com to request your session.';
+      }
       return;
     }
 
@@ -125,6 +129,8 @@ if (bookingForm) {
       submitButton.disabled = true;
       submitButton.textContent = 'Submitting...';
     }
+    bookingForm.setAttribute('aria-busy', 'true');
+    if (statusMessage) statusMessage.textContent = 'Submitting your appointment request...';
 
     try {
       const { error } = await publicBookingClient
@@ -133,18 +139,19 @@ if (bookingForm) {
 
       if (error) throw error;
 
-      alert(
-        'Your booking request has been submitted! Rooted Families will contact you to confirm your appointment. Your time is not confirmed until you receive a reply.'
-      );
+      if (statusMessage) {
+        statusMessage.textContent = 'Your booking request has been submitted! Rooted Families will contact you to confirm your appointment. Your time is not confirmed until you receive a reply.';
+      }
 
       bookingForm.reset();
 
     } catch (error) {
       console.error('Booking submission error:', error);
-      alert(
-        'We could not submit your booking request. Please try again or contact rootedfamilies@icloud.com.'
-      );
+      if (statusMessage) {
+        statusMessage.textContent = 'We could not submit your booking request. Please try again or contact rootedfamilies@icloud.com.';
+      }
     } finally {
+      bookingForm.removeAttribute('aria-busy');
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.textContent = 'Send Appointment Request';
