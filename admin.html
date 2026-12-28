@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooted Families | Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f5f1e9;
+      color: #29382d;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+    }
+    .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 5px 24px #00000010;
+    }
+    h1, h2 { color: #36533e; }
+    input, button, select {
+      font: inherit;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin: 10px 0 16px;
+      border: 1px solid #ccc;
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      background: #496b50;
+      color: white;
+      margin: 4px;
+    }
+    button:hover { opacity: .88; }
+    .secondary { background: #777; }
+    .danger { background: #9b4949; }
+    .booking {
+      border: 1px solid #e3e3dc;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+      overflow-wrap: anywhere;
+    }
+    .booking p { margin: 7px 0; }
+    .muted { color: #777; }
+    #dashboard { display: none; }
+    #message { margin: 12px 0; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="panel" id="login">
+      <h1>Rooted Families</h1>
+      <h2>Administrator Login</h2>
+      <p>Sign in to manage booking requests.</p>
+
+      <form id="loginForm">
+        <label for="email">Administrator email</label>
+        <input id="email" type="email" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+
+        <button type="submit">Sign In</button>
+      </form>
+      <p id="loginMessage" role="status"></p>
+    </section>
+
+    <section class="panel" id="dashboard">
+      <h1>Booking Dashboard</h1>
+      <p>Welcome to your private administrator area.</p>
+      <button id="refreshButton">Refresh Bookings</button>
+      <button class="secondary" id="logoutButton">Sign Out</button>
+      <p id="message" role="status"></p>
+      <div id="bookings"></div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://fmuypxuoejddafphygwl.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NX_Mna1_gFmouvhuRGkHqw_fmcYKR5H';
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const loginSection = document.getElementById('login');
+    const dashboardSection = document.getElementById('dashboard');
+    const loginMessage = document.getElementById('loginMessage');
+    const message = document.getElementById('message');
+    const bookingsContainer = document.getElementById('bookings');
+
+    function showDashboard(isLoggedIn) {
+      loginSection.style.display = isLoggedIn ? 'none' : 'block';
+      dashboardSection.style.display = isLoggedIn ? 'block' : 'none';
+    }
+
+    function safe(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    async function loadBookings() {
+      message.textContent = 'Loading bookings...';
+      bookingsContainer.replaceChildren();
+
+      const { data, error } = await supabaseClient
+        .from('Bookings')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        message.textContent = 'Could not load bookings: ' + error.message;
+        return;
+      }
+
+      message.textContent = data.length
+        ? data.length + ' booking request(s) found.'
+        : 'There are no booking requests yet.';
+
+      data.forEach(booking => {
+        const card = document.createElement('article');
+        card.className = 'booking';
+
+        card.innerHTML = `
+          <h3>${safe(booking.name || 'Booking request')}</h3>
+          <p><strong>Email:</strong> ${safe(booking.email)}</p>
+          <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
+          <p><strong>Category:</strong> ${safe(booking.category)}</p>
+          <p><strong>Date:</strong> ${safe(booking.date)}</p>
+          <p><strong>Time:</strong> ${safe(booking.time)}</p>
+          <p><strong>Message:</strong> ${safe(booking.message)}</p>
+          <p><strong>Status:</strong> ${safe(booking.status || 'Pending')}</p>
+          <label>Update booking status:
+            <select class="statusSelect">
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </label>
+          <button class="saveButton">Save Status</button>
+        `;
+
+        const select = card.querySelector('.statusSelect');
+        select.value = ['Pending', 'Approved', 'Declined'].includes(booking.status)
+          ? booking.status
+          : 'Pending';
+
+        card.querySelector('.saveButton').addEventListener('click', async () => {
+          const { error } = await supabaseClient
+            .from('Bookings')
+            .update({ status: select.value })
+            .eq('id', booking.id);
+
+          if (error) {
+            message.textContent = 'Could not update booking: ' + error.message;
+            return;
+          }
+
+          message.textContent = 'Booking status updated.';
+          await loadBookings();
+        });
+
+        bookingsContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      loginMessage.textContent = 'Signing in...';
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        loginMessage.textContent = 'Login failed: ' + error.message;
+        return;
+      }
+
+      loginMessage.textContent = '';
+      showDashboard(true);
+      await loadBookings();
+    });
+
+    document.getElementById('refreshButton').addEventListener('click', loadBookings);
+
+    document.getElementById('logoutButton').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      showDashboard(false);
+      bookingsContainer.replaceChildren();
+      loginMessage.textContent = 'You have signed out.';
+    });
+
+    async function checkSession() {
+      const { data } = await supabaseClient.auth.getSession();
+
+      if (data.session) {
+        showDashboard(true);
+        await loadBookings();
+      } else {
+        showDashboard(false);
+      }
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
