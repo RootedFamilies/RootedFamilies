@@ -54,3 +54,11 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
     width:100%;
   }
 }
+
+
+/* Accessibility improvements: keyboard visibility and skip navigation */
+.skip-link{position:fixed;top:10px;left:10px;z-index:2000;padding:12px 16px;transform:translateY(-160%);border:2px solid var(--gold2);border-radius:4px;background:#fff8e8;color:#102318;font:600 13px Montserrat,Arial,sans-serif;box-shadow:0 4px 18px #0008}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{outline:3px solid #805b1f;outline-offset:2px}
+@media(max-width:700px){html{scroll-padding-top:72px}.site-header{min-height:62px}}
