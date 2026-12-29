@@ -145,6 +145,11 @@
     .customer-communications summary{cursor:pointer;font-weight:600;padding:8px 0}
     .portal-confirm-label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:14px}
     .portal-confirm-label input{width:20px;min-height:20px;margin:0;flex-shrink:0}
+    .customer-directory .open-notes-label{display:block;margin-top:8px;font-weight:700;color:#22573a;text-decoration:underline;text-underline-offset:3px}
+    #private-notes-heading{scroll-margin-top:18px;font-size:20px;color:#173d27}
+    #customer-notes-form{padding:16px;background:#f4f8ef;border:2px solid #b8c9b4;border-radius:12px;margin-top:16px}
+    #customer-notes-form h4{margin-top:0}
+    #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
   <link rel="stylesheet" href="./admin-business.css?v=166">
   <script src="./business-tools.js?v=166"></script>
@@ -223,20 +228,21 @@
           <div class="view-heading"><div><h2 id="customers-title" tabindex="-1">Customer records</h2><p>Contact groups are based on the booking email, not verified unique people. Notes and follow-up dates are private to the administrator.</p></div><button type="button" id="notes-backup" class="light-button">Download Customer Notes</button></div>
           <div class="customer-layout">
             <div class="business-card directory-card">
-              <label for="customer-search">Find a customer<input id="customer-search" type="search" placeholder="Name, email or phone" autocomplete="off"></label>
+              <label for="customer-search">Find a customer (tap Open notes)<input id="customer-search" type="search" placeholder="Name, email or phone" autocomplete="off"></label>
               <p id="customer-count" class="subtle" role="status"></p>
               <div id="customer-directory" class="customer-directory"></div>
               <div class="pager"><button type="button" id="customer-prev" class="light-button">Previous</button><span id="customer-page"></span><button type="button" id="customer-next" class="light-button">Next</button></div>
             </div>
             <section class="business-card customer-detail" id="customer-detail" aria-labelledby="customer-record-title">
-              <h3 id="customer-record-title">Select a customer</h3>
+              <h3 id="customer-record-title">Select a customer to open private notes</h3>
               <div id="customer-contact"></div>
               <form id="customer-notes-form" hidden>
-                <h4>Private notes &amp; follow-up</h4>
+                <h4 id="private-notes-heading" tabindex="-1">Private notes &amp; follow-up</h4>
                 <p class="subtle">Record business-related session preferences or follow-up reminders only. Do not store passwords, card numbers, or unrelated sensitive details.</p>
                 <label for="customer-note">Private notes<textarea id="customer-note" maxlength="2000" rows="4"></textarea></label>
                 <label for="followup-date">Follow-up date<input id="followup-date" type="date"></label>
                 <button type="submit" id="save-customer-note">Save customer record</button>
+                <button type="button" id="retry-customer-note" class="light-button" hidden>Retry loading private notes</button>
                 <p id="customer-note-status" role="status"></p>
               </form>
               <div id="customer-history"></div>
@@ -324,7 +330,7 @@
     const $ = id => document.getElementById(id);
     const business = {
       rows:[],contacts:[],notes:new Map(),loaded:false,notesReady:false,loadId:0,
-      view:'overview',bookingPage:0,customerPage:0,exactBooking:null,selectedEmail:null,noteDirty:false,noteSaving:false,noteVersion:null
+      view:'overview',bookingPage:0,customerPage:0,exactBooking:null,selectedEmail:null,noteDirty:false,noteSaving:false,noteVersion:null,noteReady:false,noteRequest:0
     };
     const PAGE_SIZE=10;
     function node(tag,text,className){
@@ -338,11 +344,11 @@
     function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
     function resetBusinessState(){
       business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
-      business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;
+      business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
       for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars'])$(id).replaceChildren();
       for(const id of ['customer-note','followup-date','customer-search','booking-search'])$(id).value='';
       $('customer-notes-form').hidden=true;$('customer-notes-form').reset();$('save-customer-note').disabled=false;$('customer-note').disabled=false;$('followup-date').disabled=false;
-      textAt('customer-note-status','');textAt('customer-record-title','Select a customer');
+      textAt('customer-note-status','');textAt('customer-record-title','Select a customer to open private notes');
       textAt('customer-count','');textAt('booking-result','');textAt('report-period','');textAt('booking-page','');textAt('customer-page','');textAt('last-refresh','Waiting for booking records…');
       for(const id of ['total','pending','approved','upcoming','customers','declined'])textAt('metric-'+id,'—');
       $('booking-filter').value='all';$('booking-category').replaceChildren(new Option('All categories','all'));
@@ -394,9 +400,15 @@
       if(value==='upcoming'||value==='next30')$('booking-sort').value='schedule';
       renderBookingView();
     }
+    function scrollToCustomerNotes(){
+      const target=$('private-notes-heading');
+      const scroll=()=>{if(authorizedAdmin&&business.view==='customers'&&!$('customer-notes-form').hidden){target.focus?.({preventScroll:true});target.scrollIntoView?.({behavior:'auto',block:'start'});}};
+      if(window.requestAnimationFrame)window.requestAnimationFrame(scroll);else scroll();
+    }
     function openCustomer(email){
       if(business.selectedEmail!==email&&!discardNoteIfNeeded())return;
-      business.selectedEmail=email;business.customerPage=0;$('customer-search').value='';showView('customers',true);
+      business.selectedEmail=email;business.customerPage=0;$('customer-search').value='';
+      if(showView('customers'))scrollToCustomerNotes();
     }
     function addCompact(parent,heading,description,label,handler){
       const wrap=node('div',undefined,'compact-row'),body=node('div');
@@ -460,28 +472,56 @@
       textAt('customer-count',filtered.length+' contact group(s)'+(noEmail?' · '+noEmail+' booking(s) without a valid email':''));
       for(const g of filtered.slice(business.customerPage*PAGE_SIZE,(business.customerPage+1)*PAGE_SIZE)){
         const button=node('button');button.type='button';button.setAttribute('aria-pressed',String(g.email===business.selectedEmail));
-        button.append(node('strong',g.name),node('span',g.email),node('small',g.rows.length+' request(s)'+(business.notes.get(g.email)?.follow_up_on?' · Follow-up '+B.prettyDate(business.notes.get(g.email).follow_up_on):'')));
+        button.append(node('strong',g.name),node('span',g.email),node('small',g.rows.length+' request(s)'+(business.notes.get(g.email)?.follow_up_on?' · Follow-up '+B.prettyDate(business.notes.get(g.email).follow_up_on):'')),node('span','Open notes →','open-notes-label'));
+        button.setAttribute('aria-label','Open private notes for '+g.name+' ('+g.email+')');
         button.addEventListener('click',()=>{
-          if(g.email===business.selectedEmail)return;
+          if(g.email===business.selectedEmail){if(!business.noteDirty&&!business.noteSaving&&!business.noteReady)renderCustomerDetail();scrollToCustomerNotes();return;}
           if(!discardNoteIfNeeded())return;
-          business.selectedEmail=g.email;renderDirectory();renderCustomerDetail();
+          business.selectedEmail=g.email;renderDirectory();renderCustomerDetail();scrollToCustomerNotes();
         });directory.append(button);
       }
       if(!filtered.length)emptyAt(directory,'No matching customer contacts.');
       textAt('customer-page','Page '+(business.customerPage+1)+' of '+pages);
       $('customer-prev').disabled=business.customerPage===0;$('customer-next').disabled=business.customerPage+1>=pages;
     }
+    function setNoteEditorEnabled(enabled){
+      business.noteReady=enabled;
+      $('customer-note').disabled=!enabled;$('followup-date').disabled=!enabled;$('save-customer-note').disabled=!enabled;
+    }
+    function populateCustomerNote(record){
+      business.noteVersion=record?.updated_at||null;
+      $('customer-note').value=record?.notes||'';$('followup-date').value=record?.follow_up_on||'';
+      $('retry-customer-note').hidden=true;setNoteEditorEnabled(true);textAt('customer-note-status','');
+    }
+    async function loadSelectedCustomerNote(email){
+      const generation=authGeneration,request=++business.noteRequest;
+      const current=()=>ownerCurrent(generation)&&business.selectedEmail===email&&business.noteRequest===request;
+      setNoteEditorEnabled(false);$('retry-customer-note').hidden=true;textAt('customer-note-status','Loading private notes…');
+      try{
+        const {data,error}=await supabaseClient.from('customer_contact_records').select('contact_email,notes,follow_up_on,updated_at').eq('contact_email',email).maybeSingle();
+        if(!current())return;
+        if(error||data&&data.contact_email!==email)throw Error('Record could not be verified');
+        if(data)business.notes.set(email,data);else business.notes.delete(email);
+        populateCustomerNote(data);
+      }catch(_){
+        if(!current())return;
+        setNoteEditorEnabled(false);$('retry-customer-note').hidden=false;textAt('customer-note-status','Private notes could not load. Tap Retry loading private notes.');
+      }
+    }
     function renderCustomerDetail(){
       if(business.noteDirty||business.noteSaving)return;
+      business.noteRequest++;business.noteReady=false;
       const group=business.contacts.find(g=>g.email===business.selectedEmail);
-      const details=$('customer-contact'),history=$('customer-history'),form=$('customer-notes-form');details.replaceChildren();history.replaceChildren();form.hidden=true;form.reset();textAt('customer-note-status','');
-      if(!group){business.selectedEmail=null;business.noteVersion=null;textAt('customer-record-title','Select a customer');return;}
+      const details=$('customer-contact'),history=$('customer-history'),form=$('customer-notes-form');details.replaceChildren();history.replaceChildren();form.hidden=true;form.reset();$('retry-customer-note').hidden=true;textAt('customer-note-status','');
+      if(!group){business.selectedEmail=null;business.noteVersion=null;textAt('customer-record-title','Select a customer to open private notes');return;}
       textAt('customer-record-title',group.name);
       details.append(node('p',group.email,'customer-contact-row'),node('p',group.phone||'No phone recorded','customer-contact-row'),node('p',group.rows.length+' booking request(s) · '+group.rows.filter(r=>B.statusOf(r.status)==='approved').length+' approved','customer-contact-row'));
       if(group.names.length>1||group.phones.length>1)details.append(node('p','Multiple names or phone numbers are associated with this email. Confirm identity before making changes.','customer-warning'));
-      if(business.notesReady){
-        const record=business.notes.get(group.email);business.noteVersion=record?.updated_at||null;form.hidden=false;$('customer-note').value=record?.notes||'';$('followup-date').value=record?.follow_up_on||'';$('save-customer-note').disabled=false;
-      }else details.append(node('p','Private notes are temporarily unavailable. Refresh and try again.','customer-warning'));
+      // Always show the selected contact's editor; retrieve that contact directly if the
+      // aggregate notes request failed, rather than hiding the editor.
+      form.hidden=false;
+      if(business.notesReady)populateCustomerNote(business.notes.get(group.email));
+      else loadSelectedCustomerNote(group.email);
       history.append(node('h4','Booking history'));
       for(const r of group.rows.slice(0,12))addCompact(history,(r.category||'Photography session')+' · #'+r.id,B.prettyDate(r.date)+' · '+B.prettyTime(r.time)+' · '+B.statusLabel(r.status),'Open',()=>openBooking(r.id));
       if(group.rows.length>12){const button=node('button','View all matching bookings','light-button');button.type='button';button.addEventListener('click',()=>{if(!showView('bookings'))return;clearBookingControls();$('booking-search').value=group.email;renderBookingView();});history.append(button);}
@@ -525,7 +565,7 @@
       if(results[1].status==='fulfilled'){business.notes=new Map(results[1].value.map(r=>[r.contact_email,r]));business.notesReady=true;}
       updateBookingCategories();
       textAt('last-refresh','Last refreshed '+new Intl.DateTimeFormat('en-US',{timeZone:B.ZONE,dateStyle:'medium',timeStyle:'short'}).format(new Date())+' Eastern');
-      message.textContent=business.rows.length+' booking request(s) loaded.'+(business.notesReady?'':' Customer notes could not be loaded; refresh to retry.');
+      message.textContent=business.rows.length+' booking request(s) loaded.'+(business.notesReady?'':' Customer notes list could not load; opening an individual customer will retry its record.');
       renderCurrentView();
     }
     function downloadLocal(content,filename,type){
@@ -543,10 +583,11 @@
       $('customer-search').addEventListener('input',()=>{business.customerPage=0;renderDirectory();});
       $('customer-prev').addEventListener('click',()=>{business.customerPage=Math.max(0,business.customerPage-1);renderDirectory();});
       $('customer-next').addEventListener('click',()=>{business.customerPage++;renderDirectory();});
+      $('retry-customer-note').addEventListener('click',()=>{if(authorizedAdmin&&business.selectedEmail)loadSelectedCustomerNote(business.selectedEmail);});
       for(const id of ['customer-note','followup-date'])$(id).addEventListener('input',()=>{business.noteDirty=true;});
       $('customer-notes-form').addEventListener('submit',async event=>{
         event.preventDefault();
-        if(!authorizedAdmin||!business.loaded||!business.notesReady||!business.selectedEmail||business.noteSaving)return;
+        if(!authorizedAdmin||!business.loaded||!business.noteReady||!business.selectedEmail||business.noteSaving)return;
         const email=business.selectedEmail,generation=authGeneration,version=business.noteVersion;
         const notes=$('customer-note').value,followup=$('followup-date').value||null;
         if(notes.length>2000||(followup&&!B.validDate(followup))){textAt('customer-note-status','Enter valid notes and a follow-up date.');return;}
@@ -1257,5 +1298,6 @@
   </script>
 </body>
 </html>
+
 
 
