@@ -105,12 +105,14 @@ if (bookingHours && bookingEstimate) {
 const bookingForm = document.getElementById('bookingForm');
 const bookingSuccessDialog = document.getElementById('bookingSuccessDialog');
 const bookingSuccessClose = document.getElementById('bookingSuccessClose');
+let bookingInFlight = false;
 
 bookingSuccessClose?.addEventListener('click', () => bookingSuccessDialog?.close());
 
 if (bookingForm) {
   bookingForm.addEventListener('submit', async event => {
     event.preventDefault();
+    if (bookingInFlight) return;
 
     // Refresh the local date limit in case the page stayed open across midnight.
     refreshBookingDateMinimum();
@@ -161,6 +163,7 @@ if (bookingForm) {
       'button[type="submit"]'
     );
 
+    bookingInFlight = true;
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = 'Submitting...';
@@ -175,14 +178,20 @@ if (bookingForm) {
 
       if (error) throw error;
 
-      if (bookingSuccessDialog?.showModal) {
-        bookingSuccessDialog.showModal();
-      } else if (statusMessage) {
-        statusMessage.textContent = 'Your booking request has been sent to Rooted Families. We’ll review your request and follow up with you by email soon. Your appointment is not confirmed until we contact you.';
-      }
-
+      // The request is already saved. A dialog failure must not report a failed submission.
+      const successText = 'Your booking request has been sent to Rooted Families. We’ll review your request and follow up with you by email soon. Your appointment is not confirmed until we contact you.';
+      if (statusMessage) statusMessage.textContent = successText;
       bookingForm.reset();
       bookingHours?.dispatchEvent(new Event('change'));
+
+      try {
+        if (bookingSuccessDialog?.showModal) {
+          bookingSuccessDialog.showModal();
+          if (statusMessage) statusMessage.textContent = '';
+        }
+      } catch (dialogError) {
+        console.warn('Booking confirmation dialog unavailable:', dialogError);
+      }
 
     } catch (error) {
       console.error('Booking submission error:', error);
@@ -190,6 +199,7 @@ if (bookingForm) {
         statusMessage.textContent = 'We could not submit your booking request. Please try again or contact rootedfamilies@icloud.com.';
       }
     } finally {
+      bookingInFlight = false;
       bookingForm.removeAttribute('aria-busy');
       if (submitButton) {
         submitButton.disabled = false;
@@ -208,10 +218,15 @@ if (bookingForm) {
     carousel.querySelectorAll('.hero-slide')
   );
 
+  if (!slides.length) return;
+
   const counter = carousel.querySelector('.carousel-count');
   const toggleButton = carousel.querySelector('.carousel-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let requested = 0;
+  let requestVersion = 0;
+  let loadingSlide = false;
   let timer;
   let isPaused = reducedMotion.matches;
   let manualPlay = false;
@@ -223,8 +238,48 @@ if (bookingForm) {
     toggleButton.setAttribute('aria-pressed', String(isPaused));
   };
 
-  const show = index => {
-    current = (index + slides.length) % slides.length;
+  // Prepare only the upcoming image to avoid downloading the entire gallery at once.
+  const preloadNext = () => {
+    const nextImage = slides[(current + 1) % slides.length]?.querySelector('img');
+    if (nextImage && !nextImage.complete) {
+      nextImage.fetchPriority = 'low';
+      nextImage.loading = 'eager';
+    }
+  };
+
+  const show = async index => {
+    const target = (index + slides.length) % slides.length;
+    requested = target;
+    const version = ++requestVersion;
+    const img = slides[target].querySelector('img');
+    loadingSlide = true;
+
+    // Preserve the visible photograph until the requested one has loaded.
+    if (img) {
+      img.fetchPriority = 'auto';
+      img.loading = 'eager';
+      try {
+        if (img.decode) {
+          await img.decode();
+        } else if (!img.complete) {
+          await new Promise((resolve, reject) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', reject, { once: true });
+          });
+        }
+        if (!img.naturalWidth) throw new Error('Photo unavailable');
+      } catch (error) {
+        if (version === requestVersion) {
+          loadingSlide = false;
+          requested = current;
+          console.warn('Carousel photograph could not be loaded:', error);
+        }
+        return;
+      }
+    }
+    if (version !== requestVersion) return;
+    current = target;
+    loadingSlide = false;
 
     slides.forEach((slide, i) => {
       const active = i === current;
@@ -239,13 +294,16 @@ if (bookingForm) {
         ' / ' +
         String(slides.length).padStart(2, '0');
     }
+    preloadNext();
   };
 
   const stop = () => window.clearInterval(timer);
   const restart = () => {
     stop();
     if (isPaused || document.hidden || (!manualPlay && (carousel.matches(':hover') || carousel.contains(document.activeElement)))) return;
-    timer = window.setInterval(() => show(current + 1), 5000);
+    timer = window.setInterval(() => {
+      if (!loadingSlide) show(current + 1);
+    }, 5000);
   };
 
   toggleButton?.addEventListener('click', () => {
@@ -282,7 +340,7 @@ if (bookingForm) {
   carousel.querySelector('.carousel-prev')?.addEventListener(
     'click',
     () => {
-      show(current - 1);
+      show(requested - 1);
       restart();
     }
   );
@@ -290,11 +348,12 @@ if (bookingForm) {
   carousel.querySelector('.carousel-next')?.addEventListener(
     'click',
     () => {
-      show(current + 1);
+      show(requested + 1);
       restart();
     }
   );
 
+  preloadNext();
   if (!reducedMotion.matches) {
     restart();
   }

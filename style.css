@@ -170,3 +170,7 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
   bottom:0;
   left:0;
 }
+
+/* Leave room for the sticky navigation when invalid form fields receive focus. */
+.booking-form input,.booking-form select,.booking-form textarea{scroll-margin-top:105px;scroll-margin-bottom:25px}
+@media(max-width:700px){.booking-form input,.booking-form select,.booking-form textarea{scroll-margin-top:82px}}
