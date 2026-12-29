@@ -151,10 +151,10 @@
     #customer-notes-form h4{margin-top:0}
     #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
-  <link rel="stylesheet" href="./admin-business.css?v=170">
+  <link rel="stylesheet" href="./admin-business.css?v=171">
   <script src="./business-tools.js?v=166"></script>
   <script src="./finance-tools.js?v=168"></script>
-  <script src="./growth-tools.js?v=170"></script>
+  <script src="./growth-tools.js?v=171"></script>
 </head>
 
 <body>
@@ -247,6 +247,7 @@
                 <p class="subtle">Record business-related session preferences or follow-up reminders only. Do not store passwords, card numbers, or unrelated sensitive details.</p>
                 <label for="customer-note">Private notes<textarea id="customer-note" maxlength="2000" rows="4"></textarea></label>
                 <label for="followup-date">Follow-up date<input id="followup-date" type="date"></label>
+                <fieldset class="marketing-permission"><legend>Marketing email permission</legend><p id="marketing-evidence" class="subtle"></p><label for="marketing-permission">Permission status<select id="marketing-permission"><option value="not_verified">Not verified — do not send</option><option value="verified">Verified permission recorded</option><option value="blocked">Opted out — do not send</option></select></label><p id="marketing-updated" class="subtle"></p><p class="subtle">Only verify after confirming the customer's identity and explicit request. A withdrawal overrides any previous consent; do not clear it without a new verified request. No marketing messages are sent here.</p></fieldset>
                 <button type="submit" id="save-customer-note">Save customer record</button>
                 <button type="button" id="retry-customer-note" class="light-button" hidden>Retry loading private notes</button>
                 <p id="customer-note-status" role="status"></p>
@@ -280,11 +281,11 @@
           <p class="subtle finance-footnote">A manually marked deposit is not independent confirmation of a transfer. Unverified amounts are not deducted from estimated balances. Other payments, expenses and fees are not represented. Keep downloaded summaries private.</p>
         </section>
         <section id="view-growth" class="business-view" aria-labelledby="growth-title" hidden>
-          <div class="view-heading"><div><h2 id="growth-title" tabindex="-1">Growth &amp; marketing</h2><p>Understand discovery channels and repeat booking requests. Prepare organic content without sending any messages.</p></div><button type="button" id="growth-download" class="light-button" disabled>Download Growth CSV</button></div>
+          <div class="view-heading"><div><h2 id="growth-title" tabindex="-1">Growth &amp; marketing</h2><p>Understand discovery channels, completion and permission records. Prepare organic content without sending messages. The calendar exports upcoming approved sessions with booking references, not names or contact information.</p></div><div class="growth-export"><button type="button" id="growth-download" class="light-button" disabled>Download Growth CSV</button><button type="button" id="growth-calendar" class="light-button" disabled>Download approved sessions calendar (.ics)</button></div></div>
           <div id="growth-metrics" class="report-metric-grid"></div>
           <div class="growth-grid">
             <section class="business-card"><h3>Where requests come from</h3><p class="subtle">Optional self-reported source, not verified attribution. Older records may have no source.</p><div id="growth-sources" class="compact-list"></div></section>
-            <section class="business-card"><h3>Repeat customer contacts</h3><p class="subtle">Groups use normalized booking email; an approval is not a completed session. No automatic rewards or marketing enrollment.</p><div id="growth-repeat" class="compact-list"></div></section>
+            <section class="business-card"><h3>Repeat customer contacts</h3><p class="subtle">Groups use normalized booking email. Completion is separately recorded by you. No automatic rewards or marketing enrollment.</p><div id="growth-repeat" class="compact-list"></div></section>
           </div>
           <section class="business-card growth-draft"><h3>Organic campaign draft</h3><p class="subtle">Choose a channel and topic, then copy your editable draft or booking link. Nothing is posted, sent, or scheduled. Do not use booking contacts for marketing without separate permission.</p>
             <div class="finance-filter"><label for="growth-channel">Discovery channel<select id="growth-channel"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="friend_family">Friend or family</option><option value="website">Website</option><option value="google">Google / search</option><option value="other">Other</option></select></label>
@@ -385,12 +386,12 @@
       for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars','finance-metrics','finance-list','growth-metrics','growth-sources','growth-repeat'])$(id).replaceChildren();
       for(const id of ['customer-note','followup-date','customer-search','booking-search','finance-search'])$(id).value='';
       $('customer-notes-form').hidden=true;$('customer-notes-form').reset();$('save-customer-note').disabled=false;$('customer-note').disabled=false;$('followup-date').disabled=false;
-      textAt('customer-note-status','');textAt('customer-record-title','Select a customer to open private notes');
+      textAt('customer-note-status','');textAt('marketing-evidence','');textAt('marketing-updated','');textAt('customer-record-title','Select a customer to open private notes');
       textAt('customer-count','');textAt('booking-result','');textAt('report-period','');textAt('booking-page','');textAt('customer-page','');textAt('last-refresh','Waiting for booking records…');
       for(const id of ['total','pending','approved','upcoming','customers','declined'])textAt('metric-'+id,'—');
       $('booking-filter').value='all';$('booking-category').replaceChildren(new Option('All categories','all'));
       $('booking-sort').value='latest';$('report-range').value='all';$('finance-filter').value='all';textAt('finance-result','');textAt('finance-page','');textAt('finance-scope','Amounts summarize valid approved booking records only. These are not live payment transactions.');$('download-finance-summary').disabled=true;
-      $('growth-download').disabled=true;$('growth-draft').value='';$('growth-link').value='';$('growth-channel').value='instagram';$('growth-topic').value='family';textAt('growth-feedback','');
+      $('growth-download').disabled=true;$('growth-calendar').disabled=true;$('growth-draft').value='';$('growth-link').value='';$('growth-channel').value='instagram';$('growth-topic').value='family';textAt('growth-feedback','');
       for(const nav of document.querySelectorAll('[data-view]'))nav.setAttribute('aria-pressed',String(nav.dataset.view==='overview'));
       for(const view of document.querySelectorAll('.business-view'))view.hidden=view.id!=='view-overview';
       business.view='overview';
@@ -524,11 +525,15 @@
     }
     function setNoteEditorEnabled(enabled){
       business.noteReady=enabled;
-      $('customer-note').disabled=!enabled;$('followup-date').disabled=!enabled;$('save-customer-note').disabled=!enabled;
+      $('customer-note').disabled=!enabled;$('followup-date').disabled=!enabled;$('marketing-permission').disabled=!enabled;$('save-customer-note').disabled=!enabled;
     }
     function populateCustomerNote(record){
       business.noteVersion=record?.updated_at||null;
       $('customer-note').value=record?.notes||'';$('followup-date').value=record?.follow_up_on||'';
+      const group=business.contacts.find(g=>g.email===business.selectedEmail),latest=window.RFGrowth?.latestRequest(group?.rows||[]);
+      $('marketing-permission').value=record?.marketing_permission||'not_verified';
+      textAt('marketing-evidence',latest?'Booking opt-in request recorded '+B.prettyDate(B.dateKey(latest))+' (not proof of identity).':'No booking opt-in request recorded.');
+      textAt('marketing-updated',record?.marketing_permission_at?'Permission status recorded '+B.prettyDate(B.dateKey(record.marketing_permission_at))+'.':'No permission status recorded yet.');
       $('retry-customer-note').hidden=true;setNoteEditorEnabled(true);textAt('customer-note-status','');
     }
     async function loadSelectedCustomerNote(email){
@@ -536,7 +541,7 @@
       const current=()=>ownerCurrent(generation)&&business.selectedEmail===email&&business.noteRequest===request;
       setNoteEditorEnabled(false);$('retry-customer-note').hidden=true;textAt('customer-note-status','Loading private notes…');
       try{
-        const {data,error}=await supabaseClient.from('customer_contact_records').select('contact_email,notes,follow_up_on,updated_at').eq('contact_email',email).maybeSingle();
+        const {data,error}=await supabaseClient.from('customer_contact_records').select('contact_email,notes,follow_up_on,updated_at,marketing_permission,marketing_permission_at').eq('contact_email',email).maybeSingle();
         if(!current())return;
         if(error||data&&data.contact_email!==email)throw Error('Record could not be verified');
         if(data)business.notes.set(email,data);else business.notes.delete(email);
@@ -645,18 +650,18 @@
     }
     function renderGrowth(){
       const G=window.RFGrowth,metrics=$('growth-metrics'),sources=$('growth-sources'),repeat=$('growth-repeat');
-      metrics.replaceChildren();sources.replaceChildren();repeat.replaceChildren();$('growth-download').disabled=true;
+      metrics.replaceChildren();sources.replaceChildren();repeat.replaceChildren();$('growth-download').disabled=true;$('growth-calendar').disabled=true;
       if(!G){emptyAt(sources,'Growth tools could not load. Refresh and try again.');return;}
       if(!$('growth-link').value)generateGrowthDraft();
       if(!business.loaded){emptyAt(sources,'Waiting for verified booking records.');emptyAt(repeat,'Waiting for verified booking records.');return;}
-      const r=G.report(business.rows,B);$('growth-download').disabled=false;
-      for(const [label,value] of [['Requests with source',r.known+' / '+r.total],['Distinct email contacts',r.contacts],['Contacts with repeat requests',r.repeat.length],['Contacts with 2+ approved requests',r.repeatApproved]]){
+      const r=G.report(business.rows,B,business.notesReady?business.notes:null);$('growth-download').disabled=false;$('growth-calendar').disabled=false;
+      for(const [label,value] of [['Requests with source',r.known+' / '+r.total],['Distinct email contacts',r.contacts],['Contacts with repeat requests',r.repeat.length],['Contacts with 2+ approved requests',r.repeatApproved],['Recorded completed sessions',r.completed],['Contacts with 2+ completed sessions',r.repeatCompleted],['Marketing requests (contacts)',r.marketingRequested],['Verified permission (contacts)',r.marketingVerified===null?'Unavailable':r.marketingVerified],['Opted-out contacts',r.marketingBlocked===null?'Unavailable':r.marketingBlocked]]){
         const card=node('div',undefined,'report-metric');card.append(node('span',label),node('strong',value));metrics.append(card);
       }
       for(const c of r.counts){
         const row=node('div',undefined,'compact-row'),body=node('div');body.append(node('strong',c.label),node('p',c.approved+' approved request(s)'));row.append(body,node('strong',c.requests));sources.append(row);
       }
-      for(const c of r.repeat.slice(0,10))addCompact(repeat,c.name,c.requests+' requests · '+c.approved+' approved','Open record',()=>openCustomer(c.email));
+      for(const c of r.repeat.slice(0,10))addCompact(repeat,c.name,c.requests+' requests · '+c.completed+' completed','Open record',()=>openCustomer(c.email));
       if(!r.repeat.length)emptyAt(repeat,'No repeat request contacts yet.');
       else if(r.repeat.length>10)repeat.append(node('p','Showing 10 repeat contacts. See Customers for all records.','subtle'));
     }
@@ -695,9 +700,10 @@
     function wireBusiness(){
       $('open-growth').addEventListener('click',()=>showView('growth',true));
       $('growth-generate').addEventListener('click',generateGrowthDraft);
+      $('growth-calendar').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded&&window.RFGrowth)downloadLocal(window.RFGrowth.calendar(business.rows,B),'rooted-families-approved-sessions-'+B.dateKey()+'.ics','text/calendar;charset=utf-8');});
       $('growth-copy-link').addEventListener('click',()=>copyGrowthField('growth-link'));
       $('growth-copy-draft').addEventListener('click',()=>copyGrowthField('growth-draft'));
-      $('growth-download').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded&&window.RFGrowth)downloadLocal(window.RFGrowth.csv(window.RFGrowth.report(business.rows,B)),'rooted-families-growth-'+B.dateKey()+'.csv','text/csv;charset=utf-8');});
+      $('growth-download').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded&&window.RFGrowth)downloadLocal(window.RFGrowth.csv(window.RFGrowth.report(business.rows,B,business.notesReady?business.notes:null)),'rooted-families-growth-'+B.dateKey()+'.csv','text/csv;charset=utf-8');});
       for(const button of document.querySelectorAll('[data-view]'))button.addEventListener('click',()=>showView(button.dataset.view,true));
       for(const button of document.querySelectorAll('[data-metric]'))button.addEventListener('click',()=>button.dataset.metric==='customers'?showView('customers',true):applyBookingFilter(button.dataset.metric));
       for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>button.dataset.action==='customers'?showView('customers',true):applyBookingFilter(button.dataset.action==='all-bookings'?'all':button.dataset.action));
@@ -709,27 +715,32 @@
       $('customer-prev').addEventListener('click',()=>{business.customerPage=Math.max(0,business.customerPage-1);renderDirectory();});
       $('customer-next').addEventListener('click',()=>{business.customerPage++;renderDirectory();});
       $('retry-customer-note').addEventListener('click',()=>{if(authorizedAdmin&&business.selectedEmail)loadSelectedCustomerNote(business.selectedEmail);});
-      for(const id of ['customer-note','followup-date'])$(id).addEventListener('input',()=>{business.noteDirty=true;});
+      for(const id of ['customer-note','followup-date','marketing-permission'])$(id).addEventListener('input',()=>{business.noteDirty=true;});
       $('customer-notes-form').addEventListener('submit',async event=>{
         event.preventDefault();
         if(!authorizedAdmin||!business.loaded||!business.noteReady||!business.selectedEmail||business.noteSaving)return;
         const email=business.selectedEmail,generation=authGeneration,version=business.noteVersion;
         const notes=$('customer-note').value,followup=$('followup-date').value||null;
         if(notes.length>2000||(followup&&!B.validDate(followup))){textAt('customer-note-status','Enter valid notes and a follow-up date.');return;}
-        const payload={notes,follow_up_on:followup};business.noteSaving=true;$('save-customer-note').disabled=true;
-        const noteInput=$('customer-note'),dateInput=$('followup-date');noteInput.disabled=true;dateInput.disabled=true;
+        const permission=$('marketing-permission').value,prior=business.notes.get(email),previous=prior?.marketing_permission||'not_verified';
+        const latest=window.RFGrowth?.latestRequest(business.contacts.find(g=>g.email===email)?.rows||[]);
+        if(!['not_verified','verified','blocked'].includes(permission)){textAt('customer-note-status','Select a valid marketing permission.');return;}
+        if(previous==='blocked'&&permission!=='blocked'&&(permission!=='verified'||!latest||!prior?.marketing_permission_at||Date.parse(latest)<=Date.parse(prior.marketing_permission_at))){textAt('customer-note-status','Withdrawal remains blocked until a new opt-in request is recorded and verified.');return;}
+        if(permission==='verified'&&previous!=='verified'&&(!latest||!window.confirm('Confirm you independently verified this customer’s identity and explicit email-marketing request. No messages will be sent.'))){textAt('customer-note-status','Marketing permission has not been verified.');return;}
+        const payload={notes,follow_up_on:followup,marketing_permission:permission};business.noteSaving=true;$('save-customer-note').disabled=true;
+        const noteInput=$('customer-note'),dateInput=$('followup-date');noteInput.disabled=true;dateInput.disabled=true;$('marketing-permission').disabled=true;
         textAt('customer-note-status','Saving private customer record…');
         try{
           if(!await verifyAdministrator()){await rejectNonAdministrator();return;}
           if(!ownerCurrent(generation))return;
           const query=version?supabaseClient.from('customer_contact_records').update(payload).eq('contact_email',email).eq('updated_at',version)
             :supabaseClient.from('customer_contact_records').insert({contact_email:email,...payload});
-          const {data,error}=await query.select('contact_email,notes,follow_up_on,updated_at').maybeSingle();
+          const {data,error}=await query.select('contact_email,notes,follow_up_on,updated_at,marketing_permission,marketing_permission_at').maybeSingle();
           if(!ownerCurrent(generation))return;
           if(error||!data||data.contact_email!==email){textAt('customer-note-status','The record was not saved. Another tab may have edited it; copy your notes, then refresh and retry.');return;}
-          business.notes.set(email,data);business.noteVersion=data.updated_at;business.noteDirty=false;renderDirectory();textAt('customer-note-status','Customer record saved securely.');
+          business.notes.set(email,data);business.noteVersion=data.updated_at;business.noteDirty=false;renderDirectory();textAt('marketing-updated',data.marketing_permission_at?'Permission status recorded '+B.prettyDate(B.dateKey(data.marketing_permission_at))+'.':'No permission status recorded yet.');textAt('customer-note-status','Customer record saved securely.');
         }catch(_){if(ownerCurrent(generation))textAt('customer-note-status','Could not save the customer record. Please retry.');}
-        finally{if(ownerCurrent(generation)){business.noteSaving=false;$('save-customer-note').disabled=false;noteInput.disabled=false;dateInput.disabled=false;}}
+        finally{if(ownerCurrent(generation)){business.noteSaving=false;$('save-customer-note').disabled=false;noteInput.disabled=false;dateInput.disabled=false;$('marketing-permission').disabled=false;}}
       });
       $('report-range').addEventListener('change',renderReports);
       $('open-deposit-tracker').addEventListener('click',()=>showView('deposits',true));
@@ -769,6 +780,7 @@
           <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
           <p><strong>Category:</strong> ${safe(booking.category)}</p>
           <p><strong>Discovery source:</strong> ${safe(window.RFGrowth?.label(booking.referral_source)||"Not recorded")}</p>
+          <p><strong>Marketing request:</strong> ${booking.marketing_requested===true?"Opt-in requested · verify separately":"Not requested"}</p>
           <p><strong>Date:</strong> ${safe(booking.date)}</p>
           <p><strong>Time:</strong> ${safe(booking.time)}</p>
           <p><strong>Message:</strong> ${safe(booking.message)}</p>
@@ -783,6 +795,7 @@
             </select>
           </div>
 
+          <div class="session-completion"><h3>Session completion</h3><p class="subtle completion-state"></p><button type="button" class="completionButton light-button">Mark session completed</button><p class="subtle completion-result" role="status"></p></div>
           <div class="payment-section">
             <h3>Deposit & Payment Management</h3>
 
@@ -891,6 +904,32 @@
 
         statusSelect.value = normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1);
 
+        const completionButton=card.querySelector('.completionButton'),completionState=card.querySelector('.completion-state'),completionResult=card.querySelector('.completion-result');
+        const renderCompletion=()=>{
+          const completed=Boolean(booking.session_completed_at);
+          completionState.textContent=completed?'Completion recorded. This is an owner record, not a payment confirmation.':'Not yet marked completed. Only approved bookings dated today or earlier are eligible.';
+          completionButton.textContent=completed?'Clear completion record':'Mark session completed';
+          completionButton.disabled=!completed&&!(B.statusOf(booking.status)==='approved'&&B.validDate(booking.date)&&booking.date<=B.dateKey());
+        };
+        renderCompletion();
+        completionButton.addEventListener('click',async()=>{
+          if(!ownerCurrent(generation)||completionButton.disabled)return;
+          const old=booking.session_completed_at||null,next=old?null:new Date().toISOString();
+          if(!window.confirm(old?'Clear this session completion record?':'Confirm this photography session actually took place. No email or payment is triggered.'))return;
+          completionButton.disabled=true;completionResult.textContent='Saving completion record…';
+          try{
+            if(!await verifyAdministrator()){await rejectNonAdministrator();return;}
+            if(!ownerCurrent(generation))return;
+            let q=supabaseClient.from('Bookings').update({session_completed_at:next}).eq('id',booking.id).eq('status',booking.status);
+            q=old?q.eq('session_completed_at',old):q.is('session_completed_at',null);
+            const {data,error}=await q.select('id,session_completed_at').maybeSingle();
+            if(!ownerCurrent(generation))return;
+            if(error||!data){completionResult.textContent='Record could not be saved or changed elsewhere. Refresh and try again.';return;}
+            booking.session_completed_at=data.session_completed_at;
+            completionResult.textContent=data.session_completed_at?'Completion recorded securely.':'Completion record cleared.';
+          }catch(_){if(ownerCurrent(generation))completionResult.textContent='Could not save completion record. Refresh and retry.';}
+          finally{if(ownerCurrent(generation))renderCompletion();}
+        });
         const totalInput = card.querySelector('.totalInput');
         const depositInput = card.querySelector('.depositInput');
         const receivedInput = card.querySelector('.receivedInput');

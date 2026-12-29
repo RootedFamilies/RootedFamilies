@@ -160,7 +160,8 @@ if (bookingForm) {
       time,
       message,
       status: 'pending',
-      referral_source: window.RFGrowth?.source(value('referralSource')) || null
+      referral_source: window.RFGrowth?.source(value('referralSource')) || null,
+      marketing_requested: document.getElementById('marketingRequested')?.checked === true
     };
 
     const submitButton = bookingForm.querySelector(

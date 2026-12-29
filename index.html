@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1">
   <link rel="apple-touch-icon" href="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1">
-  <link rel="stylesheet" href="./style.css?v=20261229-169">
+  <link rel="stylesheet" href="./style.css?v=20261229-171">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -117,6 +117,8 @@
       <label>Location Preference<select id="location" name="location"><option>Studio / Indoor</option><option>Outdoor / On-location</option><option>Event venue</option><option>To discuss</option></select></label>
       <label>How did you hear about us? (optional)<select id="referralSource" name="referralSource"><option value="">Prefer not to say</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="google">Google / search</option><option value="friend_family">Friend or family</option><option value="returning_customer">Returning customer</option><option value="website">Website</option><option value="other">Other</option></select></label>
       <label>Tell me more about your event<textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Number of people, preferred location, special requests, or anything else we should know."></textarea></label>
+      <label class="marketing-choice"><input type="checkbox" id="marketingRequested" name="marketingRequested"><span>I would like Rooted Families to contact me by email about photography news and promotions (optional).</span></label>
+      <p class="privacy-note">Not required for booking. Request to stop marketing emails anytime at <a href="mailto:rootedfamilies@icloud.com?subject=Marketing%20opt-out">rootedfamilies@icloud.com</a>. We will verify permission separately before using it.</p>
       <button type="submit" class="button button-primary submit-button">Send Appointment Request</button>
       <p id="bookingStatus" class="booking-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="privacy-note">Submitting this form sends an appointment request for review; it does not automatically reserve or confirm a time.</p>
@@ -137,6 +139,7 @@
       <div class="faq-list">
         <details><summary>How do I book a photography session?</summary><p>Complete the <a href="#booking">appointment request form</a> with your preferred date, time and session details. Rooted Families will review your request and follow up by email.</p></details>
         <details><summary>Is my appointment confirmed after submitting?</summary><p>No. Your submission is a request. We will contact you to confirm whether we can accommodate your date and time.</p></details>
+        <details><summary>Can I add Rooted Families to my phone's home screen?</summary><p>Open this website in your phone's browser. On iPhone Safari, use Share and look for Add to Home Screen. On Android Chrome, open the menu and look for Install app or Add to Home screen. Availability varies by device and browser. An internet connection is required for bookings.</p></details>
         <details><summary>How can I check the status of my booking?</summary><p>Open <a href="./customer.html">My Bookings</a> using the personal access link from Rooted Families. If you haven't received one, request access using the email address on your booking.</p></details>
         <details><summary>What if I need to change my session details?</summary><p>Contact us directly with your booking reference or name and requested change. Changes are subject to availability and confirmation by Rooted Families.</p></details>
         <details><summary>What types of photography sessions are available?</summary><p>We offer family, singles and couples, pet, graduation, event and portrait photography. Use the request form to tell us more about your plans.</p></details>
@@ -158,8 +161,8 @@
 </footer>
 <a href="#booking" class="mobile-book">Book a Photo Shoot</a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="./growth-tools.js?v=170" defer></script>
-<script src="./script.js?v=20261229-170" defer></script>
+<script src="./growth-tools.js?v=171" defer></script>
+<script src="./script.js?v=20261229-171" defer></script>
 </body>
 </html>
 

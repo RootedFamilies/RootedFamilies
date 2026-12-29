@@ -188,3 +188,5 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 .share-actions .button[hidden]{display:none}.share-actions a{font-size:12px;text-underline-offset:3px;text-decoration:underline;color:var(--gold2)}
 .footer-share .share-status{flex-basis:100%;margin:0;min-height:1.2em;color:var(--gold2)}
 @media(max-width:700px){.footer-share{padding:18px 0 21px;gap:10px}.share-actions{width:100%}.share-actions .button{min-height:44px}}
+
+.booking-form .marketing-choice{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;margin:13px 0 4px}.booking-form .marketing-choice input{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:20px;padding:0;margin:1px 0 0;accent-color:#d9b66f}.booking-form .privacy-note a{color:var(--gold2);text-decoration:underline;overflow-wrap:anywhere}
