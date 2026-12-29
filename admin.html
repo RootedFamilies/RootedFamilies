@@ -151,10 +151,12 @@
     #customer-notes-form h4{margin-top:0}
     #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
-  <link rel="stylesheet" href="./admin-business.css?v=171">
+  <link rel="stylesheet" href="./admin-business.css?v=175">
   <script src="./business-tools.js?v=166"></script>
   <script src="./finance-tools.js?v=168"></script>
   <script src="./growth-tools.js?v=171"></script>
+  <script src="./holiday-campaigns.js?v=175"></script>
+  <script src="./holiday-planner-ui.js?v=175"></script>
 </head>
 
 <body>
@@ -287,6 +289,21 @@
             <section class="business-card"><h3>Where requests come from</h3><p class="subtle">Optional self-reported source, not verified attribution. Older records may have no source.</p><div id="growth-sources" class="compact-list"></div></section>
             <section class="business-card"><h3>Repeat customer contacts</h3><p class="subtle">Groups use normalized booking email. Completion is separately recorded by you. No automatic rewards or marketing enrollment.</p><div id="growth-repeat" class="compact-list"></div></section>
           </div>
+          <section class="business-card holiday-planner" aria-labelledby="holiday-title"><div class="holiday-header"><div><h3 id="holiday-title">Holiday promotion planner</h3><p class="subtle">Plan inclusive seasonal photography campaigns. Federal dates are actual holidays, not federal office-closure dates. Heritage and remembrance occasions default to recognition rather than sales. Verify local and lunar dates before planning.</p></div><span class="holiday-locked">Live sending locked</span></div>
+          <p class="holiday-notice">Preparation only. A planned date does not send an email. Future sending requires verified marketing consent, working unsubscribe and suppression, a valid business postal address, tested quota safeguards and your approval. Recipients will never be selected based on inferred race, ethnicity or religion.</p>
+          <div class="holiday-grid">
+          <div><label for="holiday-year">Calendar year<select id="holiday-year"></select></label><label for="holiday-occasion">Holiday or celebration<select id="holiday-occasion"><option value="">Choose a holiday or occasion</option></select></label><button type="button" id="holiday-custom" class="light-button">Add custom occasion</button>
+          <h4>Upcoming occasions</h4><div id="holiday-upcoming" class="holiday-upcoming"></div>
+          <p class="subtle">Date references: <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noopener">U.S. federal holidays</a> · <a href="https://graduate.ucsf.edu/faculty-administrators/scheduling-avoid-conflict-religious-holidays" target="_blank" rel="noopener">2027 religious observances</a>. Movable dates are suggested for 2027 only; confirm with the relevant community, especially lunar and sundown observances.</p></div>
+          <div><label for="holiday-saved">Saved campaign plans<select id="holiday-saved"><option value="">Choose a saved plan</option></select></label><button type="button" id="holiday-reload" class="light-button">Refresh plans</button>
+          <label for="holiday-name">Occasion name<input id="holiday-name" maxlength="160"></label>
+          <div class="holiday-fields"><label for="holiday-date">Occasion date<input id="holiday-date" type="date"></label><label for="holiday-kind">Message type<select id="holiday-kind"><option value="celebration">Celebration</option><option value="recognition">Recognition only</option></select></label>
+          <label for="holiday-lead">Plan in advance<select id="holiday-lead"><option value="0">Same day</option><option value="7">7 days</option><option value="14" selected>14 days</option><option value="21">21 days</option><option value="30">30 days</option><option value="custom">Custom date</option></select></label><label for="holiday-plan-date">Planned date (Eastern)<input id="holiday-plan-date" type="date"></label></div>
+          <label for="holiday-subject">Email subject<input id="holiday-subject" maxlength="200"></label><label for="holiday-body">Editable message<textarea id="holiday-body" rows="7" maxlength="4000"></textarea></label>
+          <label class="holiday-confirm"><input type="checkbox" id="holiday-confirmed"> I reviewed and confirmed the occasion date and appropriate message.</label>
+          <label for="holiday-state">Planning status<select id="holiday-state"><option value="draft">Draft</option><option value="planned">Planned (not sent)</option><option value="paused">Paused</option></select></label>
+          <button type="button" id="holiday-save" disabled>Save campaign plan</button><p id="holiday-status" role="status" class="subtle"></p></div></div></section>
+
           <section class="business-card growth-draft"><h3>Organic campaign draft</h3><p class="subtle">Choose a channel and topic, then copy your editable draft or booking link. Nothing is posted, sent, or scheduled. Do not use booking contacts for marketing without separate permission.</p>
             <div class="finance-filter"><label for="growth-channel">Discovery channel<select id="growth-channel"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="friend_family">Friend or family</option><option value="website">Website</option><option value="google">Google / search</option><option value="other">Other</option></select></label>
             <label for="growth-topic">Topic<select id="growth-topic"><option value="family">Family photography</option><option value="portrait">Portraits &amp; couples</option><option value="graduation">Graduation</option><option value="event">Events</option><option value="referral">Share with friends</option></select></label></div>
@@ -364,6 +381,7 @@
       return '$' + Number(value || 0).toFixed(2);
     }
 
+    let holidayPlanner=null;
     const B = window.RFBusiness;
     const $ = id => document.getElementById(id);
     const business = {
@@ -381,6 +399,7 @@
     function emptyAt(container,text){container.replaceChildren(node('p',text,'empty-message'));}
     function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
     function resetBusinessState(){
+      holidayPlanner?.reset();
       business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
       business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.financePage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
       for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars','finance-metrics','finance-list','growth-metrics','growth-sources','growth-repeat'])$(id).replaceChildren();
@@ -649,6 +668,7 @@
       catch(_){if(ownerCurrent(generation)){field.focus();field.select();textAt('growth-feedback','Select and copy the text manually.');}}
     }
     function renderGrowth(){
+      holidayPlanner?.activate();
       const G=window.RFGrowth,metrics=$('growth-metrics'),sources=$('growth-sources'),repeat=$('growth-repeat');
       metrics.replaceChildren();sources.replaceChildren();repeat.replaceChildren();$('growth-download').disabled=true;$('growth-calendar').disabled=true;
       if(!G){emptyAt(sources,'Growth tools could not load. Refresh and try again.');return;}
@@ -698,6 +718,7 @@
       try{link.click();}finally{link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);}
     }
     function wireBusiness(){
+      if(window.RFHolidayPlanner&&supabaseClient)holidayPlanner=window.RFHolidayPlanner.mount(supabaseClient,()=>authorizedAdmin,()=>B.dateKey());
       $('open-growth').addEventListener('click',()=>showView('growth',true));
       $('growth-generate').addEventListener('click',generateGrowthDraft);
       $('growth-calendar').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded&&window.RFGrowth)downloadLocal(window.RFGrowth.calendar(business.rows,B),'rooted-families-approved-sessions-'+B.dateKey()+'.ics','text/calendar;charset=utf-8');});
