@@ -106,6 +106,11 @@ const bookingForm = document.getElementById('bookingForm');
 const sourceField = document.getElementById('referralSource');
 const suggestedSource = window.RFGrowth?.source(new URLSearchParams(window.location.search).get('source'));
 if(sourceField&&suggestedSource)sourceField.value=suggestedSource;
+const referralField=document.getElementById('referralCode');
+const rawReferral=new URLSearchParams(window.location.search).get('ref')||'';
+const normalizeReferral=v=>/^[a-f0-9]{32}$/i.test(v||'')?v.toLowerCase():null;
+const suggestedReferral=normalizeReferral(rawReferral);
+if(referralField&&suggestedReferral){referralField.value=suggestedReferral;const details=document.getElementById('referral-code-details');if(details)details.open=true;if(sourceField&&!suggestedSource)sourceField.value='friend_family';}
 const bookingSuccessDialog = document.getElementById('bookingSuccessDialog');
 const bookingSuccessClose = document.getElementById('bookingSuccessClose');
 let bookingInFlight = false;
@@ -161,7 +166,8 @@ if (bookingForm) {
       message,
       status: 'pending',
       referral_source: window.RFGrowth?.source(value('referralSource')) || null,
-      marketing_requested: document.getElementById('marketingRequested')?.checked === true
+      marketing_requested: document.getElementById('marketingRequested')?.checked === true,
+      referral_code: normalizeReferral(value('referralCode'))
     };
 
     const submitButton = bookingForm.querySelector(
