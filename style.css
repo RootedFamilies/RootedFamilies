@@ -207,3 +207,8 @@ footer{padding:35px 5vw 24px;background:rgba(1,7,4,.97);color:#f2e5c8;border-top
 .install-guide a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .install-note{margin:20px 0 0;padding-top:16px;border-top:1px solid #d9b66f44;font-size:13px}
 @media(max-width:740px){.install-steps{grid-template-columns:1fr;gap:14px}.install-guide{scroll-margin-top:80px}.install-heading{align-items:flex-start;gap:12px}.install-heading img{width:54px;height:54px;flex-basis:54px}}
+
+/* Place the installation guide directly after the booking section. */
+.section.install-guide-section{max-width:1280px;margin:0 auto;padding-top:24px;padding-bottom:0}
+.install-guide-section .install-guide{margin-top:0}
+@media(max-width:740px){.section.install-guide-section{padding-top:18px;padding-bottom:0}}
