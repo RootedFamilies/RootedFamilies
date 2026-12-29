@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f1e9">
+  <meta name="theme-color" content="#0b281b">
+  <meta name="robots" content="noindex">
   <meta name="description" content="Private Rooted Families booking administration.">
-  <title>Rooted Families | Admin Dashboard</title>
+  <title>Rooted Families | Business Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
@@ -145,6 +146,8 @@
     .portal-confirm-label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:14px}
     .portal-confirm-label input{width:20px;min-height:20px;margin:0;flex-shrink:0}
   </style>
+  <link rel="stylesheet" href="./admin-business.css?v=166">
+  <script src="./business-tools.js?v=166"></script>
 </head>
 
 <body>
@@ -169,16 +172,88 @@
     </section>
 
     <section class="panel" id="dashboard">
-      <h1>Booking Dashboard</h1>
-      <p>Welcome to your private administrator area.</p>
+      <header class="business-header">
+        <div class="business-brand"><img src="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1" alt="" width="66" height="66"><div><p>Rooted Families Photo Studios</p><h1>Business Dashboard</h1></div></div>
+        <div class="business-toolbar">
+          <button id="refreshButton">Refresh Bookings</button>
+          <button id="backupButton" type="button" class="outline-button">Download Booking Backup</button>
+          <button class="outline-button" id="logoutButton">Sign Out</button>
+        </div>
+      </header>
+      <nav class="business-nav" aria-label="Administrator views">
+        <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-view="bookings" aria-pressed="false">Bookings</button>
+        <button type="button" data-view="customers" aria-pressed="false">Customers</button>
+        <button type="button" data-view="reports" aria-pressed="false">Reports</button>
+      </nav>
+      <div class="business-content">
+        <p class="backup-note">Downloaded booking and customer record backups contain private information. Keep them in secure storage, never on a public website or GitHub.</p>
+        <p id="message" role="status" aria-live="polite"></p>
+        <section id="view-overview" class="business-view" aria-labelledby="overview-title">
+          <div class="view-heading"><div><h2 id="overview-title" tabindex="-1">Your business at a glance</h2><p id="last-refresh">Waiting for booking records…</p></div><button type="button" data-action="all-bookings">Manage bookings</button></div>
+          <div class="metric-grid" id="metrics">
+            <button type="button" data-metric="all"><span>Total requests</span><strong id="metric-total">—</strong><small>All booking requests</small></button>
+            <button type="button" data-metric="pending"><span>Pending review</span><strong id="metric-pending">—</strong><small>Needs your attention</small></button>
+            <button type="button" data-metric="approved"><span>Approved</span><strong id="metric-approved">—</strong><small>All recorded dates</small></button>
+            <button type="button" data-metric="next30"><span>Next 30 days</span><strong id="metric-upcoming">—</strong><small>Pending or approved</small></button>
+            <button type="button" data-metric="customers"><span>Customer contacts</span><strong id="metric-customers">—</strong><small>Distinct valid emails</small></button>
+            <button type="button" data-metric="declined"><span>Declined</span><strong id="metric-declined">—</strong><small>All booking requests</small></button>
+          </div>
+          <div class="overview-grid">
+            <section class="business-card"><div class="card-heading"><h3>Upcoming session requests</h3><button type="button" class="text-button" data-action="next30">View all</button></div><p class="subtle">Next 30 days · includes pending requests.</p><div id="upcoming-list" class="compact-list"></div></section>
+            <section class="business-card"><div class="card-heading"><h3>Pending review</h3><button type="button" class="text-button" data-action="pending">View all</button></div><p class="subtle">Requests waiting for you to review.</p><div id="pending-list" class="compact-list"></div></section>
+            <section class="business-card followup-card"><div class="card-heading"><h3>Customer follow-ups</h3><button type="button" class="text-button" data-action="customers">Open customer records</button></div><p class="subtle">Due today, overdue, or upcoming in the next 7 days. No automatic emails are sent.</p><div id="followup-list" class="compact-list"></div></section>
+          </div>
+        </section>
 
-      <button id="refreshButton">Refresh Bookings</button>
-      <button id="backupButton" type="button">Download Booking Backup</button>
-      <button class="secondary" id="logoutButton">Sign Out</button>
+        <section id="view-bookings" class="business-view" aria-labelledby="bookings-title" hidden>
+          <div class="view-heading"><div><h2 id="bookings-title" tabindex="-1">Booking requests</h2><p>Search, review and manage appointments. Save changes before switching views or filters.</p></div></div>
+          <div class="filter-grid booking-filters">
+            <label for="booking-search">Search<input id="booking-search" type="search" placeholder="Name, email, phone or reference" autocomplete="off"></label>
+            <label for="booking-filter">Status<select id="booking-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="upcoming">Upcoming (all future)</option><option value="next30">Next 30 days</option><option value="other">Other / unknown</option></select></label>
+            <label for="booking-category">Session type<select id="booking-category"><option value="all">All categories</option></select></label>
+            <label for="booking-sort">Sort by<select id="booking-sort"><option value="latest">Newest requests</option><option value="schedule">Session date</option></select></label>
+          </div>
+          <div class="result-line"><p id="booking-result" role="status"></p><button type="button" id="booking-clear" class="light-button">Clear filters</button></div>
+          <div id="bookings"></div>
+          <div class="pager" id="booking-pager"><button type="button" id="booking-prev" class="light-button">Previous</button><span id="booking-page"></span><button type="button" id="booking-next" class="light-button">Next</button></div>
+        </section>
 
-      <p class="backup-note">Booking backups contain private customer information. Keep downloaded files in secure, private storage. Never upload them to the public website or GitHub repository.</p>
-      <p id="message" role="status"></p>
-      <div id="bookings"></div>
+        <section id="view-customers" class="business-view" aria-labelledby="customers-title" hidden>
+          <div class="view-heading"><div><h2 id="customers-title" tabindex="-1">Customer records</h2><p>Contact groups are based on the booking email, not verified unique people. Notes and follow-up dates are private to the administrator.</p></div><button type="button" id="notes-backup" class="light-button">Download Customer Notes</button></div>
+          <div class="customer-layout">
+            <div class="business-card directory-card">
+              <label for="customer-search">Find a customer<input id="customer-search" type="search" placeholder="Name, email or phone" autocomplete="off"></label>
+              <p id="customer-count" class="subtle" role="status"></p>
+              <div id="customer-directory" class="customer-directory"></div>
+              <div class="pager"><button type="button" id="customer-prev" class="light-button">Previous</button><span id="customer-page"></span><button type="button" id="customer-next" class="light-button">Next</button></div>
+            </div>
+            <section class="business-card customer-detail" id="customer-detail" aria-labelledby="customer-record-title">
+              <h3 id="customer-record-title">Select a customer</h3>
+              <div id="customer-contact"></div>
+              <form id="customer-notes-form" hidden>
+                <h4>Private notes &amp; follow-up</h4>
+                <p class="subtle">Record business-related session preferences or follow-up reminders only. Do not store passwords, card numbers, or unrelated sensitive details.</p>
+                <label for="customer-note">Private notes<textarea id="customer-note" maxlength="2000" rows="4"></textarea></label>
+                <label for="followup-date">Follow-up date<input id="followup-date" type="date"></label>
+                <button type="submit" id="save-customer-note">Save customer record</button>
+                <p id="customer-note-status" role="status"></p>
+              </form>
+              <div id="customer-history"></div>
+            </section>
+          </div>
+        </section>
+        <section id="view-reports" class="business-view" aria-labelledby="reports-title" hidden>
+          <div class="view-heading"><div><h2 id="reports-title" tabindex="-1">Booking reports</h2><p>Request trends by received date (Eastern time), not by completed sessions.</p></div><button id="download-report" type="button" class="light-button">Download Report CSV</button></div>
+          <div class="report-filter"><label for="report-range">Reporting period<select id="report-range"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option><option value="all" selected>All dates</option></select></label><p id="report-period" class="subtle"></p></div>
+          <div id="report-metrics" class="report-metric-grid"></div>
+          <div class="report-layout">
+            <section class="business-card"><h3>Request volume by month</h3><p class="subtle">Up to 12 calendar months of the selected period. Includes test requests if present.</p><div id="trend-bars" class="bar-list"></div></section>
+            <section class="business-card"><h3>Session type mix</h3><p class="subtle">Number of requests for each category.</p><div id="category-bars" class="bar-list"></div></section>
+            <section class="business-card"><h3>Booking status breakdown</h3><p class="subtle">Current status of requests in the selected period.</p><div id="status-bars" class="bar-list"></div></section>
+          </div>
+        </section>
+      </div>
     </section>
 
   </main>
@@ -206,7 +281,7 @@
       loginSection.style.display = isLoggedIn ? 'none' : 'block';
       dashboardSection.style.display = isLoggedIn ? 'block' : 'none';
       if (!isLoggedIn) {
-        bookingsContainer.replaceChildren();
+        resetBusinessState();
         message.textContent = '';
       }
     }
@@ -245,36 +320,268 @@
       return '$' + Number(value || 0).toFixed(2);
     }
 
-    async function loadBookings() {
-      if (!authorizedAdmin) return;
-      const generation = authGeneration;
-      message.textContent = 'Loading bookings...';
-      bookingsContainer.replaceChildren();
-
-      let result;
-      try {
-        result = await supabaseClient
-          .from('Bookings')
-          .select('*')
-          .order('created_at', { ascending: false });
-      } catch (loadError) {
-        if (authorizedAdmin && generation === authGeneration) {
-          message.textContent = 'Could not load bookings. Check your connection and try again.';
-        }
+    const B = window.RFBusiness;
+    const $ = id => document.getElementById(id);
+    const business = {
+      rows:[],contacts:[],notes:new Map(),loaded:false,notesReady:false,loadId:0,
+      view:'overview',bookingPage:0,customerPage:0,exactBooking:null,selectedEmail:null,noteDirty:false,noteSaving:false,noteVersion:null
+    };
+    const PAGE_SIZE=10;
+    function node(tag,text,className){
+      const e=document.createElement(tag);
+      if(text!==undefined)e.textContent=String(text);
+      if(className)e.className=className;
+      return e;
+    }
+    function textAt(id,value){$(id).textContent=String(value);}
+    function emptyAt(container,text){container.replaceChildren(node('p',text,'empty-message'));}
+    function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
+    function resetBusinessState(){
+      business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
+      business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;
+      for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars'])$(id).replaceChildren();
+      for(const id of ['customer-note','followup-date','customer-search','booking-search'])$(id).value='';
+      $('customer-notes-form').hidden=true;$('customer-notes-form').reset();$('save-customer-note').disabled=false;$('customer-note').disabled=false;$('followup-date').disabled=false;
+      textAt('customer-note-status','');textAt('customer-record-title','Select a customer');
+      textAt('customer-count','');textAt('booking-result','');textAt('report-period','');textAt('booking-page','');textAt('customer-page','');textAt('last-refresh','Waiting for booking records…');
+      for(const id of ['total','pending','approved','upcoming','customers','declined'])textAt('metric-'+id,'—');
+      $('booking-filter').value='all';$('booking-category').replaceChildren(new Option('All categories','all'));
+      $('booking-sort').value='latest';$('report-range').value='all';
+      for(const nav of document.querySelectorAll('[data-view]'))nav.setAttribute('aria-pressed',String(nav.dataset.view==='overview'));
+      for(const view of document.querySelectorAll('.business-view'))view.hidden=view.id!=='view-overview';
+      business.view='overview';
+    }
+    async function readExactRows(table,key,guard){
+      const rows=[];const seen=new Set();let expected=null;const size=200;
+      do {
+        if(!guard())throw Error('Session ended');
+        const {data,count,error}=await supabaseClient.from(table).select('*',{count:'exact'}).order(key,{ascending:true}).range(rows.length,rows.length+size-1);
+        if(!guard())throw Error('Session ended');
+        if(error)throw error;
+        if(!Array.isArray(data)||!Number.isSafeInteger(count)||count<0)throw Error('Record count unavailable');
+        if(expected===null)expected=count;
+        if(count!==expected||data.length>expected-rows.length||(!data.length&&rows.length<expected))throw Error('Records changed while loading');
+        for(const r of data){const k=String(r[key]??'');if(!k||seen.has(k))throw Error('Duplicate or missing record key');seen.add(k);rows.push(r);}
+      }while(rows.length<expected);
+      return rows;
+    }
+    function discardNoteIfNeeded(){
+      if(business.noteSaving)return false;
+      if(business.noteDirty&&!window.confirm('Discard unsaved customer notes?'))return false;
+      business.noteDirty=false;return true;
+    }
+    function showView(view,focus=false){
+      if(!authorizedAdmin||!['overview','bookings','customers','reports'].includes(view))return false;
+      if(business.view==='customers'&&view!=='customers'&&!discardNoteIfNeeded())return false;
+      business.view=view;
+      for(const button of document.querySelectorAll('[data-view]'))button.setAttribute('aria-pressed',String(button.dataset.view===view));
+      for(const panel of document.querySelectorAll('.business-view'))panel.hidden=panel.id!=='view-'+view;
+      renderCurrentView();
+      if(focus){const heading=$({bookings:'bookings-title',customers:'customers-title',reports:'reports-title'}[view]||'overview-title');heading.focus?.();}
+      return true;
+    }
+    function clearBookingControls(){
+      business.exactBooking=null;business.bookingPage=0;$('booking-search').value='';$('booking-filter').value='all';$('booking-category').value='all';$('booking-sort').value='latest';
+    }
+    function openBooking(id){
+      if(!showView('bookings'))return;
+      clearBookingControls();business.exactBooking=String(id);$('booking-search').value=String(id);renderBookingView();
+      const detail=$('bookings').querySelector('details');if(detail){detail.open=true;detail.querySelector('summary')?.focus();}
+    }
+    function applyBookingFilter(value){
+      if(!showView('bookings',true))return;
+      clearBookingControls();$('booking-filter').value=value;
+      if(value==='upcoming'||value==='next30')$('booking-sort').value='schedule';
+      renderBookingView();
+    }
+    function openCustomer(email){
+      if(business.selectedEmail!==email&&!discardNoteIfNeeded())return;
+      business.selectedEmail=email;business.customerPage=0;$('customer-search').value='';showView('customers',true);
+    }
+    function addCompact(parent,heading,description,label,handler){
+      const wrap=node('div',undefined,'compact-row'),body=node('div');
+      body.append(node('strong',heading),node('p',description));
+      const button=node('button',label,'light-button');button.type='button';button.addEventListener('click',handler);
+      wrap.append(body,button);parent.append(wrap);
+    }
+    function renderOverview(){
+      if(!business.loaded){
+        for(const id of ['upcoming-list','pending-list','followup-list'])emptyAt($(id),'Waiting for verified records.');
+        for(const id of ['total','pending','approved','upcoming','customers','declined'])textAt('metric-'+id,'—');
         return;
       }
-      if (!authorizedAdmin || generation !== authGeneration) return;
-      const { data, error } = result;
-
-      if (error) {
-        message.textContent = 'Could not load bookings: ' + error.message;
-        return;
+      const today=B.dateKey(),stats=B.totals(business.rows,today);
+      for(const [field,value] of Object.entries({total:stats.total,pending:stats.pending,approved:stats.approved,upcoming:stats.coming.length,customers:stats.contacts,declined:stats.declined}))textAt('metric-'+field,value);
+      const upcoming=$('upcoming-list'),pending=$('pending-list'),followups=$('followup-list');
+      upcoming.replaceChildren();pending.replaceChildren();followups.replaceChildren();
+      for(const r of stats.coming.slice(0,6))addCompact(upcoming,r.name||'Booking request',B.prettyDate(r.date)+' · '+B.prettyTime(r.time)+' · '+B.statusLabel(r.status),'Open',()=>openBooking(r.id));
+      if(!stats.coming.length)emptyAt(upcoming,'No pending or approved session requests in the next 30 days.');
+      const pendingRows=business.rows.filter(r=>B.statusOf(r.status)==='pending').sort(B.newest);
+      for(const r of pendingRows.slice(0,6))addCompact(pending,r.name||'Booking request',(r.category||'Photography session')+' · '+B.prettyDate(r.date),'Review',()=>openBooking(r.id));
+      if(!pendingRows.length)emptyAt(pending,'You have no pending requests.');
+      if(!business.notesReady){emptyAt(followups,'Customer records could not be loaded. Refresh to try again.');return;}
+      const due=business.contacts.filter(c=>{
+        const date=business.notes.get(c.email)?.follow_up_on;return B.validDate(date)&&date<=B.addDays(today,7);
+      }).sort((a,b)=>business.notes.get(a.email).follow_up_on.localeCompare(business.notes.get(b.email).follow_up_on));
+      for(const c of due.slice(0,8)){
+        const date=business.notes.get(c.email).follow_up_on;
+        addCompact(followups,c.name,(date<today?'Overdue · ':date===today?'Due today · ':'Upcoming · ')+B.prettyDate(date),'Open record',()=>openCustomer(c.email));
       }
+      if(!due.length)emptyAt(followups,'No follow-ups due in the next 7 days.');
+      else if(due.length>8)followups.append(node('p',String(due.length)+' contacts have follow-ups due soon.','subtle'));
+    }
+    function updateBookingCategories(){
+      const field=$('booking-category'),old=field.value;
+      const values=[...new Set(business.rows.map(r=>B.reportCategory(r.category)))].sort();
+      field.replaceChildren(new Option('All categories','all'),...values.map(v=>new Option(v,v)));
+      if(values.includes(old))field.value=old;
+    }
+    function renderBookingView(){
+      const container=$('bookings');container.replaceChildren();
+      if(!business.loaded){emptyAt(container,'Booking records are not available yet.');textAt('booking-result','');$('booking-pager').hidden=true;return;}
+      const filters={search:$('booking-search').value,status:$('booking-filter').value,category:$('booking-category').value,sort:$('booking-sort').value};
+      const matches=business.exactBooking?business.rows.filter(r=>String(r.id)===business.exactBooking):B.filterBookings(business.rows,filters);
+      const totalPages=Math.max(1,Math.ceil(matches.length/PAGE_SIZE));business.bookingPage=Math.min(business.bookingPage,totalPages-1);
+      const start=business.bookingPage*PAGE_SIZE;
+      textAt('booking-result',matches.length?('Showing '+(start+1)+'–'+Math.min(start+PAGE_SIZE,matches.length)+' of '+matches.length+' request(s)'):'No requests match your filters.');
+      if(!matches.length)emptyAt(container,'No matching bookings. Change the filters or refresh.');
+      renderBookingCards(matches.slice(start,start+PAGE_SIZE),authGeneration);
+      textAt('booking-page','Page '+(business.bookingPage+1)+' of '+totalPages);
+      $('booking-prev').disabled=business.bookingPage===0;$('booking-next').disabled=business.bookingPage+1>=totalPages;
+      $('booking-pager').hidden=matches.length<=PAGE_SIZE;
+    }
+    function renderDirectory(){
+      const directory=$('customer-directory');directory.replaceChildren();
+      if(!business.loaded){emptyAt(directory,'Customer contacts not available yet.');textAt('customer-count','');return;}
+      const q=B.norm($('customer-search').value);
+      const filtered=business.contacts.filter(g=>!q||[g.email,...g.names,...g.phones].some(v=>B.norm(v).includes(q)));
+      const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));business.customerPage=Math.min(business.customerPage,pages-1);
+      const noEmail=business.rows.filter(r=>!B.validEmail(r.email)).length;
+      textAt('customer-count',filtered.length+' contact group(s)'+(noEmail?' · '+noEmail+' booking(s) without a valid email':''));
+      for(const g of filtered.slice(business.customerPage*PAGE_SIZE,(business.customerPage+1)*PAGE_SIZE)){
+        const button=node('button');button.type='button';button.setAttribute('aria-pressed',String(g.email===business.selectedEmail));
+        button.append(node('strong',g.name),node('span',g.email),node('small',g.rows.length+' request(s)'+(business.notes.get(g.email)?.follow_up_on?' · Follow-up '+B.prettyDate(business.notes.get(g.email).follow_up_on):'')));
+        button.addEventListener('click',()=>{
+          if(g.email===business.selectedEmail)return;
+          if(!discardNoteIfNeeded())return;
+          business.selectedEmail=g.email;renderDirectory();renderCustomerDetail();
+        });directory.append(button);
+      }
+      if(!filtered.length)emptyAt(directory,'No matching customer contacts.');
+      textAt('customer-page','Page '+(business.customerPage+1)+' of '+pages);
+      $('customer-prev').disabled=business.customerPage===0;$('customer-next').disabled=business.customerPage+1>=pages;
+    }
+    function renderCustomerDetail(){
+      if(business.noteDirty||business.noteSaving)return;
+      const group=business.contacts.find(g=>g.email===business.selectedEmail);
+      const details=$('customer-contact'),history=$('customer-history'),form=$('customer-notes-form');details.replaceChildren();history.replaceChildren();form.hidden=true;form.reset();textAt('customer-note-status','');
+      if(!group){business.selectedEmail=null;business.noteVersion=null;textAt('customer-record-title','Select a customer');return;}
+      textAt('customer-record-title',group.name);
+      details.append(node('p',group.email,'customer-contact-row'),node('p',group.phone||'No phone recorded','customer-contact-row'),node('p',group.rows.length+' booking request(s) · '+group.rows.filter(r=>B.statusOf(r.status)==='approved').length+' approved','customer-contact-row'));
+      if(group.names.length>1||group.phones.length>1)details.append(node('p','Multiple names or phone numbers are associated with this email. Confirm identity before making changes.','customer-warning'));
+      if(business.notesReady){
+        const record=business.notes.get(group.email);business.noteVersion=record?.updated_at||null;form.hidden=false;$('customer-note').value=record?.notes||'';$('followup-date').value=record?.follow_up_on||'';$('save-customer-note').disabled=false;
+      }else details.append(node('p','Private notes are temporarily unavailable. Refresh and try again.','customer-warning'));
+      history.append(node('h4','Booking history'));
+      for(const r of group.rows.slice(0,12))addCompact(history,(r.category||'Photography session')+' · #'+r.id,B.prettyDate(r.date)+' · '+B.prettyTime(r.time)+' · '+B.statusLabel(r.status),'Open',()=>openBooking(r.id));
+      if(group.rows.length>12){const button=node('button','View all matching bookings','light-button');button.type='button';button.addEventListener('click',()=>{if(!showView('bookings'))return;clearBookingControls();$('booking-search').value=group.email;renderBookingView();});history.append(button);}
+    }
+    function renderBars(container,items){
+      container.replaceChildren();if(!items.length){emptyAt(container,'No data for this period.');return;}
+      const max=Math.max(1,...items.map(x=>x.count));
+      for(const {label,count} of items){const row=node('div',undefined,'bar-item'),track=node('div',undefined,'bar-track'),fill=node('div',undefined,'bar-fill');track.setAttribute('aria-hidden','true');fill.style.width=(count/max*100)+'%';track.append(fill);row.append(node('span',label,'bar-label'),track,node('span',count,'bar-value'));container.append(row);}
+    }
+    function renderReports(){
+      const metrics=$('report-metrics');metrics.replaceChildren();
+      if(!business.loaded){textAt('report-period','Reports unavailable until bookings load.');for(const id of ['trend-bars','category-bars','status-bars'])emptyAt($(id),'Waiting for records.');$('download-report').disabled=true;return;}
+      $('download-report').disabled=false;
+      const report=B.report(business.rows,$('report-range').value),s=report.stats;
+      textAt('report-period',report.start?B.prettyDate(report.start)+' – '+B.prettyDate(report.today):'All recorded requests');
+      for(const [label,val] of [['Requests',s.total],['Pending',s.pending],['Approved',s.approved],['Distinct email contacts',s.contacts],['Repeat email contacts',s.repeat],['Approval rate (decided requests)',s.approvalRate===null?'—':(s.approvalRate*100).toFixed(1)+'%']]){
+        const card=node('div',undefined,'report-metric');card.append(node('span',label),node('strong',val));metrics.append(card);
+      }
+      renderBars($('trend-bars'),report.months);renderBars($('category-bars'),report.categories);renderBars($('status-bars'),[{label:'Pending',count:s.pending},{label:'Approved',count:s.approved},{label:'Declined',count:s.declined},{label:'Other / unknown',count:s.other}]);
+    }
+    function renderCurrentView(){
+      if(!authorizedAdmin)return;
+      if(business.view==='overview')renderOverview();
+      if(business.view==='bookings')renderBookingView();
+      if(business.view==='customers'){renderDirectory();renderCustomerDetail();$('notes-backup').disabled=!business.notesReady;}
+      if(business.view==='reports')renderReports();
+    }
+    async function loadBookings(){
+      if(!authorizedAdmin)return;
+      const generation=authGeneration,requestId=++business.loadId,guard=()=>ownerCurrent(generation)&&business.loadId===requestId;
+      message.textContent='Loading booking and customer records…';textAt('last-refresh','Refreshing verified records…');
+      business.loaded=false;business.notesReady=false;business.rows=[];business.contacts=[];business.notes=new Map();
+      bookingsContainer.replaceChildren();renderCurrentView();
+      const results=await Promise.allSettled([readExactRows('Bookings','id',guard),readExactRows('customer_contact_records','contact_email',guard)]);
+      if(!guard())return;
+      if(results[0].status!=='fulfilled'){
+        message.textContent='Booking records could not be loaded completely. Refresh and try again.';
+        renderCurrentView();return;
+      }
+      business.rows=results[0].value.sort(B.newest);business.contacts=B.groupContacts(business.rows).contacts;business.loaded=true;
+      if(results[1].status==='fulfilled'){business.notes=new Map(results[1].value.map(r=>[r.contact_email,r]));business.notesReady=true;}
+      updateBookingCategories();
+      textAt('last-refresh','Last refreshed '+new Intl.DateTimeFormat('en-US',{timeZone:B.ZONE,dateStyle:'medium',timeStyle:'short'}).format(new Date())+' Eastern');
+      message.textContent=business.rows.length+' booking request(s) loaded.'+(business.notesReady?'':' Customer notes could not be loaded; refresh to retry.');
+      renderCurrentView();
+    }
+    function downloadLocal(content,filename,type){
+      const url=URL.createObjectURL(new Blob([content],{type}));const link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);
+      try{link.click();}finally{link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);}
+    }
+    function wireBusiness(){
+      for(const button of document.querySelectorAll('[data-view]'))button.addEventListener('click',()=>showView(button.dataset.view,true));
+      for(const button of document.querySelectorAll('[data-metric]'))button.addEventListener('click',()=>button.dataset.metric==='customers'?showView('customers',true):applyBookingFilter(button.dataset.metric));
+      for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>button.dataset.action==='customers'?showView('customers',true):applyBookingFilter(button.dataset.action==='all-bookings'?'all':button.dataset.action));
+      for(const id of ['booking-search','booking-filter','booking-category','booking-sort'])$(id).addEventListener(id==='booking-search'?'input':'change',()=>{business.exactBooking=null;business.bookingPage=0;renderBookingView();});
+      $('booking-clear').addEventListener('click',()=>{clearBookingControls();renderBookingView();});
+      $('booking-prev').addEventListener('click',()=>{business.bookingPage=Math.max(0,business.bookingPage-1);renderBookingView();});
+      $('booking-next').addEventListener('click',()=>{business.bookingPage++;renderBookingView();});
+      $('customer-search').addEventListener('input',()=>{business.customerPage=0;renderDirectory();});
+      $('customer-prev').addEventListener('click',()=>{business.customerPage=Math.max(0,business.customerPage-1);renderDirectory();});
+      $('customer-next').addEventListener('click',()=>{business.customerPage++;renderDirectory();});
+      for(const id of ['customer-note','followup-date'])$(id).addEventListener('input',()=>{business.noteDirty=true;});
+      $('customer-notes-form').addEventListener('submit',async event=>{
+        event.preventDefault();
+        if(!authorizedAdmin||!business.loaded||!business.notesReady||!business.selectedEmail||business.noteSaving)return;
+        const email=business.selectedEmail,generation=authGeneration,version=business.noteVersion;
+        const notes=$('customer-note').value,followup=$('followup-date').value||null;
+        if(notes.length>2000||(followup&&!B.validDate(followup))){textAt('customer-note-status','Enter valid notes and a follow-up date.');return;}
+        const payload={notes,follow_up_on:followup};business.noteSaving=true;$('save-customer-note').disabled=true;
+        const noteInput=$('customer-note'),dateInput=$('followup-date');noteInput.disabled=true;dateInput.disabled=true;
+        textAt('customer-note-status','Saving private customer record…');
+        try{
+          if(!await verifyAdministrator()){await rejectNonAdministrator();return;}
+          if(!ownerCurrent(generation))return;
+          const query=version?supabaseClient.from('customer_contact_records').update(payload).eq('contact_email',email).eq('updated_at',version)
+            :supabaseClient.from('customer_contact_records').insert({contact_email:email,...payload});
+          const {data,error}=await query.select('contact_email,notes,follow_up_on,updated_at').maybeSingle();
+          if(!ownerCurrent(generation))return;
+          if(error||!data||data.contact_email!==email){textAt('customer-note-status','The record was not saved. Another tab may have edited it; copy your notes, then refresh and retry.');return;}
+          business.notes.set(email,data);business.noteVersion=data.updated_at;business.noteDirty=false;renderDirectory();textAt('customer-note-status','Customer record saved securely.');
+        }catch(_){if(ownerCurrent(generation))textAt('customer-note-status','Could not save the customer record. Please retry.');}
+        finally{if(ownerCurrent(generation)){business.noteSaving=false;$('save-customer-note').disabled=false;noteInput.disabled=false;dateInput.disabled=false;}}
+      });
+      $('report-range').addEventListener('change',renderReports);
+      $('download-report').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded)downloadLocal(B.csvReport(B.report(business.rows,$('report-range').value)),'rooted-families-booking-report-'+B.dateKey()+'.csv','text/csv;charset=utf-8');});
+      $('notes-backup').addEventListener('click',async()=>{
+        const button=$('notes-backup');if(!authorizedAdmin||button.disabled)return;
+        const generation=authGeneration;button.disabled=true;
+        try{
+          if(!await verifyAdministrator()){await rejectNonAdministrator();return;}
+          const records=await readExactRows('customer_contact_records','contact_email',()=>ownerCurrent(generation));
+          if(!ownerCurrent(generation))return;
+          downloadLocal(JSON.stringify({format:'rooted-families-customer-contact-records',version:1,exported_at:new Date().toISOString(),record_count:records.length,records},null,2),'rooted-families-customer-notes-'+B.dateKey()+'.json','application/json');
+          message.textContent='Private customer notes backup prepared. Confirm it downloaded and store it securely.';
+        }catch(_){if(ownerCurrent(generation))message.textContent='Could not prepare the customer notes backup. Refresh and try again.';}
+        finally{button.disabled=false;}
+      });
+    }
 
-      message.textContent = data.length
-        ? data.length + ' booking request(s) found.'
-        : 'There are no booking requests yet.';
-
+    function renderBookingCards(data,generation) {
       data.forEach(booking => {
         const card = document.createElement('article');
         card.className = 'booking';
@@ -285,7 +592,7 @@
         const balance = Math.max(0, total - received);
 
         card.innerHTML = `
-          <h3>${safe(booking.name || 'Booking request')}</h3>
+          <h3>Booking details</h3>
 
           <p><strong>Email:</strong> ${safe(booking.email)}</p>
           <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
@@ -376,6 +683,14 @@
           </div>
         `;
 
+        const expanded=node('div',undefined,'booking-expanded');
+        while(card.firstChild)expanded.append(card.firstChild);
+        const detail=node('details'), summary=node('summary');
+        const summaryCopy=node('div',undefined,'booking-summary-copy');
+        summaryCopy.append(node('span',booking.name||'Booking request','booking-summary-name'),node('span','#'+booking.id+' · '+(booking.category||'Photography session')+' · '+B.prettyDate(booking.date)+' · '+B.prettyTime(booking.time),'booking-summary-meta'));
+        const summaryBadge=node('span',B.statusLabel(booking.status),'status-badge status-'+B.statusOf(booking.status));
+        summary.append(summaryCopy,summaryBadge,node('span','Manage booking','booking-summary-action'));
+        detail.append(summary,expanded);card.append(detail);
         card.querySelectorAll('.field').forEach((field, index) => {
           const control = field.querySelector('input, select, textarea');
           const label = field.querySelector('label');
@@ -476,6 +791,7 @@
 
         const saveStatusButton = card.querySelector('.saveStatusButton');
         saveStatusButton.addEventListener('click', async () => {
+          if(!ownerCurrent(generation)||saveStatusButton.disabled)return;
           saveStatusButton.disabled = true;
           try {
           const newStatus = statusSelect.value;
@@ -489,6 +805,7 @@
             .select('id')
             .maybeSingle();
 
+          if (!ownerCurrent(generation)) return;
           if (error || !updatedBooking) {
             message.textContent = error
               ? 'Could not update status: ' + error.message
@@ -507,6 +824,7 @@
                 }
               });
 
+            if (!ownerCurrent(generation)) return;
             if (emailError || !emailData?.success) {
               let emailErrorDetails = '';
 
@@ -524,20 +842,20 @@
                 (emailErrorDetails ? ' Server details: ' + emailErrorDetails : '');
 
               await loadBookings();
-              message.textContent = visibleError;
+              if(ownerCurrent(generation)) message.textContent = visibleError;
               return;
             }
 
             await loadBookings();
-            message.textContent = 'SUCCESS: Booking status updated and the customer notification email was accepted by the email service.';
+            if(ownerCurrent(generation)) message.textContent = 'SUCCESS: Booking status updated and the customer notification email was accepted by the email service.';
             return;
           } else {
             await loadBookings();
-            message.textContent = 'Booking status updated. No notification was needed.';
+            if(ownerCurrent(generation)) message.textContent = 'Booking status updated. No notification was needed.';
             return;
           }
           } catch (statusError) {
-            message.textContent = 'Could not complete the status update: ' + (statusError?.message || 'Unexpected error.');
+            if(ownerCurrent(generation)) message.textContent = 'Could not complete the status update: ' + (statusError?.message || 'Unexpected error.');
           } finally {
             saveStatusButton.disabled = false;
           }
@@ -545,6 +863,7 @@
 
         const savePaymentButton = card.querySelector('.savePaymentButton');
         savePaymentButton.addEventListener('click', async () => {
+          if(!ownerCurrent(generation)||savePaymentButton.disabled)return;
           savePaymentButton.disabled = true;
           try {
           const totalAmount = Number(totalInput.value);
@@ -592,21 +911,24 @@
             .select('id')
             .maybeSingle();
 
+          if (!ownerCurrent(generation)) return;
           if (error || !savedBooking) {
             message.textContent = 'Could not save payment information: ' +
               (error?.message || 'No booking row was updated. Refresh the dashboard and try again.');
             return;
           }
 
+          Object.assign(booking,paymentData);
           message.textContent = 'Payment information saved successfully. Your entries will stay on this booking.';
           } catch (paymentError) {
-            message.textContent = 'Could not save payment information: ' + (paymentError?.message || 'Unexpected error.');
+            if(ownerCurrent(generation)) message.textContent = 'Could not save payment information: ' + (paymentError?.message || 'Unexpected error.');
           } finally {
             savePaymentButton.disabled = false;
           }
         });
 
         async function sendPaymentEmail(action) {
+          if(!ownerCurrent(generation))return;
           const deadlineValue = card.querySelector('.deadlineInput').value;
           const deadline = deadlineValue
             ? new Date(deadlineValue + 'T00:00:00').toLocaleDateString('en-US', {
@@ -662,12 +984,14 @@
             .eq('id', booking.id)
             .select('id')
             .maybeSingle();
+          if (!ownerCurrent(generation)) return;
           if (saveError || !savedBooking) {
             message.textContent = 'Payment details could not be saved; no email was sent. ' +
               (saveError?.message || 'No booking row was updated.');
             return;
           }
 
+          Object.assign(booking,paymentUpdate);
           message.textContent = action === 'request_deposit'
             ? 'Sending deposit request email...'
             : 'Sending deposit confirmation email...';
@@ -681,6 +1005,7 @@
               }
             });
 
+          if (!ownerCurrent(generation)) return;
           if (emailError || !emailData?.success) {
             let details = '';
             if (emailError?.context && typeof emailError.context.clone === 'function') {
@@ -701,22 +1026,24 @@
         const confirmDepositButton = card.querySelector('.confirmDepositButton');
 
         requestDepositButton.addEventListener('click', async () => {
+          if(!ownerCurrent(generation)||requestDepositButton.disabled)return;
           requestDepositButton.disabled = true;
           try {
             await sendPaymentEmail('request_deposit');
           } catch (error) {
-            message.textContent = 'Could not complete the deposit request: ' + (error?.message || 'Unexpected error.');
+            if(ownerCurrent(generation)) message.textContent = 'Could not complete the deposit request: ' + (error?.message || 'Unexpected error.');
           } finally {
             requestDepositButton.disabled = false;
           }
         });
 
         confirmDepositButton.addEventListener('click', async () => {
+          if(!ownerCurrent(generation)||confirmDepositButton.disabled)return;
           confirmDepositButton.disabled = true;
           try {
             await sendPaymentEmail('confirm_deposit');
           } catch (error) {
-            message.textContent = 'Could not complete the deposit confirmation: ' + (error?.message || 'Unexpected error.');
+            if(ownerCurrent(generation)) message.textContent = 'Could not complete the deposit confirmation: ' + (error?.message || 'Unexpected error.');
           } finally {
             confirmDepositButton.disabled = false;
           }
@@ -731,7 +1058,7 @@
       const form = event.currentTarget;
       const submitButton = form.querySelector('button[type="submit"]');
       if (submitButton?.disabled) return;
-      if (!supabaseClient) {
+      if (!supabaseClient || !B) {
         loginMessage.textContent = 'The sign-in service is temporarily unavailable. Reload the page and try again.';
         return;
       }
@@ -781,6 +1108,7 @@
 
     const refreshButton = document.getElementById('refreshButton');
     refreshButton.addEventListener('click', async () => {
+      if(!authorizedAdmin||!discardNoteIfNeeded())return;
       refreshButton.disabled = true;
       try {
         if (!await verifyAdministrator()) {
@@ -868,6 +1196,7 @@
     });
 
     document.getElementById('logoutButton').addEventListener('click', async event => {
+      if(!discardNoteIfNeeded())return;
       const button = event.currentTarget;
       button.disabled = true;
       try {
@@ -910,7 +1239,8 @@
       }
     }
 
-    if (supabaseClient) {
+    if (B) wireBusiness();
+    if (supabaseClient && B) {
       // A sign-out in another same-origin tab must clear the on-screen booking data.
       supabaseClient.auth.onAuthStateChange(event => {
         if (event === 'SIGNED_OUT') {
@@ -927,4 +1257,5 @@
   </script>
 </body>
 </html>
+
 
