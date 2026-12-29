@@ -28,3 +28,5 @@
 .portal-body [hidden]{display:none!important}
 .portal-body a:focus-visible,.portal-body button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 @media(max-width:420px){.portal-brand img{width:46px;height:46px}.portal-brand{font-size:15px}.portal-home{font-size:12px}.portal-toolbar .button{margin:0 8px 0 0}.portal-panel .button{width:100%;margin-right:0}.portal-toolbar .button{width:auto}}
+
+.portal-feedback{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #d4b36c55}.portal-feedback h4,.portal-feedback p{margin:0}.portal-feedback label{display:grid;gap:6px;font-weight:500}.portal-feedback select,.portal-feedback textarea{box-sizing:border-box;width:100%;min-height:44px;background:#09271c;color:#f3ead6;border:1px solid #d4b36c77;border-radius:7px;padding:10px;font:inherit;font-size:16px}.portal-feedback button{justify-self:start;margin:0}.portal-feedback select:focus-visible,.portal-feedback textarea:focus-visible{outline:2px solid #d4b36c;outline-offset:2px}

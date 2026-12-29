@@ -31,7 +31,36 @@ function renderBooking(booking) {
   const status = String(booking.status || '').toLowerCase();
   badge.textContent = ({pending:'Pending review',approved:'Approved',declined:'Not approved'})[status] || 'Contact us for status';
   const ref = document.createElement('p'); ref.textContent = 'Booking reference: ' + String(booking.id);
-  el.append(title,date,badge,ref); list.append(el);
+  if(booking.completed===true)badge.textContent='Completed';
+  el.append(title,date,badge,ref);
+  if(booking.feedback_received===true){const thanks=document.createElement('p');thanks.className='portal-small';thanks.textContent='Thank you for your private feedback.';el.append(thanks);}
+  else if(booking.feedback_eligible===true)renderFeedback(el,booking.id);
+  list.append(el);
+}
+function renderFeedback(card,bookingId){
+  const form=document.createElement('form');form.className='portal-feedback';
+  const heading=document.createElement('h4');heading.textContent='How was your session?';
+  const note=document.createElement('p');note.className='portal-small';note.textContent='Your feedback is private and helps Rooted Families improve. It is not a public review. Please do not include sensitive personal details.';
+  const ratingLabel=document.createElement('label');ratingLabel.textContent='Overall experience';
+  const rating=document.createElement('select');rating.required=true;rating.setAttribute('aria-label','Overall experience');
+  for(const [value,label] of [['','Choose a rating'],['5','5 — Excellent'],['4','4 — Very good'],['3','3 — Good'],['2','2 — Fair'],['1','1 — Poor']]){const option=new Option(label,value);rating.add(option);}ratingLabel.append(rating);
+  const commentLabel=document.createElement('label');commentLabel.textContent='Comments (optional)';
+  const comment=document.createElement('textarea');comment.maxLength=1000;comment.rows=3;comment.setAttribute('aria-label','Comments (optional)');commentLabel.append(comment);
+  const button=document.createElement('button');button.type='submit';button.className='button button-primary';button.textContent='Send private feedback';
+  const result=document.createElement('p');result.setAttribute('role','status');result.setAttribute('aria-live','polite');
+  form.append(heading,note,ratingLabel,commentLabel,button,result);card.append(form);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(!accessToken||button.disabled||!form.reportValidity())return;const selected=Number(rating.value);if(!Number.isInteger(selected)||selected<1||selected>5)return;
+    const current=generation;button.disabled=true;result.textContent='Sending your private feedback…';
+    try{
+      const response=await fetch(URL_BASE+'/functions/v1/Customer_Bookings',{method:'POST',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({action:'feedback',booking_id:String(bookingId),rating:selected,comment:comment.value.trim()}),cache:'no-store'});
+      if(current!==generation)return;if(response.status===401||response.status===403){clearSession();setStatus('Your sign-in has expired. Request a new access link.');return;}
+      const data=await response.json();if(current!==generation)return;
+      if(!response.ok||!data.success){result.textContent=data.error||'Feedback is temporarily unavailable. Please try again.';return;}
+      const thanks=document.createElement('p');thanks.className='portal-small';thanks.textContent='Thank you for your private feedback.';form.replaceWith(thanks);setStatus('Feedback received. Thank you!');
+    }catch(_){if(current===generation)result.textContent='Feedback is temporarily unavailable. Please try again.';}
+    finally{if(current===generation)button.disabled=false;}
+  });
 }
 async function fetchHistory(offset=0) {
   if (!accessToken || busy) return;
