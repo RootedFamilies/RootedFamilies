@@ -103,6 +103,9 @@ if (bookingHours && bookingEstimate) {
 }
 
 const bookingForm = document.getElementById('bookingForm');
+const sourceField = document.getElementById('referralSource');
+const suggestedSource = window.RFGrowth?.source(new URLSearchParams(window.location.search).get('source'));
+if(sourceField&&suggestedSource)sourceField.value=suggestedSource;
 const bookingSuccessDialog = document.getElementById('bookingSuccessDialog');
 const bookingSuccessClose = document.getElementById('bookingSuccessClose');
 let bookingInFlight = false;
@@ -156,7 +159,8 @@ if (bookingForm) {
       date,
       time,
       message,
-      status: 'pending'
+      status: 'pending',
+      referral_source: window.RFGrowth?.source(value('referralSource')) || null
     };
 
     const submitButton = bookingForm.querySelector(

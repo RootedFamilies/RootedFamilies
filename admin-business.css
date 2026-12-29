@@ -114,3 +114,5 @@ body{background:linear-gradient(150deg,#f6f2e8,#e4eadd);padding:24px;color:var(-
 #finance-scope{margin:0 0 14px}.report-metric strong{overflow-wrap:anywhere}
 @media(max-width:600px){.finance-filter,.finance-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-shortcut button{width:100%}.finance-entry{padding:11px}.finance-filter label{min-width:0}}
 @media(max-width:370px){.finance-filter{grid-template-columns:1fr}}
+
+.growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.growth-draft label{display:block;color:#3d5244;font-size:13px;font-weight:700;margin:12px 0 6px}.growth-draft input,.growth-draft textarea{margin-top:6px}.growth-draft textarea{resize:vertical}.growth-draft button{margin:7px 0 5px}.growth-draft .finance-filter{margin-bottom:5px}@media(max-width:700px){.growth-grid{grid-template-columns:1fr}}

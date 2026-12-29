@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Rooted Families Photo Studios",
+  "short_name": "Rooted Families",
+  "description": "Photography services and booking requests.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#082d20",
+  "theme_color": "#082d20",
+  "icons": [
+    {
+      "src": "/3680cdf3-bbd5-46cf-9a61-d9c572753792.png",
+      "sizes": "1312x1199",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
