@@ -99,3 +99,18 @@ body{background:linear-gradient(150deg,#f6f2e8,#e4eadd);padding:24px;color:var(-
 @media(max-width:370px){.filter-grid{grid-template-columns:1fr}.business-nav button{padding:10px 9px}.business-toolbar button{flex-basis:100%}}
 
 .status-other{background:#e6e9e3;color:#506050}
+
+.finance-shortcut{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:16px 18px;margin:0 0 16px;background:#f0f5e9;border:1px solid #cbd9c5;border-radius:12px;color:#214a31}
+.finance-shortcut p{margin-top:5px}.finance-shortcut button{margin:0}
+.finance-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;margin:16px 0 10px}
+.finance-filter label{font-size:13px;font-weight:700;color:#3d5244}.finance-filter input,.finance-filter select{margin:6px 0 0;min-height:44px}
+.finance-list{display:grid;gap:10px;margin-top:12px}.finance-entry{padding:14px;border:1px solid #dce0d6;border-radius:9px;background:#fbfcf8;min-width:0}
+.finance-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.finance-entry-head strong{display:block;margin:0 0 4px;color:#23452f}
+.finance-pill{font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;background:#e7eae5;color:#4b5b4c;max-width:100%;overflow-wrap:anywhere}
+.finance-review{color:#79510d;background:#ffedc9}.finance-awaiting{color:#705d2a;background:#f7efd9}.finance-verified{color:#245c39;background:#e0efdf}
+.finance-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.finance-facts dt{color:#657062;font-size:12px;margin-bottom:3px}.finance-facts dd{font-weight:600;font-size:14px;margin:0;color:#243f2d;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.finance-entry button{margin:0;padding:8px 12px;font-size:13px}.finance-footnote{margin-top:12px}
+#finance-scope{margin:0 0 14px}.report-metric strong{overflow-wrap:anywhere}
+@media(max-width:600px){.finance-filter,.finance-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-shortcut button{width:100%}.finance-entry{padding:11px}.finance-filter label{min-width:0}}
+@media(max-width:370px){.finance-filter{grid-template-columns:1fr}}

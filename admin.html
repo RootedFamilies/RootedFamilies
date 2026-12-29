@@ -151,8 +151,9 @@
     #customer-notes-form h4{margin-top:0}
     #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
-  <link rel="stylesheet" href="./admin-business.css?v=166">
+  <link rel="stylesheet" href="./admin-business.css?v=168">
   <script src="./business-tools.js?v=166"></script>
+  <script src="./finance-tools.js?v=168"></script>
 </head>
 
 <body>
@@ -190,6 +191,7 @@
         <button type="button" data-view="bookings" aria-pressed="false">Bookings</button>
         <button type="button" data-view="customers" aria-pressed="false">Customers</button>
         <button type="button" data-view="reports" aria-pressed="false">Reports</button>
+        <button type="button" data-view="deposits" aria-pressed="false">Deposits</button>
       </nav>
       <div class="business-content">
         <p class="backup-note">Downloaded booking and customer record backups contain private information. Keep them in secure storage, never on a public website or GitHub.</p>
@@ -204,6 +206,7 @@
             <button type="button" data-metric="customers"><span>Customer contacts</span><strong id="metric-customers">—</strong><small>Distinct valid emails</small></button>
             <button type="button" data-metric="declined"><span>Declined</span><strong id="metric-declined">—</strong><small>All booking requests</small></button>
           </div>
+          <div class="finance-shortcut"><div><strong>Deposit tracker</strong><p class="subtle">Review existing deposit records and deadlines. No live payment processing.</p></div><button type="button" id="open-deposit-tracker" class="light-button">Open deposit tracker</button></div>
           <div class="overview-grid">
             <section class="business-card"><div class="card-heading"><h3>Upcoming session requests</h3><button type="button" class="text-button" data-action="next30">View all</button></div><p class="subtle">Next 30 days · includes pending requests.</p><div id="upcoming-list" class="compact-list"></div></section>
             <section class="business-card"><div class="card-heading"><h3>Pending review</h3><button type="button" class="text-button" data-action="pending">View all</button></div><p class="subtle">Requests waiting for you to review.</p><div id="pending-list" class="compact-list"></div></section>
@@ -258,6 +261,20 @@
             <section class="business-card"><h3>Session type mix</h3><p class="subtle">Number of requests for each category.</p><div id="category-bars" class="bar-list"></div></section>
             <section class="business-card"><h3>Booking status breakdown</h3><p class="subtle">Current status of requests in the selected period.</p><div id="status-bars" class="bar-list"></div></section>
           </div>
+        </section>
+        <section id="view-deposits" class="business-view" aria-labelledby="deposits-title" hidden>
+          <div class="view-heading"><div><h2 id="deposits-title" tabindex="-1">Deposit tracker</h2><p>Review manually recorded booking prices, deposit deadlines and verification. No payments are taken or verified automatically.</p></div><button id="download-finance-summary" type="button" class="light-button" disabled>Download Financial Summary CSV</button></div>
+          <p class="customer-warning" id="finance-scope">Amounts summarize valid approved booking records only. These are not bank balances, revenue, or live payment transactions.</p>
+          <div id="finance-metrics" class="report-metric-grid" aria-live="polite"></div>
+          <section class="business-card">
+            <h3>Deposit review queue</h3>
+            <p class="subtle">All booking statuses. Open the existing booking to make any authorized manual changes. No reminders are sent by this tracker.</p>
+            <div class="finance-filter"><label for="finance-filter">Review status<select id="finance-filter"><option value="all">All records</option><option value="review">Needs review</option><option value="awaiting">Awaiting deposit review</option><option value="verified">Full deposit marked verified</option><option value="none">No deposit required</option><option value="inactive">Declined or unknown</option></select></label><label for="finance-search">Find booking<input id="finance-search" type="search" placeholder="Name, session type, reference" autocomplete="off"></label></div>
+            <p id="finance-result" class="subtle" role="status"></p>
+            <div id="finance-list" class="finance-list"></div>
+            <div class="pager"><button type="button" id="finance-prev" class="light-button">Previous</button><span id="finance-page"></span><button type="button" id="finance-next" class="light-button">Next</button></div>
+          </section>
+          <p class="subtle finance-footnote">A manually marked deposit is not independent confirmation of a transfer. Unverified amounts are not deducted from estimated balances. Other payments, expenses and fees are not represented. Keep downloaded summaries private.</p>
         </section>
       </div>
     </section>
@@ -330,7 +347,7 @@
     const $ = id => document.getElementById(id);
     const business = {
       rows:[],contacts:[],notes:new Map(),loaded:false,notesReady:false,loadId:0,
-      view:'overview',bookingPage:0,customerPage:0,exactBooking:null,selectedEmail:null,noteDirty:false,noteSaving:false,noteVersion:null,noteReady:false,noteRequest:0
+      view:'overview',bookingPage:0,customerPage:0,financePage:0,exactBooking:null,selectedEmail:null,noteDirty:false,noteSaving:false,noteVersion:null,noteReady:false,noteRequest:0
     };
     const PAGE_SIZE=10;
     function node(tag,text,className){
@@ -344,15 +361,15 @@
     function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
     function resetBusinessState(){
       business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
-      business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
-      for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars'])$(id).replaceChildren();
-      for(const id of ['customer-note','followup-date','customer-search','booking-search'])$(id).value='';
+      business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.financePage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
+      for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars','finance-metrics','finance-list'])$(id).replaceChildren();
+      for(const id of ['customer-note','followup-date','customer-search','booking-search','finance-search'])$(id).value='';
       $('customer-notes-form').hidden=true;$('customer-notes-form').reset();$('save-customer-note').disabled=false;$('customer-note').disabled=false;$('followup-date').disabled=false;
       textAt('customer-note-status','');textAt('customer-record-title','Select a customer to open private notes');
       textAt('customer-count','');textAt('booking-result','');textAt('report-period','');textAt('booking-page','');textAt('customer-page','');textAt('last-refresh','Waiting for booking records…');
       for(const id of ['total','pending','approved','upcoming','customers','declined'])textAt('metric-'+id,'—');
       $('booking-filter').value='all';$('booking-category').replaceChildren(new Option('All categories','all'));
-      $('booking-sort').value='latest';$('report-range').value='all';
+      $('booking-sort').value='latest';$('report-range').value='all';$('finance-filter').value='all';textAt('finance-result','');textAt('finance-page','');textAt('finance-scope','Amounts summarize valid approved booking records only. These are not live payment transactions.');$('download-finance-summary').disabled=true;
       for(const nav of document.querySelectorAll('[data-view]'))nav.setAttribute('aria-pressed',String(nav.dataset.view==='overview'));
       for(const view of document.querySelectorAll('.business-view'))view.hidden=view.id!=='view-overview';
       business.view='overview';
@@ -377,13 +394,13 @@
       business.noteDirty=false;return true;
     }
     function showView(view,focus=false){
-      if(!authorizedAdmin||!['overview','bookings','customers','reports'].includes(view))return false;
+      if(!authorizedAdmin||!['overview','bookings','customers','reports','deposits'].includes(view))return false;
       if(business.view==='customers'&&view!=='customers'&&!discardNoteIfNeeded())return false;
       business.view=view;
       for(const button of document.querySelectorAll('[data-view]'))button.setAttribute('aria-pressed',String(button.dataset.view===view));
       for(const panel of document.querySelectorAll('.business-view'))panel.hidden=panel.id!=='view-'+view;
       renderCurrentView();
-      if(focus){const heading=$({bookings:'bookings-title',customers:'customers-title',reports:'reports-title'}[view]||'overview-title');heading.focus?.();}
+      if(focus){const heading=$({bookings:'bookings-title',customers:'customers-title',reports:'reports-title',deposits:'deposits-title'}[view]||'overview-title');heading.focus?.();}
       return true;
     }
     function clearBookingControls(){
@@ -542,12 +559,62 @@
       }
       renderBars($('trend-bars'),report.months);renderBars($('category-bars'),report.categories);renderBars($('status-bars'),[{label:'Pending',count:s.pending},{label:'Approved',count:s.approved},{label:'Declined',count:s.declined},{label:'Other / unknown',count:s.other}]);
     }
+
+    function renderDeposits(){
+      const F=window.RFFinance,metrics=$('finance-metrics'),list=$('finance-list');
+      metrics.replaceChildren();list.replaceChildren();
+      $('download-finance-summary').disabled=true;
+      if(!business.loaded||!F){
+        textAt('finance-result','Deposit records are unavailable until all bookings load.');
+        textAt('finance-page','');$('finance-prev').disabled=true;$('finance-next').disabled=true;
+        emptyAt(list,'Refresh bookings and try again.');return;
+      }
+      const s=F.snapshot(business.rows);$('download-finance-summary').disabled=false;
+      textAt('finance-scope','Amounts cover '+s.approvedPriced+' of '+s.approved+' approved booking records with valid settings. '+s.approvedExcluded+' approved record(s) excluded for missing or inconsistent information. These are manual estimates, not transaction history or revenue.');
+      const amount=n=>s.approvedPriced?F.usd(n):'—';
+      for(const [label,value] of [
+        ['Approved recorded prices',amount(s.quoted)],
+        ['Approved manually verified deposits',amount(s.verified)],
+        ['Approved balance after verified deposits',amount(s.balance)],
+        ['Recorded unverified deposits (approved)',amount(s.unverified)],
+        ['Active bookings needing review',s.counts.review],
+        ['Active bookings awaiting deposit review',s.counts.awaiting]
+      ]){
+        const tile=node('div',undefined,'report-metric');tile.append(node('span',label),node('strong',value));metrics.append(tile);
+      }
+      const filtered=F.filter(s,$('finance-filter').value,$('finance-search').value);
+      const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+      business.financePage=Math.min(Math.max(0,business.financePage),pages-1);
+      const start=business.financePage*PAGE_SIZE;
+      textAt('finance-result',filtered.length+' matching booking record(s)');
+      textAt('finance-page','Page '+(business.financePage+1)+' of '+pages);
+      $('finance-prev').disabled=business.financePage===0;$('finance-next').disabled=business.financePage>=pages-1;
+      for(const i of filtered.slice(start,start+PAGE_SIZE)){
+        const r=i.row,entry=node('article',undefined,'finance-entry');
+        const head=node('div',undefined,'finance-entry-head'),details=node('div'),badge=node('span',i.label,'finance-pill finance-'+i.key);
+        details.append(node('strong',r.name||'Booking request'),node('p','#'+r.id+' · '+(r.category||'Photography session')+' · '+B.statusLabel(r.status)+' · '+B.prettyDate(r.date),'subtle'));
+        head.append(details,badge);entry.append(head);
+        const facts=node('dl',undefined,'finance-facts');
+        for(const [label,value] of [
+          ['Booking price',i.total>0?F.usd(i.total):'Not set'],
+          ['Required deposit',r.deposit_required===false?'Not required':F.usd(i.deposit)],
+          ['Recorded deposit',i.received===null?'Not recorded':F.usd(i.received)],
+          ['Manually verified',i.verified===null?'Review needed':F.usd(i.verified)],
+          ['Balance after verification',i.key==='inactive'?'Not applicable':F.usd(i.balance)],
+          ['Deposit deadline',B.prettyDate(i.deadline)]
+        ]){const item=node('div');item.append(node('dt',label),node('dd',value));facts.append(item);}
+        entry.append(facts);
+        const open=node('button','Open booking','light-button');open.type='button';open.addEventListener('click',()=>openBooking(r.id));entry.append(open);list.append(entry);
+      }
+      if(!filtered.length)emptyAt(list,'No booking records match this review filter.');
+    }
     function renderCurrentView(){
       if(!authorizedAdmin)return;
       if(business.view==='overview')renderOverview();
       if(business.view==='bookings')renderBookingView();
       if(business.view==='customers'){renderDirectory();renderCustomerDetail();$('notes-backup').disabled=!business.notesReady;}
       if(business.view==='reports')renderReports();
+      if(business.view==='deposits')renderDeposits();
     }
     async function loadBookings(){
       if(!authorizedAdmin)return;
@@ -607,6 +674,11 @@
         finally{if(ownerCurrent(generation)){business.noteSaving=false;$('save-customer-note').disabled=false;noteInput.disabled=false;dateInput.disabled=false;}}
       });
       $('report-range').addEventListener('change',renderReports);
+      $('open-deposit-tracker').addEventListener('click',()=>showView('deposits',true));
+      for(const id of ['finance-filter','finance-search'])$(id).addEventListener(id==='finance-search'?'input':'change',()=>{business.financePage=0;renderDeposits();});
+      $('finance-prev').addEventListener('click',()=>{business.financePage=Math.max(0,business.financePage-1);renderDeposits();});
+      $('finance-next').addEventListener('click',()=>{business.financePage++;renderDeposits();});
+      $('download-finance-summary').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded&&window.RFFinance)downloadLocal(window.RFFinance.summaryCsv(window.RFFinance.snapshot(business.rows)),'rooted-families-deposit-summary-'+B.dateKey()+'.csv','text/csv;charset=utf-8');});
       $('download-report').addEventListener('click',()=>{if(authorizedAdmin&&business.loaded)downloadLocal(B.csvReport(B.report(business.rows,$('report-range').value)),'rooted-families-booking-report-'+B.dateKey()+'.csv','text/csv;charset=utf-8');});
       $('notes-backup').addEventListener('click',async()=>{
         const button=$('notes-backup');if(!authorizedAdmin||button.disabled)return;
