@@ -151,12 +151,13 @@
     #customer-notes-form h4{margin-top:0}
     #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
-  <link rel="stylesheet" href="./admin-business.css?v=175">
+  <link rel="stylesheet" href="./admin-business.css?v=176">
   <script src="./business-tools.js?v=166"></script>
   <script src="./finance-tools.js?v=168"></script>
   <script src="./growth-tools.js?v=171"></script>
   <script src="./holiday-campaigns.js?v=175"></script>
   <script src="./holiday-planner-ui.js?v=175"></script>
+  <script src="./subscriber-directory.js?v=176"></script>
 </head>
 
 <body>
@@ -289,6 +290,12 @@
             <section class="business-card"><h3>Where requests come from</h3><p class="subtle">Optional self-reported source, not verified attribution. Older records may have no source.</p><div id="growth-sources" class="compact-list"></div></section>
             <section class="business-card"><h3>Repeat customer contacts</h3><p class="subtle">Groups use normalized booking email. Completion is separately recorded by you. No automatic rewards or marketing enrollment.</p><div id="growth-repeat" class="compact-list"></div></section>
           </div>
+          <section class="business-card subscriber-directory" aria-labelledby="subscriber-title">
+          <h3 id="subscriber-title">Holiday promotion subscribers</h3><p class="subtle">Independent of bookings. Only confirmed email addresses are eligible for future approved holiday campaigns. Unsubscribed records are excluded from promotions.</p>
+          <div class="subscriber-summary"><div>Verified <strong id="subscriber-verified">—</strong></div><div>Pending <strong id="subscriber-pending">—</strong></div><div>Unsubscribed <strong id="subscriber-unsubscribed">—</strong></div></div>
+          <p id="subscriber-feedback" role="status" aria-live="polite"></p><div id="subscriber-list" class="compact-list"></div>
+          <div class="subscriber-actions"><button type="button" id="subscriber-refresh">Refresh subscribers</button><button type="button" id="subscriber-prev" disabled>Previous</button><button type="button" id="subscriber-next" disabled>Next</button></div>
+          </section>
           <section class="business-card holiday-planner" aria-labelledby="holiday-title"><div class="holiday-header"><div><h3 id="holiday-title">Holiday promotion planner</h3><p class="subtle">Plan inclusive seasonal photography campaigns. Federal dates are actual holidays, not federal office-closure dates. Heritage and remembrance occasions default to recognition rather than sales. Verify local and lunar dates before planning.</p></div><span class="holiday-locked">Live sending locked</span></div>
           <p class="holiday-notice">Preparation only. A planned date does not send an email. Future sending requires verified marketing consent, working unsubscribe and suppression, a valid business postal address, tested quota safeguards and your approval. Recipients will never be selected based on inferred race, ethnicity or religion.</p>
           <div class="holiday-grid">
@@ -381,7 +388,7 @@
       return '$' + Number(value || 0).toFixed(2);
     }
 
-    let holidayPlanner=null;
+    let holidayPlanner=null, subscriberDirectory=null;
     const B = window.RFBusiness;
     const $ = id => document.getElementById(id);
     const business = {
@@ -399,7 +406,7 @@
     function emptyAt(container,text){container.replaceChildren(node('p',text,'empty-message'));}
     function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
     function resetBusinessState(){
-      holidayPlanner?.reset();
+      holidayPlanner?.reset();subscriberDirectory?.reset();
       business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
       business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.financePage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
       for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars','finance-metrics','finance-list','growth-metrics','growth-sources','growth-repeat'])$(id).replaceChildren();
@@ -668,7 +675,7 @@
       catch(_){if(ownerCurrent(generation)){field.focus();field.select();textAt('growth-feedback','Select and copy the text manually.');}}
     }
     function renderGrowth(){
-      holidayPlanner?.activate();
+      holidayPlanner?.activate();subscriberDirectory?.activate();
       const G=window.RFGrowth,metrics=$('growth-metrics'),sources=$('growth-sources'),repeat=$('growth-repeat');
       metrics.replaceChildren();sources.replaceChildren();repeat.replaceChildren();$('growth-download').disabled=true;$('growth-calendar').disabled=true;
       if(!G){emptyAt(sources,'Growth tools could not load. Refresh and try again.');return;}
@@ -718,6 +725,7 @@
       try{link.click();}finally{link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);}
     }
     function wireBusiness(){
+      if(window.RFSubscriberDirectory&&supabaseClient)subscriberDirectory=window.RFSubscriberDirectory.mount(supabaseClient,()=>authorizedAdmin);
       if(window.RFHolidayPlanner&&supabaseClient)holidayPlanner=window.RFHolidayPlanner.mount(supabaseClient,()=>authorizedAdmin,()=>B.dateKey());
       $('open-growth').addEventListener('click',()=>showView('growth',true));
       $('growth-generate').addEventListener('click',generateGrowthDraft);

@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css?v=20261229-174">
+  <link rel="stylesheet" href="./style.css?v=20261229-176">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -178,10 +178,29 @@
       <aside class="support-card"><h3>Already booked?</h3><p>View your linked booking history, request access, or contact us for help with your session.</p><a class="button button-primary" href="./customer.html">My Bookings</a><a class="button button-outline" href="mailto:rootedfamilies@icloud.com?subject=Booking%20support">Email support</a><a href="tel:+18628004313" class="support-phone">862-800-4313</a></aside>
     </div>
   </section>
+  <section class="section subscribe-section" id="subscribe" aria-labelledby="subscribe-title">
+    <div class="subscribe-card">
+      <div class="subscribe-intro"><h2 id="subscribe-title">Stay connected with Rooted Families</h2><p>Subscribe anytime for photography promotions around holidays and seasonal celebrations. No booking or payment is required.</p><p class="subscribe-note">Choose the updates you want. We only send marketing after you confirm your email, and you can unsubscribe at any time.</p></div>
+      <form id="subscribe-form" class="subscribe-form">
+        <label for="subscribe-name">First name (optional)<input id="subscribe-name" name="subscribe-name" type="text" autocomplete="given-name" maxlength="80"></label>
+        <label for="subscribe-email">Email address<input id="subscribe-email" name="subscribe-email" type="email" autocomplete="email" maxlength="254" required></label>
+        <fieldset><legend>What would you like to hear about?</legend>
+          <label class="subscribe-check"><input type="checkbox" name="subscribe-preference" value="seasonal"> Seasonal and family photography</label>
+          <label class="subscribe-check"><input type="checkbox" name="subscribe-preference" value="national"> U.S. holidays and community celebrations</label>
+          <label class="subscribe-check"><input type="checkbox" name="subscribe-preference" value="cultural"> Cultural and faith-related celebrations</label>
+          <label class="subscribe-check"><input type="checkbox" name="subscribe-preference" value="studio"> Studio offers around holidays and seasonal occasions</label>
+        </fieldset>
+        <label class="subscribe-check subscribe-consent"><input id="subscribe-consent" name="subscribe-consent" type="checkbox" required> I agree to receive marketing emails from Rooted Families for my selected interests. I can unsubscribe at any time.</label>
+        <button id="subscribe-submit" type="submit" class="button button-primary">Subscribe</button>
+        <p id="subscribe-status" role="status" aria-live="polite" class="subscribe-note"></p>
+      </form>
+    </div>
+  </section>
+
 </main>
 <footer id="contact">
   <div class="footer-main"><img src="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1" alt="Rooted Families logo" loading="lazy" decoding="async" width="1312" height="1199"><div><h3>Rooted Families Photo Studios</h3><p>Capturing the Connections That Last</p></div></div>
-  <div class="footer-links"><a href="#faq">FAQs &amp; Support</a><a href="#install-guide">Add to Home Screen</a><a href="./customer.html">My Bookings</a><a href="tel:+18628004313">Call: 862-800-4313</a><a href="https://wa.me/18628004313" target="_blank" rel="noopener">WhatsApp Business</a><a href="mailto:rootedfamilies@icloud.com">rootedfamilies@icloud.com</a><a href="https://instagram.com/rootedfamilies_" target="_blank" rel="noopener">@rootedfamilies_</a><a href="https://cash.app/$RootedFamiliesJRR" target="_blank" rel="noopener">Cash App: $RootedFamiliesJRR</a></div>
+  <div class="footer-links"><a href="#subscribe">Subscribe to holiday promotions</a><a href="#faq">FAQs &amp; Support</a><a href="#install-guide">Add to Home Screen</a><a href="./customer.html">My Bookings</a><a href="tel:+18628004313">Call: 862-800-4313</a><a href="https://wa.me/18628004313" target="_blank" rel="noopener">WhatsApp Business</a><a href="mailto:rootedfamilies@icloud.com">rootedfamilies@icloud.com</a><a href="https://instagram.com/rootedfamilies_" target="_blank" rel="noopener">@rootedfamilies_</a><a href="https://cash.app/$RootedFamiliesJRR" target="_blank" rel="noopener">Cash App: $RootedFamiliesJRR</a></div>
   <section class="footer-share" aria-labelledby="share-title">
     <div><h3 id="share-title">Share Rooted Families</h3><p>Know someone looking for a photographer? Share our website with them.</p></div>
     <div class="share-actions"><button type="button" id="shareWebsite" class="button button-outline" hidden>Share website</button><button type="button" id="copyWebsite" class="button button-outline" hidden>Copy website link</button><a id="shareWebsiteLink" href="https://rootedfamilies.world/">rootedfamilies.world</a></div>
@@ -193,6 +212,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./growth-tools.js?v=171" defer></script>
 <script src="./script.js?v=20261229-171" defer></script>
+<script src="./subscription-client.js?v=176" defer></script>
 </body>
 </html>
 
