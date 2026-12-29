@@ -151,7 +151,7 @@
     #customer-notes-form h4{margin-top:0}
     #customer-notes-form textarea{min-height:110px;background:#fff}
   </style>
-  <link rel="stylesheet" href="./admin-business.css?v=179">
+  <link rel="stylesheet" href="./admin-business.css?v=180">
   <script src="./business-tools.js?v=166"></script>
   <script src="./finance-tools.js?v=168"></script>
   <script src="./growth-tools.js?v=171"></script>
@@ -160,6 +160,7 @@
   <script src="./subscriber-directory.js?v=176"></script>
   <script src="./referral-links.js?v=178"></script>
   <script src="./session-feedback.js?v=179"></script>
+  <script src="./growth-backup.js?v=180"></script>
 </head>
 
 <body>
@@ -292,6 +293,7 @@
             <section class="business-card"><h3>Where requests come from</h3><p class="subtle">Optional self-reported source, not verified attribution. Older records may have no source.</p><div id="growth-sources" class="compact-list"></div></section>
             <section class="business-card"><h3>Repeat customer contacts</h3><p class="subtle">Groups use normalized booking email. Completion is separately recorded by you. No automatic rewards or marketing enrollment.</p><div id="growth-repeat" class="compact-list"></div></section>
           </div>
+          <section class="business-card growth-backup-panel" aria-labelledby="growth-backup-title"><h3 id="growth-backup-title">Private growth backup</h3><p class="subtle">Export subscribers, campaign plans, referral links, feedback, marketing permissions and booking growth metadata together. This file contains private records; store it securely. It does not contain account credentials or access tokens and is not a full database backup.</p><button type="button" class="light-button" id="growth-backup">Download growth backup (JSON)</button><label for="growth-backup-file">Validate a saved growth backup (local check only)<input type="file" id="growth-backup-file" accept=".json,application/json"></label><p class="subtle">Validation checks record counts and a SHA-256 checksum without uploading or restoring data. Keep your existing booking and customer-notes backups separately.</p><p id="growth-backup-status" role="status" aria-live="polite"></p></section>
           <section class="business-card session-feedback" aria-labelledby="feedback-title"><h3 id="feedback-title">Private customer feedback</h3><p class="subtle">Customers can send one optional rating and comment from their private portal after you mark a session completed. Feedback is not published or sent as a marketing message.</p><p id="feedback-status" role="status" aria-live="polite"></p><div id="feedback-list" class="compact-list"></div><div class="rf-link-actions"><button type="button" id="feedback-refresh" class="light-button">Refresh feedback</button><button type="button" id="feedback-prev" class="light-button" disabled>Previous</button><button type="button" id="feedback-next" class="light-button" disabled>Next</button></div></section>
           <section class="business-card rf-referral-links" aria-labelledby="rf-links-title"><h3 id="rf-links-title">Referral links</h3><p class="subtle">Create shareable links for community partners, friends or organic campaigns. Counts show requests, approvals and recorded completions; this is link attribution, not proof of a person’s identity or a reward. No discounts or payments are applied.</p><label for="rf-link-label">Private label<input id="rf-link-label" maxlength="80" placeholder="e.g. Community event"></label><button type="button" id="rf-link-create">Create referral link</button><p id="rf-link-status" role="status" aria-live="polite"></p><div id="rf-link-list" class="compact-list"></div><div class="rf-link-actions"><button type="button" id="rf-link-refresh" class="light-button">Refresh links</button><button type="button" id="rf-link-prev" class="light-button" disabled>Previous</button><button type="button" id="rf-link-next" class="light-button" disabled>Next</button></div></section>
           <section class="business-card subscriber-directory" aria-labelledby="subscriber-title">
@@ -392,7 +394,7 @@
       return '$' + Number(value || 0).toFixed(2);
     }
 
-    let holidayPlanner=null, subscriberDirectory=null, referralLinks=null, sessionFeedback=null;
+    let holidayPlanner=null, subscriberDirectory=null, referralLinks=null, sessionFeedback=null, growthBackup=null;
     const B = window.RFBusiness;
     const $ = id => document.getElementById(id);
     const business = {
@@ -410,7 +412,7 @@
     function emptyAt(container,text){container.replaceChildren(node('p',text,'empty-message'));}
     function ownerCurrent(generation){return authorizedAdmin && generation===authGeneration;}
     function resetBusinessState(){
-      holidayPlanner?.reset();subscriberDirectory?.reset();referralLinks?.reset();sessionFeedback?.reset();
+      holidayPlanner?.reset();subscriberDirectory?.reset();referralLinks?.reset();sessionFeedback?.reset();growthBackup?.reset();
       business.loadId++;business.rows=[];business.contacts=[];business.notes=new Map();business.loaded=false;business.notesReady=false;
       business.exactBooking=null;business.selectedEmail=null;business.bookingPage=0;business.customerPage=0;business.financePage=0;business.noteDirty=false;business.noteSaving=false;business.noteVersion=null;business.noteReady=false;business.noteRequest++;
       for(const id of ['bookings','upcoming-list','pending-list','followup-list','customer-directory','customer-contact','customer-history','report-metrics','trend-bars','category-bars','status-bars','finance-metrics','finance-list','growth-metrics','growth-sources','growth-repeat'])$(id).replaceChildren();
@@ -729,6 +731,7 @@
       try{link.click();}finally{link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);}
     }
     function wireBusiness(){
+      if(window.RFGrowthBackup&&supabaseClient)growthBackup=window.RFGrowthBackup.mount(supabaseClient,()=>authorizedAdmin,downloadLocal);
       if(window.RFSessionFeedback&&supabaseClient)sessionFeedback=window.RFSessionFeedback.mount(supabaseClient,()=>authorizedAdmin);
       if(window.RFReferralLinks&&supabaseClient)referralLinks=window.RFReferralLinks.mount(supabaseClient,()=>authorizedAdmin);
       if(window.RFSubscriberDirectory&&supabaseClient)subscriberDirectory=window.RFSubscriberDirectory.mount(supabaseClient,()=>authorizedAdmin);

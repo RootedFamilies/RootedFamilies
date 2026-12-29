@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),B=require('../growth-backup.js');
+(async()=>{const snapshot={format:'rooted-families-growth-backup',schema_version:1,generated_at:'2026-12-29T20:00:00Z',counts:{subscribers:1,campaign_plans:0,referral_links:0,session_feedback:0,contact_permissions:0,booking_growth:0},data:{subscribers:[{email:'qa@example.invalid',first_name:'QA',preferences:['seasonal'],status:'unsubscribed',consent_version:'test',requested_at:'2026-12-28T00:00:00Z',verified_at:null,unsubscribed_at:'2026-12-29T00:00:00Z'}],campaign_plans:[],referral_links:[],session_feedback:[],contact_permissions:[],booking_growth:[]},restore_mode:'manual-review-only',live_sending_enabled:false};
+const p=await B.pack(snapshot);assert.equal((await B.verify(JSON.parse(JSON.stringify(p)))).subscribers,1);let bad=structuredClone(p);bad.snapshot.data.subscribers[0].status='verified';await assert.rejects(()=>B.verify(bad),/integrity/);
+bad=structuredClone(p);bad.snapshot.counts.subscribers=2;await assert.rejects(()=>B.verify(bad),/count/);
+bad=structuredClone(p);bad.snapshot.data.subscribers[0].confirm_digest='leak';await assert.rejects(()=>B.verify(bad),/Invalid/);
+bad=structuredClone(p);bad.snapshot.live_sending_enabled=true;await assert.rejects(()=>B.verify(bad),/Unsupported/);
+console.log('Growth backup round trip, tampered file, missing record, secret field and sending-lock tests passed, synthetic data only.');})().catch(e=>{console.error(e);process.exitCode=1});
