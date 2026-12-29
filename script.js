@@ -375,3 +375,25 @@ if (bookingForm) {
 
   observer.observe(booking);
 })();
+
+(() => {
+  const share=document.getElementById('shareWebsite'),copy=document.getElementById('copyWebsite'),link=document.getElementById('shareWebsiteLink'),status=document.getElementById('shareStatus');
+  if(!share||!copy||!link||!status)return;
+  const url='https://rootedfamilies.world/';
+  const feedback=text=>{status.textContent=text;};
+  if(typeof navigator.share==='function'){
+    share.hidden=false;
+    share.addEventListener('click',async()=>{
+      feedback('');
+      try{await navigator.share({title:'Rooted Families Photo Studios',text:'Capturing the connections that last.',url});feedback('Sharing options opened.');}
+      catch(error){if(error?.name!=='AbortError')feedback('Sharing is unavailable. Copy the website link instead.');}
+    });
+  }
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    copy.hidden=false;
+    copy.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(url);feedback('Website link copied.');}
+      catch(_){feedback('Could not copy automatically. Select or long-press the website link to copy it.');}
+    });
+  }
+})();
