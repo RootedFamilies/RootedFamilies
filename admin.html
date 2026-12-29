@@ -67,6 +67,7 @@
     button:hover { opacity: .88; }
 
     .secondary { background: #777; }
+    .backup-note { font-size: 13px; line-height: 1.5; color: #4a584b; }
 
     .booking {
       border: 1px solid #e3e3dc;
@@ -134,7 +135,7 @@
       .panel { padding: 18px; }
       .booking { padding: 14px; }
       .payment-section { padding: 13px; }
-      .booking button, #refreshButton, #logoutButton { width: 100%; margin: 6px 0; }
+      .booking button, #refreshButton, #logoutButton, #backupButton { width: 100%; margin: 6px 0; }
     }
   </style>
 </head>
@@ -165,8 +166,10 @@
       <p>Welcome to your private administrator area.</p>
 
       <button id="refreshButton">Refresh Bookings</button>
+      <button id="backupButton" type="button">Download Booking Backup</button>
       <button class="secondary" id="logoutButton">Sign Out</button>
 
+      <p class="backup-note">Booking backups contain private customer information. Keep downloaded files in secure, private storage. Never upload them to the public website or GitHub repository.</p>
       <p id="message" role="status"></p>
       <div id="bookings"></div>
     </section>
@@ -177,10 +180,9 @@
     const SUPABASE_URL = 'https://fmuypxuoejddafphygwl.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NX_Mna1_gFmouvhuRGkHqw_fmcYKR5H';
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+    const supabaseClient = window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
 
     const loginSection = document.getElementById('login');
     const dashboardSection = document.getElementById('dashboard');
@@ -188,9 +190,38 @@
     const message = document.getElementById('message');
     const bookingsContainer = document.getElementById('bookings');
 
+    let authorizedAdmin = false;
+    let authGeneration = 0;
+
     function showDashboard(isLoggedIn) {
+      authorizedAdmin = isLoggedIn;
+      authGeneration++;
       loginSection.style.display = isLoggedIn ? 'none' : 'block';
       dashboardSection.style.display = isLoggedIn ? 'block' : 'none';
+      if (!isLoggedIn) {
+        bookingsContainer.replaceChildren();
+        message.textContent = '';
+      }
+    }
+
+    async function verifyAdministrator() {
+      if (!supabaseClient) throw new Error('Authentication service is unavailable.');
+      // Confirm the session with Supabase Auth; a locally stored session alone is not sufficient.
+      const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+      if (userError) throw userError;
+      if (!userData?.user) return false;
+      // Database authorization is authoritative. The UI must not grant access on its own.
+      const { data: allowed, error: permissionError } = await supabaseClient.rpc('is_rooted_booking_admin');
+      if (permissionError) throw permissionError;
+      return allowed === true;
+    }
+
+    async function rejectNonAdministrator() {
+      showDashboard(false);
+      try {
+        await supabaseClient.auth.signOut({ scope: 'local' });
+      } catch (_) {}
+      loginMessage.textContent = 'This account is not authorized to access the Rooted Families dashboard.';
     }
 
     function safe(value) {
@@ -208,6 +239,8 @@
     }
 
     async function loadBookings() {
+      if (!authorizedAdmin) return;
+      const generation = authGeneration;
       message.textContent = 'Loading bookings...';
       bookingsContainer.replaceChildren();
 
@@ -218,9 +251,12 @@
           .select('*')
           .order('created_at', { ascending: false });
       } catch (loadError) {
-        message.textContent = 'Could not load bookings. Check your connection and try again.';
+        if (authorizedAdmin && generation === authGeneration) {
+          message.textContent = 'Could not load bookings. Check your connection and try again.';
+        }
         return;
       }
+      if (!authorizedAdmin || generation !== authGeneration) return;
       const { data, error } = result;
 
       if (error) {
@@ -620,11 +656,17 @@
       event.preventDefault();
       const form = event.currentTarget;
       const submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton?.disabled) return;
+      if (!supabaseClient) {
+        loginMessage.textContent = 'The sign-in service is temporarily unavailable. Reload the page and try again.';
+        return;
+      }
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.textContent = 'Signing In...';
       }
       loginMessage.textContent = 'Signing in...';
+      const generation = ++authGeneration;
 
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
@@ -640,11 +682,21 @@
           return;
         }
 
+        const allowed = await verifyAdministrator();
+        if (generation !== authGeneration) return;
+        if (!allowed) {
+          await rejectNonAdministrator();
+          return;
+        }
         loginMessage.textContent = '';
+        document.getElementById('password').value = '';
         showDashboard(true);
         await loadBookings();
       } catch (loginError) {
-        loginMessage.textContent = 'Sign-in could not be completed. Check your connection and try again.';
+        if (generation === authGeneration) {
+          showDashboard(false);
+          loginMessage.textContent = 'Sign-in could not be completed. Check your connection and try again.';
+        }
       } finally {
         if (submitButton) {
           submitButton.disabled = false;
@@ -657,9 +709,87 @@
     refreshButton.addEventListener('click', async () => {
       refreshButton.disabled = true;
       try {
+        if (!await verifyAdministrator()) {
+          await rejectNonAdministrator();
+          return;
+        }
         await loadBookings();
+      } catch (refreshError) {
+        showDashboard(false);
+        loginMessage.textContent = 'Your administrator session could not be verified. Please sign in again.';
       } finally {
         refreshButton.disabled = false;
+      }
+    });
+
+    const backupButton = document.getElementById('backupButton');
+
+    backupButton.addEventListener('click', async () => {
+      if (!authorizedAdmin || backupButton.disabled) return;
+      const generation = authGeneration;
+      backupButton.disabled = true;
+      backupButton.textContent = 'Preparing backup...';
+      message.textContent = 'Reading booking records for your private backup...';
+
+      try {
+        if (!await verifyAdministrator()) {
+          await rejectNonAdministrator();
+          return;
+        }
+        const pageSize = 200;
+        const records = [];
+        let expected = null;
+        while (true) {
+          if (!authorizedAdmin || generation !== authGeneration) return;
+          const { data, count, error } = await supabaseClient
+            .from('Bookings')
+            .select('*', { count: 'exact' })
+            .order('id', { ascending: true })
+            .range(records.length, records.length + pageSize - 1);
+          if (error) throw error;
+          if (!Array.isArray(data) || !Number.isSafeInteger(count) || count < 0) {
+            throw new Error('The booking total could not be confirmed.');
+          }
+          if (expected === null) expected = count;
+          if (count !== expected) throw new Error('Bookings changed during export. Please try again.');
+          records.push(...data);
+          if (records.length === expected) break;
+          if (data.length === 0 || records.length > expected) throw new Error('The booking export was incomplete.');
+        }
+        if (!authorizedAdmin || generation !== authGeneration) return;
+        if (new Set(records.map(record => String(record.id))).size !== records.length) {
+          throw new Error('Bookings changed during export. Please try again.');
+        }
+
+        const exportedAt = new Date().toISOString();
+        const backup = {
+          format: 'rooted-families-bookings',
+          version: 1,
+          exported_at: exportedAt,
+          booking_count: records.length,
+          bookings: records
+        };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {
+          type: 'application/json'
+        }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'rooted-families-bookings-' + exportedAt.slice(0, 19).replace(/:/g, '-') + '.json';
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+        message.textContent = 'Backup prepared (' + records.length + ' booking records). Confirm the file was downloaded and store it securely.';
+      } catch (backupError) {
+        if (authorizedAdmin && generation === authGeneration) {
+          message.textContent = 'Backup could not be completed. No file was prepared. Please refresh and try again.';
+        }
+      } finally {
+        backupButton.disabled = false;
+        backupButton.textContent = 'Download Booking Backup';
       }
     });
 
@@ -680,23 +810,46 @@
     });
 
     async function checkSession() {
+      const generation = authGeneration;
       try {
         const { data, error } = await supabaseClient.auth.getSession();
+        if (generation !== authGeneration) return;
         if (error) throw error;
 
         if (data.session) {
+          const allowed = await verifyAdministrator();
+          if (generation !== authGeneration) return;
+          if (!allowed) {
+            await rejectNonAdministrator();
+            return;
+          }
           showDashboard(true);
           await loadBookings();
         } else {
           showDashboard(false);
         }
       } catch (sessionError) {
-        showDashboard(false);
-        loginMessage.textContent = 'Your session could not be checked. Please sign in again.';
+        if (generation === authGeneration) {
+          showDashboard(false);
+          loginMessage.textContent = 'Your session could not be checked. Please sign in again.';
+        }
       }
     }
 
-    checkSession();
+    if (supabaseClient) {
+      // A sign-out in another same-origin tab must clear the on-screen booking data.
+      supabaseClient.auth.onAuthStateChange(event => {
+        if (event === 'SIGNED_OUT') {
+          const wasAuthorized = authorizedAdmin;
+          showDashboard(false);
+          if (wasAuthorized) loginMessage.textContent = 'Your session has ended. Please sign in again.';
+        }
+      });
+      checkSession();
+    } else {
+      showDashboard(false);
+      loginMessage.textContent = 'The sign-in service is temporarily unavailable. Reload the page and try again.';
+    }
   </script>
 </body>
 </html>
