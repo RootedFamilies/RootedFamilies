@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082d20">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>My Bookings | Rooted Families Photo Studios</title>
+  <script>
+    // Remove the one-time credential from the address bar before loading anything else.
+    window.portalInvitationHash = new URLSearchParams(location.hash.slice(1)).get('token_hash');
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  </script>
+  <link rel="icon" href="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./style.css?v=20261229-165">
+  <link rel="stylesheet" href="./customer.css?v=1">
+</head>
+<body class="portal-body">
+  <header class="portal-header">
+    <a class="portal-brand" href="./index.html"><img src="./3680cdf3-bbd5-46cf-9a61-d9c572753792.png?v=1" alt="" width="56" height="56"><span>Rooted Families</span></a>
+    <a class="portal-home" href="./index.html">Back to website</a>
+  </header>
+  <main class="portal-main">
+    <div class="portal-heading">
+      <p class="eyebrow">YOUR ROOTED EXPERIENCE</p>
+      <h1>My bookings</h1>
+      <p>View the photography sessions linked to your private account.</p>
+    </div>
+    <section class="portal-panel" id="portal-login">
+      <h2>Private customer access</h2>
+      <p>Rooted Families sends a personal, one-time sign-in link to the email address on your booking after verifying your request. Only linked bookings are visible.</p>
+      <button type="button" class="button button-primary" id="portal-continue" hidden>Continue securely</button>
+      <a class="button button-outline" href="mailto:rootedfamilies@icloud.com?subject=Customer%20portal%20access">Request an access link</a>
+      <p class="portal-small">Already received a link? Open the original email and use the link on this device. Don't share it with anyone.</p>
+    </section>
+    <section class="portal-panel" id="portal-history" hidden>
+      <div class="portal-toolbar"><h2>Your sessions</h2><div><button type="button" id="portal-refresh" class="button button-outline">Refresh</button><button type="button" id="portal-signout" class="button button-outline">Sign out</button></div></div>
+      <p id="portal-empty" hidden>No linked bookings yet. Contact us if a booking is missing.</p>
+      <div id="portal-list" class="portal-list"></div>
+      <button type="button" id="portal-more" class="button button-outline" hidden>Load more</button>
+      <p class="portal-small">A request is not a confirmed appointment until Rooted Families contacts you.</p>
+      <a class="button button-outline" href="./index.html#booking">Request another session</a>
+    </section>
+    <p id="portal-status" class="portal-status" role="status" aria-live="polite"></p>
+    <section class="portal-help">
+      <h2>Need help with a booking?</h2>
+      <p>For changes, questions, or access support, contact Rooted Families directly. Please avoid sharing passwords or sign-in links.</p>
+      <div><a href="mailto:rootedfamilies@icloud.com?subject=Booking%20support">Email support</a><a href="tel:+18628004313">Call 862-800-4313</a><a href="./index.html#faq">Frequently asked questions</a></div>
+    </section>
+  </main>
+  <footer class="portal-footer">Rooted Families Photo Studios · Capturing the connections that last</footer>
+  <script src="./customer.js?v=1" defer></script>
+</body>
+</html>

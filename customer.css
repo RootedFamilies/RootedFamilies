@@ -1,0 +1,30 @@
+.portal-body{padding:0;min-height:100vh;background:linear-gradient(160deg,#164b30 0%,#072417 43%,#030805 100%);font-family:Montserrat,Arial,sans-serif}
+.portal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,64px);border-bottom:1px solid #d9b66f77;background:#071b12}
+.portal-brand{display:flex;align-items:center;gap:12px;color:var(--gold2);font:500 19px Cinzel,Georgia,serif}
+.portal-brand img{width:56px;height:56px;object-fit:contain;border:1px solid #d9b66f;border-radius:50%}
+.portal-home{font-size:13px;color:var(--gold2);text-decoration:underline;text-underline-offset:4px;text-align:right}
+.portal-main{max-width:900px;margin:0 auto;padding:clamp(32px,7vw,76px) 20px}
+.portal-heading{max-width:650px;margin-bottom:30px}
+.portal-heading h1{font:500 clamp(36px,6vw,64px)/1.12 Cinzel,Georgia,serif;color:var(--gold2);margin:10px 0 12px}
+.portal-heading p:not(.eyebrow),.portal-panel p,.portal-help p{color:#e1ddcc;font-size:15px;line-height:1.7}
+.portal-panel{padding:clamp(20px,4vw,38px);border:1px solid #d9b66f77;border-radius:18px;background:#061b12cc;box-shadow:0 12px 40px #0004}
+.portal-panel h2,.portal-help h2{font:500 clamp(24px,4vw,32px) Georgia,serif;color:var(--gold2);margin-bottom:16px}
+.portal-panel .button{margin:16px 12px 0 0;font:600 13px Montserrat,Arial,sans-serif;min-height:44px}
+.portal-panel .button:disabled{opacity:.6;cursor:wait;transform:none}
+.portal-panel .portal-small{font-size:13px;margin-top:20px;color:#ccc5b3}
+.portal-status{margin:14px 0;font-size:14px;color:var(--gold2);min-height:1.5em}
+.portal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.portal-toolbar h2{margin:0}
+.portal-toolbar .button{margin:0 0 0 8px;padding:0 16px}
+.portal-list{display:grid;gap:13px}
+.portal-booking{border:1px solid #d9b66f55;background:#102b1d;border-radius:12px;padding:20px;display:grid;gap:10px}
+.portal-booking h3{font:600 20px Georgia,serif;color:var(--gold2)}
+.portal-booking p{font-size:14px}
+.portal-badge{justify-self:start;padding:6px 12px;border:1px solid #d9b66f88;border-radius:999px;color:var(--gold2);font-size:12px;line-height:1.2}
+.portal-help{margin-top:38px;padding-top:28px;border-top:1px solid #d9b66f55}
+.portal-help div{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+.portal-help a{color:var(--gold2);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.portal-footer{padding:24px 16px;text-align:center;color:#bfb49d;border-top:1px solid #d9b66f33;font-size:12px}
+.portal-body [hidden]{display:none!important}
+.portal-body a:focus-visible,.portal-body button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+@media(max-width:420px){.portal-brand img{width:46px;height:46px}.portal-brand{font-size:15px}.portal-home{font-size:12px}.portal-toolbar .button{margin:0 8px 0 0}.portal-panel .button{width:100%;margin-right:0}.portal-toolbar .button{width:auto}}

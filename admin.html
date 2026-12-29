@@ -137,6 +137,13 @@
       .payment-section { padding: 13px; }
       .booking button, #refreshButton, #logoutButton, #backupButton { width: 100%; margin: 6px 0; }
     }
+    .customer-communications{margin-top:18px;padding:16px;border:1px solid #d9e2d9;border-radius:12px;background:#f3f7f3}
+    .customer-communications h3{margin:0 0 10px}
+    .customer-communications p{font-size:13px;line-height:1.55}
+    .customer-communications details{margin-top:12px;border-top:1px solid #d1d8d0;padding-top:12px}
+    .customer-communications summary{cursor:pointer;font-weight:600;padding:8px 0}
+    .portal-confirm-label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:14px}
+    .portal-confirm-label input{width:20px;min-height:20px;margin:0;flex-shrink:0}
   </style>
 </head>
 
@@ -353,6 +360,20 @@
           </div>
 
           <button class="saveStatusButton">Save Booking Status</button>
+          <div class="customer-communications">
+            <h3>Customer Communications</h3>
+            <button type="button" class="bookingEmailButton">Send customer update</button>
+            <p class="customer-communication-note">Sends the current booking status. Use this to acknowledge a pending request or retry an unsuccessful status notification.</p>
+            <details>
+              <summary>Private customer portal access</summary>
+              <p>Verify the customer's identity and booking email before sending a private one-time link. No payment information or private notes are shown to customers.</p>
+              <label class="portal-confirm-label"><input type="checkbox" class="portalIdentityConfirmation"> I verified the customer's identity and email.</label>
+              <button type="button" class="inviteCustomerButton">Link booking &amp; email access</button>
+              <button type="button" class="revokeCustomerButton" style="background:#71413d">Revoke booking access</button>
+              <button type="button" class="checkCustomerButton" style="background:#53685b">Check access status</button>
+              <p class="portal-access-result" role="status" aria-live="polite"></p>
+            </details>
+          </div>
         `;
 
         card.querySelectorAll('.field').forEach((field, index) => {
@@ -399,6 +420,59 @@
 
         totalInput.addEventListener('input', updateBalance);
         receivedInput.addEventListener('input', updateBalance);
+
+        const bookingEmailButton = card.querySelector('.bookingEmailButton');
+        bookingEmailButton.textContent = normalizedStatus === 'pending' ? 'Email receipt acknowledgment' : 'Resend booking status email';
+        bookingEmailButton.addEventListener('click', async () => {
+          if (!authorizedAdmin || generation !== authGeneration || bookingEmailButton.disabled) return;
+          if (!window.confirm('Send a customer update to the email address on this booking?')) return;
+          bookingEmailButton.disabled = true;
+          try {
+            const {data: result, error} = await supabaseClient.functions.invoke('Notify_Booking_Status', {
+              body: normalizedStatus === 'pending'
+                ? {booking_id:booking.id, action:'acknowledge'}
+                : {booking_id:booking.id, action:'status',status:normalizedStatus[0].toUpperCase()+normalizedStatus.slice(1)}
+            });
+            if (authorizedAdmin && generation === authGeneration) message.textContent = !error && result?.success
+              ? 'Customer email accepted by the email service.' : 'Email not confirmed. Check the current booking status and email service before retrying.';
+          } catch (_) {
+            if (authorizedAdmin && generation === authGeneration) message.textContent = 'Could not confirm customer email delivery.';
+          } finally { bookingEmailButton.disabled = false; }
+        });
+        const portalResult = card.querySelector('.portal-access-result');
+        const inviteButton = card.querySelector('.inviteCustomerButton');
+        const revokeButton = card.querySelector('.revokeCustomerButton');
+        const checkButton = card.querySelector('.checkCustomerButton');
+        const identity = card.querySelector('.portalIdentityConfirmation');
+        async function portalAction(action) {
+          if (!authorizedAdmin || generation !== authGeneration || inviteButton.disabled) return;
+          if (action === 'invite' && !identity.checked) { portalResult.textContent = 'First verify the customer identity and email.'; return; }
+          if (action === 'invite' && !window.confirm('Link this booking to the verified customer and send a private sign-in email?')) return;
+          if (action === 'revoke' && !window.confirm('Remove customer access to this booking?')) return;
+          [inviteButton,revokeButton,checkButton].forEach(button => button.disabled = true);
+          portalResult.textContent = 'Checking customer access…';
+          try {
+            const {data: result,error} = await supabaseClient.functions.invoke('Customer_Bookings',{
+              body:{action,booking_id:String(booking.id),identity_confirmed:identity.checked}
+            });
+            if (!authorizedAdmin || generation !== authGeneration) return;
+            if (error || !result?.success) {
+              let details = result?.error;
+              if (error?.context?.clone) {
+                try { details = (await error.context.clone().json()).error || details; } catch (_) {}
+              }
+              portalResult.textContent = details || 'Access request could not be confirmed. Check the current access status before retrying.';
+            } else {
+              portalResult.textContent = action === 'link_info' ? (result.linked ? 'Booking linked to a customer account.' : 'No customer access linked.') : result.message;
+              if(action==='invite') identity.checked=false;
+            }
+          } catch (_) {
+            if(authorizedAdmin && generation===authGeneration) portalResult.textContent = 'Customer access request could not be completed.';
+          } finally { [inviteButton,revokeButton,checkButton].forEach(button => button.disabled = false); }
+        }
+        inviteButton.addEventListener('click',()=>portalAction('invite'));
+        revokeButton.addEventListener('click',()=>portalAction('revoke'));
+        checkButton.addEventListener('click',()=>portalAction('link_info'));
 
         const saveStatusButton = card.querySelector('.saveStatusButton');
         saveStatusButton.addEventListener('click', async () => {
@@ -853,3 +927,4 @@
   </script>
 </body>
 </html>
+
